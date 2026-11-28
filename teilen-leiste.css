@@ -93,3 +93,20 @@ html.dx-eng .dx-menue-liste { display:flex; flex-direction:column; background:#F
 html.dx-eng .dx-menue-liste a { display:block; padding:12px 4px; border-bottom:1px solid #EEF2F7; color:#0F172A !important; text-decoration:none; font-weight:700; font-size:16px; }
 html.dx-eng .dx-menue-liste a.an { color:#2563EB !important; }
 html.dx-eng .dx-menue-liste a.dx-ml-sub { padding-left:20px; font-weight:600; }
+
+/* 28.11.2026: neue Struktur – Produktkarten, Reiter Preise, zugeklappter Vergleich */
+.vs-sec{padding:56px 16px;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,Arial,sans-serif;color:#0F172A}
+.vs-in{max-width:1120px;margin:0 auto}.vs-sec h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}.vs-sec .lead{color:#475569;font-size:16.5px;margin:0 0 28px}
+.vs-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.vs-karte{background:#FAFAFF;border:1px solid #E2E8F0;border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.vs-karte .ey{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4F46E5}
+.vs-karte h3{font-size:21px;margin:8px 0 10px}.vs-karte p{color:#475569;line-height:1.6;margin:0 0 18px;flex:1}
+.vs-karte a{align-self:flex-start;background:#2563EB;color:#FAFAFF;text-decoration:none;font-weight:650;padding:11px 18px;border-radius:10px}
+.vs-karte a.s{background:transparent;color:#2563EB;border:1px solid #2563EB}
+.vs-tabs{display:flex;gap:8px;justify-content:center;margin:28px auto 8px;flex-wrap:wrap}
+.vs-tabs button{font:650 15px 'Segoe UI',system-ui,sans-serif;padding:11px 22px;border-radius:999px;border:1px solid #CBD5E1;background:#FAFAFF;color:#334155;cursor:pointer}
+.vs-tabs button[aria-selected=true]{background:#0F172A;color:#FAFAFF;border-color:#0F172A}
+details.vs-mehr{max-width:1120px;margin:24px auto;padding:0 16px}details.vs-mehr>summary{cursor:pointer;font:650 17px 'Segoe UI',system-ui,sans-serif;color:#2563EB;padding:16px;border:1px solid #CBD5E1;border-radius:12px;text-align:center;list-style:none}
+.dxw-foot .dx-teilen-fuss{width:100%;font-size:12.5px;color:#64748B;margin-top:6px}.dxw-foot .dx-teilen-fuss a{margin-right:10px}
+.dx-l.testen{background:#2563EB;color:#FAFAFF;height:36px;padding:0 18px;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;font-weight:650}
+@media (max-width:860px){.dx-l.testen{height:34px;padding:0 14px;font-size:13.5px}}

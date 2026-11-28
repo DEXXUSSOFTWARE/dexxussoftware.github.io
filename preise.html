@@ -438,27 +438,19 @@
 #w-pv .eyebrow{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
 #w-pv .pv thead th{position:static}
 </style>
-<link rel="stylesheet" href="teilen-leiste.css?v=10">
+<link rel="stylesheet" href="teilen-leiste.css?v=11">
 <link rel="stylesheet" href="knoepfe.css?v=2">
 </head>
 <body>
 <header class="dxw-top"><div class="in">
   <a class="dxw-logo" href="index.html"><b>DX</b><span>DEXXUS</span></a>
   <nav class="dxw-menu" aria-label="Hauptmenü">
-    <a href="index.html">Start</a>
     <a href="buerosoftware.html">Bürosoftware</a>
-    <a href="funktionen.html">KI &amp; Dokumente</a>
-    <a href="demo.html">Demo</a>
-    <a href="index.html#vorteile">Vorteile</a>
-    <a href="videos.html">Videos</a>
     <a href="web-shield.html" class="dx-shield-reiter" data-shield>Shield</a>
-    <a href="rollout.html">Rollout</a>
-    <a href="sicherheitsplaner.html">Sicherheitsplaner</a>
-    <a href="preise.html">Preise</a>
+    <a href="branchen.html">Branchenlösungen</a>
+    <a href="preise.html" class="an">Preise</a>
     <a href="hilfe.html">Hilfe</a>
     <a href="partner.html">Partner</a>
-    <a href="partner-portal.html">White-Label</a>
-    <a href="presse.html">Presse</a>
   </nav>
   <div class="dxw-sp"></div>
 </div></header><main><div id="w-preise">
@@ -478,7 +470,8 @@
 <!-- ================= TEIL 2: PAKETE ================= -->
 <main>
 <!-- 18.11.2026: alle Shield-Lizenzen an einem Ort -->
-<section class="sh-preise" id="shield" aria-labelledby="sh-titel">
+<div class="vs-tabs" role="tablist" aria-label="Produkt wählen"><button role="tab" aria-selected="true" data-tab="buero">Bürosoftware</button><button role="tab" aria-selected="false" data-tab="shield">Shield</button></div>
+<div data-panel="shield" hidden><section class="sh-preise" id="shield" aria-labelledby="sh-titel">
   <span class="art">KI-Schutz · ohne Bürosoftware-Wechsel</span>
   <h2 id="sh-titel">DEXXUS Shield – einsetzbar mit Klara, bexio und anderer Bürosoftware</h2>
   <p class="sh-lead">Sie haben schon eine Bürosoftware und wollen nur KI sicher nutzen? Shield schwärzt Namen, Adressen und IBAN, bevor ein Text an ChatGPT, Claude, Copilot oder Gemini geht – die Antwort kommt mit den echten Daten zurück.</p>
@@ -528,7 +521,7 @@
     </article>
   </div>
 </section>
-<h2 class="sh-erp-titel">DEXXUS Bürosoftware – Pakete</h2>
+</div><div data-panel="buero"><h2 class="sh-erp-titel">DEXXUS Bürosoftware – Pakete</h2>
 <section class="raster" aria-label="Pakete">
   <article class="paket">
     <span class="art">Einmalig · Fixpreis</span>
@@ -611,7 +604,7 @@
 </section>
 
 <!-- ================= TEIL 3: HINWEISE UND PREISRECHNER ================= -->
-<section class="unten">
+</div><section class="unten">
   <div class="karte">
     <h3>Gut zu wissen</h3>
     <p class="klein" style="font-size:14px;color:var(--text-2);margin:0">Alle Preise in CHF inkl. 8.1 % MWST. Abos werden für die gewählte Laufzeit im Voraus bezahlt; bei 2 Jahren gilt 5 %, bei 3 Jahren 10 % Rabatt auf den Monatspreis. Testversion 30 Tage kostenlos, ohne Kreditkarte.</p>
@@ -619,7 +612,7 @@
   <p class="klein">Stand November 2026 · Preise und Leistungen gemäss aktueller Preisliste der avotec AG, Division Datenmanagement &amp; Softwareentwicklung.</p>
 </section>
 
-<div id="w-pv">
+<details class="vs-mehr"><summary>Alle Funktionen vergleichen und Systemvoraussetzungen</summary><div id="w-pv">
 <section class="pv-sec" id="vergleich" aria-labelledby="pv-titel"><div class="pv-in">
 <span class="eyebrow">Paketvergleich</span>
 <h2 id="pv-titel">Was ist in welchem Paket enthalten?</h2>
@@ -822,6 +815,7 @@
 </div>
 </div></section>
 </div>
+</details>
 </main>
 
 <script>
@@ -855,7 +849,7 @@
   })();
 </script>
 
-</div><div id="w-mehrplatz">
+</div><details class="vs-mehr"><summary>Mehrere Arbeitsplätze im Netzwerk und Datensicherheit</summary><div id="w-mehrplatz">
 
 <section class="section" id="mehrplatz" aria-labelledby="mp-titel">
   <div class="wrap">
@@ -1043,10 +1037,10 @@
     </div>
   </section>
 
-</div></main><footer class="dxw-foot"><div class="in">
+</details></div></main><footer class="dxw-foot"><div class="in">
   <span>© 2026 avotec AG · Division Datenmanagement &amp; Softwareentwicklung · 8602 Wangen ZH</span>
   <span style="flex:1"></span>
-  <a href="videos.html">Videos</a><a href="preise.html">Preise</a><a href="hilfe.html">Hilfe</a><a href="partner.html">Partner</a><a href="partner-portal.html">White-Label</a><a href="presse.html">Presse</a><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="agb.html">AGB</a>
+  <a href="demo.html">Demo</a><a href="funktionen.html">KI &amp; Dokumente</a><a href="videos.html">Videos</a><a href="installation.html">Installation</a><a href="partner-portal.html">White-Label</a><a href="presse.html">Presse</a><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="agb.html">AGB</a>
 </div></footer>
 
 <div class="dk-ov" id="dk-ov" role="dialog" aria-modal="true" aria-labelledby="dk-titel"><div class="dk">
@@ -1117,6 +1111,12 @@
   if (kq) { var kb = document.querySelector('[data-kauf="' + kq.replace(/"/g, "") + '"]'); if (kb) { kb.scrollIntoView({block: "center"}); setTimeout(function () { kb.click(); }, 300); } }
 })();
 </script>
-<script src="teilen-leiste.js?v=9" defer></script>
+<script src="teilen-leiste.js?v=10" defer></script>
+<script>(function(){var bs=document.querySelectorAll('.vs-tabs button');
+function tab(n){bs.forEach(function(x){x.setAttribute('aria-selected',x.dataset.tab===n)});document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==n})}
+bs.forEach(function(b){b.addEventListener('click',function(){tab(b.dataset.tab)})});
+function ziel(){var h=location.hash;if(!h)return;var z=document.getElementById(h.slice(1));if(!z)return;
+var p=z.closest('[data-panel]');if(p)tab(p.getAttribute('data-panel'));if(h==='#shield')tab('shield');var d=z.closest('details');if(d)d.open=true;setTimeout(function(){z.scrollIntoView()},50)}
+addEventListener('hashchange',ziel);ziel();})();</script>
 </body>
 </html>
