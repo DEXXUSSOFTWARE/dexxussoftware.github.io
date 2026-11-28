@@ -13,25 +13,15 @@
   if (!nurMenue) {
   var leiste = document.createElement("div");
   leiste.className = "dx-leiste";
+  /* 28.11.2026: neue Struktur – oben nur «30 Tage testen» und «Shield kaufen»; Weiterempfehlen steht in der Fusszeile */
   leiste.innerHTML =
     '<div class="in">' +
-      '<span class="dx-l-text">dexxus.ch weiterempfehlen:</span>' +
-      '<a class="dx-l wa" href="https://wa.me/?text=' + e + '" target="_blank" rel="noopener">WhatsApp</a>' +
-      '<a class="dx-l th" href="https://threema.id/compose?text=' + e + '" target="_blank" rel="noopener">Threema</a>' +
-      '<a class="dx-l tm" href="https://t.me/share/url?url=' + e + '" target="_blank" rel="noopener">Telegram</a>' +
-      '<a class="dx-l sms" href="sms:?&amp;body=' + e + '">SMS</a>' +
-      '<a class="dx-l mail" href="mailto:?subject=' + encodeURIComponent("DEXXUS – Schweizer Bürosoftware mit KI-Datenschutz") + '&amp;body=' + e + '">E-Mail</a>' +
-      '<button class="dx-l teilen" type="button" id="dx-teilen">Mit Freunden teilen</button>' +
       '<span class="dx-l-sp"></span>' +
+      '<a class="dx-l testen" href="/testen.html">30 Tage testen</a>' +
       '<button class="dx-l kauf" type="button" id="dx-shield-kaufen">Shield kaufen</button>' +
     '</div>';
   kopf.insertAdjacentElement("afterend", leiste);
 
-  /* Mobile: «Mit Freunden teilen» öffnet das Teilen-Menü des Mobiles (sonst die Messenger-Liste ein-/ausblenden) */
-  document.getElementById("dx-teilen").addEventListener("click", function () {
-    if (navigator.share) { navigator.share({ title: "DEXXUS", text: "DEXXUS – Schweizer Bürosoftware mit KI-Datenschutz", url: LINK }).catch(function () {}); return; }
-    leiste.classList.toggle("offen");
-  });
   }
 
   /* 17.11.2026: Reiter «Shield» – Auswahl mit drei Kacheln (PC Shield, WEB Shield, App Shield) */
@@ -84,6 +74,19 @@
     eng();
     window.addEventListener("resize", eng);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(eng);
+  }
+  /* 28.11.2026: Weiterempfehlen klein in der Fusszeile */
+  var fz = document.querySelector("footer.dxw-foot .in");
+  if (fz && !fz.querySelector(".dx-teilen-fuss")) {
+    var tf = document.createElement("span");
+    tf.className = "dx-teilen-fuss";
+    tf.innerHTML = "dexxus.ch weiterempfehlen: " +
+      '<a href="https://wa.me/?text=' + e + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<a href="https://threema.id/compose?text=' + e + '" target="_blank" rel="noopener">Threema</a>' +
+      '<a href="https://t.me/share/url?url=' + e + '" target="_blank" rel="noopener">Telegram</a>' +
+      '<a href="sms:?&amp;body=' + e + '">SMS</a>' +
+      '<a href="mailto:?subject=' + encodeURIComponent("DEXXUS – Schweizer Bürosoftware mit KI-Datenschutz") + '&amp;body=' + e + '">E-Mail</a>';
+    fz.appendChild(tf);
   }
   if (nurMenue) return;
 
