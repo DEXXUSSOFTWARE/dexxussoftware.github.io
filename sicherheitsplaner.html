@@ -89,7 +89,19 @@ footer { background: var(--deep); color: #94A3B8; font-size: .88rem; padding-blo
 footer a { color: #CBD5E1; margin-right: 16px; }
 footer .marke { color: #fff; font-weight: 700; }
 @media (max-width: 900px) { .raster { grid-template-columns: 1fr 1fr; } .fakten, .schritte { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 760px) { .hero, .editionen, .zwei, .band { grid-template-columns: 1fr; } }
+.wl-karte { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); color: #fff; padding: 24px 22px; margin-top: 12px; }
+.wl-kopf { display: flex; align-items: center; gap: 14px; }
+.wl-logo { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(15,23,42,.4); }
+.wl-name { font-size: 1.9rem; font-weight: 900; letter-spacing: .12em; line-height: 1; }
+.wl-sub { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
+.wl-slogan { font-size: 1.35rem; font-weight: 800; font-style: italic; margin-top: 18px; }
+.wl-orte { font-size: .82rem; color: #CBD5E1; margin-top: 10px; letter-spacing: .03em; }
+.wl-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.wl-knoepfe span { padding: 7px 10px; border-radius: 9px; font-weight: 700; font-size: .76rem; white-space: nowrap; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); }
+.wl-knoepfe span:first-child { background: #fff; border-color: #fff; color: var(--wl); }
+.wl-powered { font-size: .7rem; color: #94A3B8; margin-top: 14px; text-align: right; }
+.wl-weitere { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+@media (max-width: 760px) { .hero, .editionen, .zwei, .band, .wl-weitere { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .raster, .fakten, .schritte { grid-template-columns: 1fr; } .fakten div { border-right: 0; border-bottom: 1px solid var(--line); } }
 .baustelle { background: #FEF3C7; color: #7A4B00; text-align: center; padding: 10px 16px; font-size: .92rem; font-weight: 600; border-bottom: 1px solid #F59E0B; }
 .baustelle a { color: inherit; }
@@ -172,12 +184,28 @@ footer .marke { color: #fff; font-weight: 700; }
       <ul class="haken"><li>Whitelabel: Programmname, Logo, Farben und Deckblatt in Ihrem Auftritt</li><li>Unbegrenzt viele Lizenzen für Ihre Kunden</li><li>Lizenzen selbst freischalten – offline, ohne Server</li><li>Bestellliste mit Ihren Artikelnummern</li></ul>
       <div class="knoepfe"><a class="btn" href="mailto:info@dexxus.ch?subject=Sicherheitsplaner%20f%C3%BCr%20Distributoren">Partnerangebot anfordern</a></div></div>
     <div class="box"><h3>Beispiel: «Grosshandel Fuchs»</h3><p class="klein" style="margin-top:4px">So könnte Ihre Version aussehen – Name, Logo und Farben frei wählbar.</p>
-      <div style="margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><div style="background:radial-gradient(circle at 90% 0%,rgba(59,130,246,.35),transparent 55%),linear-gradient(135deg,#0F172A 0%,#1E293B 55%,#1E3A8A 100%);color:#fff;padding:24px 22px">
-        <div style="display:flex;align-items:center;gap:14px"><div style="flex:0 0 auto;width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,23,42,.4)"><svg viewBox="0 0 64 64" width="56" height="56" role="img" aria-label="Fuchs-Logo"><polygon points="6,6 23,20 41,20 58,6 55,34 32,59 9,34" fill="#F97316"/><polygon points="32,20 41,20 58,6 55,34 32,41" fill="#EA580C"/><polygon points="12,13 21,21 14,28" fill="#7C2D12"/><polygon points="52,13 43,21 50,28" fill="#7C2D12"/><polygon points="9,34 32,41 32,59" fill="#FFF7ED"/><polygon points="55,34 32,41 32,59" fill="#FED7AA"/><polygon points="18,30 28,31 25,35" fill="#0F172A"/><polygon points="46,30 36,31 39,35" fill="#0F172A"/><polygon points="27,53 37,53 32,59" fill="#0F172A"/></svg></div><div><div style="font-size:1.9rem;font-weight:900;letter-spacing:.12em;line-height:1">FUCHS</div><div style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#93C5FD;margin-top:5px">Grosshandel für Sicherheitssysteme</div></div></div>
-        <div style="font-size:1.35rem;font-weight:800;font-style:italic;margin-top:18px;color:#fff">«Der Fuchs weiss Bescheid.»</div>
-        <div style="font-size:.82rem;color:#CBD5E1;margin-top:10px;letter-spacing:.03em">Bern · Genf · Lugano · St. Gallen · Zürich</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px"><span style="padding:7px 10px;border-radius:9px;font-weight:700;font-size:.76rem;white-space:nowrap;background:#fff;color:#1E3A8A;text-shadow:none">Neues Projekt starten</span><span style="padding:7px 10px;border-radius:9px;font-weight:700;font-size:.76rem;white-space:nowrap;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;text-shadow:none">Bestehendes Projekt öffnen</span><span style="padding:7px 10px;border-radius:9px;font-weight:700;font-size:.76rem;white-space:nowrap;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;text-shadow:none">⚙ Einstellungen</span></div>
-        <div style="font-size:.7rem;color:#94A3B8;margin-top:14px;text-align:right">powered by DEXXUS</div></div></div></div>
+      <div class="wl-karte" style="--wl:#1E3A8A;background:radial-gradient(circle at 90% 0%,rgba(59,130,246,.35),transparent 55%),linear-gradient(135deg,#0F172A 0%,#1E293B 55%,#1E3A8A 100%)">
+        <div class="wl-kopf"><div class="wl-logo"><svg viewBox="0 0 64 64" width="56" height="56" role="img" aria-label="Fuchs-Logo"><polygon points="6,6 23,20 41,20 58,6 55,34 32,59 9,34" fill="#F97316"/><polygon points="32,20 41,20 58,6 55,34 32,41" fill="#EA580C"/><polygon points="12,13 21,21 14,28" fill="#7C2D12"/><polygon points="52,13 43,21 50,28" fill="#7C2D12"/><polygon points="9,34 32,41 32,59" fill="#FFF7ED"/><polygon points="55,34 32,41 32,59" fill="#FED7AA"/><polygon points="18,30 28,31 25,35" fill="#0F172A"/><polygon points="46,30 36,31 39,35" fill="#0F172A"/><polygon points="27,53 37,53 32,59" fill="#0F172A"/></svg></div><div><div class="wl-name">FUCHS</div><div class="wl-sub" style="color:#93C5FD">Grosshandel für Sicherheitssysteme</div></div></div>
+        <div class="wl-slogan">«Der Fuchs weiss Bescheid.»</div>
+        <div class="wl-orte">Bern · Genf · Lugano · St. Gallen · Zürich</div>
+        <div class="wl-knoepfe"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
+        <div class="wl-powered">powered by DEXXUS</div></div></div>
+  </div>
+  <div class="wl-weitere">
+    <div class="box"><h3>Beispiel: «Trolnat Distribution»</h3>
+      <div class="wl-karte" style="--wl:#115E59;background:radial-gradient(circle at 90% 0%,rgba(45,212,191,.28),transparent 55%),linear-gradient(135deg,#0F172A 0%,#134E4A 60%,#0F766E 100%)">
+        <div class="wl-kopf"><div class="wl-logo"><svg viewBox="0 0 64 64" width="52" height="52" role="img" aria-label="Schild-Logo"><path d="M32 5 L54 13 V29 C54 44 44 54 32 59 C20 54 10 44 10 29 V13 Z" fill="#0F766E"/><path d="M32 5 L54 13 V29 C54 44 44 54 32 59 Z" fill="#115E59"/><circle cx="32" cy="27" r="6.5" fill="#fff"/><polygon points="28.5,31 35.5,31 37.5,44 26.5,44" fill="#fff"/></svg></div><div><div class="wl-name">TROLNAT</div><div class="wl-sub" style="color:#5EEAD4">Distribution Sicherheitstechnik</div></div></div>
+        <div class="wl-slogan">«Sicherheit, die ankommt.»</div>
+        <div class="wl-orte">Basel · Luzern · Zürich</div>
+        <div class="wl-knoepfe"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
+        <div class="wl-powered">powered by DEXXUS</div></div></div>
+    <div class="box"><h3>Beispiel: «Schiffo Elektro»</h3>
+      <div class="wl-karte" style="--wl:#4C1D95;background:radial-gradient(circle at 90% 0%,rgba(167,139,250,.3),transparent 55%),linear-gradient(135deg,#0F172A 0%,#2E1065 60%,#4C1D95 100%)">
+        <div class="wl-kopf"><div class="wl-logo"><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="Linsen-Logo"><circle cx="32" cy="32" r="24" fill="none" stroke="#6D28D9" stroke-width="6"/><circle cx="32" cy="32" r="24" fill="none" stroke="#A78BFA" stroke-width="6" stroke-dasharray="18 19.7" transform="rotate(-20 32 32)"/><circle cx="32" cy="32" r="12" fill="#4C1D95"/><circle cx="27.5" cy="27.5" r="3.6" fill="#fff"/></svg></div><div><div class="wl-name">SCHIFFO</div><div class="wl-sub" style="color:#C4B5FD">Elektro- und Security-Grosshandel</div></div></div>
+        <div class="wl-slogan">«Alles im Blick.»</div>
+        <div class="wl-orte">Aarau · Chur · St. Gallen</div>
+        <div class="wl-knoepfe"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
+        <div class="wl-powered">powered by DEXXUS</div></div></div>
   </div>
 </div></section>
 
