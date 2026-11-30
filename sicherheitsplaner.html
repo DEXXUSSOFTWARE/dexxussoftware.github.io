@@ -106,8 +106,17 @@ footer .marke { color: #fff; font-weight: 700; }
 .wl-sub { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
 .wl-slogan { font-size: 1.35rem; font-weight: 800; font-style: italic; margin-top: 18px; }
 .wl-orte { font-size: .82rem; color: #CBD5E1; margin-top: 10px; letter-spacing: .03em; }
-.wl-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-.wl-knoepfe span { padding: 7px 10px; border-radius: 9px; font-weight: 700; font-size: .76rem; white-space: nowrap; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); }
+.wl-knoepfe { display: grid; gap: 8px; margin-top: 18px; }
+.wl-knoepfe span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 9px 10px; border-radius: 9px; font-weight: 700; font-size: .76rem; line-height: 1.25; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); }
+.wl-l1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wl-l1 span:first-child { grid-column: 1 / -1; }
+.wl-l2 { grid-template-columns: 1fr; }
+.wl-l3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wl-knoepfe span { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .wl-l3 { grid-template-columns: 1fr; } }
+.wl-weitere > .box { display: flex; flex-direction: column; }
+.wl-weitere > .box > .wl-karte { flex: 1; display: flex; flex-direction: column; }
+.wl-weitere .wl-powered { margin-top: auto; padding-top: 14px; }
 .wl-knoepfe span:first-child { background: #fff; border-color: #fff; color: var(--wl); }
 .wl-knoepfe.wl-rot span:first-child { background: #C8102E; border-color: #C8102E; color: #fff; }
 .wl-knoepfe.wl-petrol span:first-child { background: #00C1C1; border-color: #00C1C1; color: #000028; }
@@ -197,16 +206,16 @@ footer .marke { color: #fff; font-weight: 700; }
         <div><div style="font-size:clamp(2.3rem,8vw,3rem);font-weight:800;letter-spacing:-.035em;line-height:1;color:#fff">Fuchs</div><svg viewBox="0 0 120 10" width="118" height="10" aria-hidden="true" style="display:block;margin-top:4px"><path d="M2 8 Q60 -2 118 6" stroke="#F97316" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="wl-sub" style="margin-top:8px;color:#93C5FD">Grosshandel für Sicherheitssysteme</div></div>
         <div class="wl-slogan">«Der Fuchs weiss Bescheid.»</div>
         <div class="wl-orte">Bern · Genf · Lugano · St. Gallen · Zürich</div>
-        <div class="wl-knoepfe"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
+        <div class="wl-knoepfe wl-l1"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
         <div class="wl-powered">powered by DEXXUS</div></div></div>
   </div>
   <div class="wl-weitere">
     <div class="box"><h3>Beispiel: «Amtron»</h3>
       <div class="wl-karte" style="padding:0;background:linear-gradient(135deg,#3B0F2A 0%,#5B1A3E 100%)">
         <div style="background:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="background:#C8102E;color:#fff;padding:12px 18px;font-weight:700;font-size:1.45rem;letter-spacing:.04em;line-height:1">.AMTRON</div><div style="color:#5B1A3E;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Distribution Sicherheit</div></div>
-        <div style="padding:20px 22px 22px"><div class="wl-slogan" style="margin-top:0">«Ihr Partner für Sicherheit.»</div>
+        <div style="padding:20px 22px 22px;flex:1;display:flex;flex-direction:column"><div class="wl-slogan" style="margin-top:0">«Ihr Partner für Sicherheit.»</div>
         <div class="wl-orte">Basel · Luzern · Zürich</div>
-        <div class="wl-knoepfe wl-rot"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
+        <div class="wl-knoepfe wl-l2 wl-rot"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
         <div class="wl-powered">powered by DEXXUS</div></div></div></div>
     <div class="box"><h3>Beispiel: «Riemans»</h3>
       <div class="wl-karte" style="--wl:#000028;background:linear-gradient(160deg,#000028 0%,#0B1F3A 70%,#0E3A4A 100%)">
@@ -215,7 +224,7 @@ footer .marke { color: #fff; font-weight: 700; }
         <div class="wl-sub" style="color:#9FE6E6;margin-top:0">Gebäudetechnik &amp; Sicherheit</div>
         <div class="wl-slogan" style="font-style:normal;font-weight:700">Technik, die schützt.</div>
         <div class="wl-orte">Genf · Zug · Zürich</div>
-        <div class="wl-knoepfe wl-petrol"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
+        <div class="wl-knoepfe wl-l3 wl-petrol"><span>Neues Projekt starten</span><span>Bestehendes Projekt öffnen</span><span>⚙ Einstellungen</span></div>
         <div class="wl-powered">powered by DEXXUS</div></div></div>
   </div>
 </div></section>
