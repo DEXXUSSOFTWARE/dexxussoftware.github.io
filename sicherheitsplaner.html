@@ -38,7 +38,7 @@ section { padding-block: clamp(36px, 7vw, 68px); }
 section + section { border-top: 1px solid var(--line); }
 .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 .lead { color: var(--muted); font-size: 1.12rem; margin: 14px 0 22px; max-width: 58ch; }
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
+.hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 8px; font: 600 1rem var(--f);
   border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
 .btn.sek { background: transparent; color: var(--accent); }
@@ -46,6 +46,16 @@ section + section { border-top: 1px solid var(--line); }
 .knoepfe { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .klein { color: var(--muted); font-size: .88rem; margin-top: 10px; }
 /* Demo-Chat */
+.hero-sub { font-size: 1.3rem; font-weight: 600; color: #1e3a8a; margin: .35em 0 .7em; line-height: 1.35; }
+.hero-punkte { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; color: var(--muted); font-size: 1.05rem; }
+.hero-punkte li { position: relative; padding-left: 26px; }
+.hero-punkte li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 800; }
+.hero-punkte b { color: var(--ink, #0f172a); }
+.hero-knall { font-weight: 800; font-size: 1.1rem; margin: 0 0 16px; }
+.hero-bild { margin: 0; min-width: 0; }
+.hero-bild img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(15,23,42,.22); }
+.hero-bild figcaption { font-size: .68rem; color: var(--muted); margin-top: 8px; text-align: right; }
+.hero-bild figcaption a { color: inherit; }
 .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 18px 50px rgba(15,23,42,.12); display: grid; gap: 10px; }
 .demo .k { font-size: .72rem; font-family: var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .msg { padding: 10px 13px; border-radius: 12px; font-size: .92rem; line-height: 1.45; }
@@ -121,29 +131,25 @@ footer .marke { color: #fff; font-weight: 700; }
 <section><div class="wrap">
   <div class="hero">
     <div>
-      <p class="eyebrow">DEXXUS Software · Sicherheitsplaner</p>
-      <h1>Schluss mit aufwendiger Angebotserstellung.</h1>
-      <p style="font-size:1.35rem;font-weight:600;color:#1e3a8a;margin:.2em 0 .8em;line-height:1.35">Professionelles Angebot mit Sicherheitskonzept direkt im Plan – in wenigen Minuten.</p>
-      <p class="lead">Grundrissplan hochladen und die Sicherheitsanforderungen des Kunden eingeben – der Sicherheitsplaner zeichnet die passenden Komponenten für Videoüberwachung, Zutrittskontrolle, Alarmanlage und weitere Gewerke direkt in den Plan ein. Anschliessend erstellt er das Sicherheitskonzept nach Ihren Vorgaben und Erfahrungswerten, dazu die Materialliste und das Angebot – mit jeder Marke und Ihren eigenen Preisen.</p>
-      <div class="gewerke"><span style="background:var(--video)">Videoüberwachung</span><span style="background:var(--ts)">Videotürsprech</span><span style="background:var(--alarm)">Alarmanlage</span><span style="background:#6A4C93">Netzwerk</span><span style="background:#0E7490">+ eigene Fachrichtungen</span></div>
+      <p class="eyebrow">Neu · DEXXUS Planer Studio</p>
+      <h1>Plan rein. Offerte raus.</h1>
+      <p class="hero-sub">Der erste Sicherheitsplaner, der Alarm, Video, Videotürsprech und Zutritt in <b>einem</b> Plan zeichnet – und daraus sofort Offerte, Bestellliste und Projekt-PDF macht.</p>
+      <ul class="hero-punkte">
+        <li><b>Grundriss hochladen,</b> Symbole hineinziehen oder automatisch setzen lassen.</li>
+        <li><b>Jede Marke, Ihre Preise:</b> Offerte und Bestellliste entstehen beim Planen mit.</li>
+        <li><b>Projekt-PDF für den Kunden:</b> Deckblatt, Pläne mit Legende, Offerte – fertig.</li>
+      </ul>
+      <p class="hero-knall">Minuten statt Stunden. Und Ihr Kunde sieht sofort, was er bekommt.</p>
       <div class="knoepfe"><a class="btn" href="#test">Testversion 30 Tage gratis</a><a class="btn sek" href="#video">Video ansehen (60 Sek.)</a></div>
       <p class="klein">Für Windows · alles lokal – Ihre Pläne verlassen den PC nicht.</p>
     </div>
-    <div class="demo" aria-label="Beispiel: Chat zum Grundriss">
-      <div class="k">Chat · Erdgeschoss</div>
-      <div class="msg ich">8 Kameras 8 MP aussen, Rekorder für IP-Kameras, bei jeder Türe einen Türkontakt</div>
-      <div class="msg ki">
-        <div><span class="ok">–</span>8 × IP-Kamera Bullet 8 MP an Fassadenecken und Eingang</div>
-        <div><span class="ok">–</span>Rekorder 8 Kanal <b>Pro</b> – nicht das günstigere Lite-Modell</div>
-        <div class="g">Lite nimmt nur bis 6 MP auf · Bandbreite inkl. 20 % Reserve</div>
-        <div><span class="ok">–</span>7 × Türkontakt in der Zarge, Schlossseite</div>
-        <div><span class="ok">–</span>Festplatte 8 TB für 14 Tage · Wandhalter · Kabel 257 m</div>
-        <div style="margin-top:6px"><span class="chip">Legende EG</span><span class="chip">Offerte</span><span class="chip">Bestellliste</span></div>
-      </div>
-    </div>
+    <figure class="hero-bild">
+      <img src="media/DEXXUS_Planer_Studio_Plan.jpg" width="1100" height="880" alt="DEXXUS Planer Studio: fertig geplanter Grundriss mit Kameras, Bewegungsmeldern, Türkontakten, Rauchmeldern und Videomonitoren">
+      <figcaption>Grundriss: Ojap / Malyszkz, <a href="https://commons.wikimedia.org/wiki/File:Podorys_mileticova12.svg" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" rel="noopener">CC BY 3.0</a>, zugeschnitten und mit Symbolen ergänzt</figcaption>
+    </figure>
   </div>
   <div class="fakten">
-    <div><b>Alle Gewerke</b><span>Video, Türsprech, Alarm, Netzwerk – in einem Plan</span></div>
+    <div><b>Alle Produktgruppen</b><span>Video, Türsprech, Alarm, Netzwerk – in einem Plan</span></div>
     <div><b>Jede Marke</b><span>Ihre Preislisten, Ihre Margen, Ihre Lieferanten</span></div>
     <div><b>Alles lokal</b><span>Kein Cloud-Zwang, Pläne bleiben bei Ihnen</span></div>
     <div><b>Swiss made</b><span>DEXXUS Software der avotec AG</span></div>
@@ -219,7 +225,7 @@ footer .marke { color: #fff; font-weight: 700; }
   <div class="editionen">
     <div class="edition"><h3>Sicherheitsfirmen</h3><div class="ziel">Einzelplatz für Installateure und Planer</div>
       <div class="preis"><b>auf Anfrage</b><span>Testversion 30 Tage gratis</span></div>
-      <ul class="haken"><li>alle Funktionen, alle Gewerke</li><li>eigene Preislisten und Symbole</li><li>Updates inklusive</li></ul>
+      <ul class="haken"><li>alle Funktionen, alle Produktgruppen</li><li>eigene Preislisten und Symbole</li><li>Updates inklusive</li></ul>
       <div class="knoepfe"><a class="btn" href="#test">Testversion holen</a></div></div>
     <div class="edition hoch"><h3>Distributoren · Whitelabel</h3><div class="ziel">Ihre eigene Version für Ihre Kunden</div>
       <div class="preis"><b>ab CHF 4'800.–</b><span>plus Einrichtungsgebühr nach Kundenwunsch, je nach Umfang gemäss Vereinbarung</span></div>
