@@ -98,11 +98,11 @@ footer .marke { color: #fff; font-weight: 700; }
 .wl-orte { font-size: .82rem; color: #CBD5E1; margin-top: 10px; letter-spacing: .03em; }
 .wl-knoepfe { display: grid; gap: 8px; margin-top: 18px; }
 .wl-knoepfe span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 9px 10px; border-radius: 9px; font-weight: 700; font-size: .76rem; line-height: 1.25; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); }
-.wl-l1 { grid-template-columns: 1fr 1fr; }
+.wl-l1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .wl-l1 span:first-child { grid-column: 1 / -1; }
 .wl-l2 { grid-template-columns: 1fr; }
-.wl-l3 { grid-template-columns: repeat(3, 1fr); }
-.wl-knoepfe span { overflow-wrap: normal; }
+.wl-l3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wl-knoepfe span { overflow-wrap: anywhere; }
 @media (max-width: 480px) { .wl-l3 { grid-template-columns: 1fr; } }
 .wl-weitere > .box { display: flex; flex-direction: column; }
 .wl-weitere > .box > .wl-karte { flex: 1; display: flex; flex-direction: column; }
