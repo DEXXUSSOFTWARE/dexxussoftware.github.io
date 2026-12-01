@@ -1871,6 +1871,7 @@ const _renderDemo=render;render=function(...a){const r=_renderDemo.apply(this,a)
 /* ===== V9.2: nur manuelles Planen – Symbole werden von Hand gesetzt, keine Automatik / Erkennung ===== */
 if(typeof planErkennen==="function")planErkennen=async function(){return null;};
 autoSeite=async function(){};
+if(typeof vEinst==="function"){const _vEinst92=vEinst;vEinst=function(){if(ST.etab==="auto"||ST.etab==="regeln")ST.etab="brief";return _vEinst92();};}
 eRegeln=function(){return "";};
 if(typeof ST!=="undefined")ST.erk=false;
 </script>
