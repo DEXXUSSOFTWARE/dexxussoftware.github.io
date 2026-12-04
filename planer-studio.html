@@ -84,6 +84,11 @@ section + section { border-top: 1px solid var(--line); }
 .edition .preis { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .edition .preis b { font-size: 1.7rem; font-weight: 800; }
 .edition .preis span { color: var(--muted); font-size: .9rem; }
+.zusatz { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .95rem; }
+.zusatz caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.zusatz td { padding: 9px 0; border-top: 1px solid #E2E8F0; vertical-align: top; }
+.zusatz td:last-child { text-align: right; white-space: nowrap; font-weight: 700; padding-left: 14px; }
+.zusatz td span { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
 ul.haken { padding: 0; margin: 6px 0 0; } ul.haken li { list-style: none; margin: 4px 0; font-size: .95rem; position: relative; padding-left: 22px; }
 ul.haken li::before { content: "–"; color: var(--ok); font-weight: 800; position: absolute; left: 0; top: 0; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
@@ -231,10 +236,14 @@ footer .marke { color: #fff; font-weight: 700; }
   <div class="editionen">
     <div class="edition"><h3>Sicherheitsfirmen</h3><div class="ziel">Einzelplatz für Installateure und Planer</div>
       <div class="preis"><b>CHF 699.–</b><span>einmalig, inkl. 8.1 % MwSt. · Schweizer Version Deutsch</span></div>
-      <ul class="haken"><li>Lizenz Version 9 inkl. Updates – gratis im Download auf dexxus.ch</li><li>Planen, Sicherheitskonzept, Offerte, Bestellliste und Kataloge</li><li>alle Produktgruppen, eigene Preislisten und Symbole</li><li>kein Abo, kein Ablaufdatum</li></ul>
-      <p style="margin:14px 0 4px;font-weight:700">Zusatzpakete</p>
-      <ul class="haken"><li><b>Auftrag & Rechnung: CHF 199.–</b><br><span class="klein">Auftragsbestätigung, Akontorechnungen in % oder CHF, Schlussrechnung mit Abzug der Akontos, Swiss QR-Einzahlungsschein und Belegübersicht</span></li><li>Sprachpaket Englisch, Spanisch, Italienisch, Französisch: CHF 89.–*</li><li>zusätzlicher Arbeitsplatz (gleiche Firma): CHF 499.–</li><li>Supportpaket 30 Min. per TeamViewer: CHF 95.–</li></ul>
-      <p class="klein" style="margin:6px 0 0">Alle Lizenzen sind Einzelplatzlösungen, einmalig und ohne Abo. *Sprachpaket nur auf Anfrage. Testversion 30 Tage gratis – mit allen Zusatzpaketen.</p>
+      <ul class="haken"><li>Planen, Sicherheitskonzept, Offerte, Bestellliste und Kataloge</li><li>alle Produktgruppen, eigene Preislisten und Symbole</li><li>Version 9 inkl. Updates, kein Abo, kein Ablaufdatum</li></ul>
+      <table class="zusatz"><caption>Zusatzpakete</caption>
+        <tr><td><b>Auftrag & Rechnung</b><span>Auftragsbestätigung, Akonto- und Schlussrechnung, Swiss QR-Einzahlungsschein</span></td><td>CHF 199.–</td></tr>
+        <tr><td><b>Sprachpaket</b><span>Englisch, Französisch, Italienisch, Spanisch*</span></td><td>CHF 89.–</td></tr>
+        <tr><td><b>Zusätzlicher Arbeitsplatz</b><span>gleiche Firma</span></td><td>CHF 499.–</td></tr>
+        <tr><td><b>Supportpaket</b><span>30 Min. per TeamViewer</span></td><td>CHF 95.–</td></tr>
+      </table>
+      <p class="klein" style="margin:10px 0 0">Alle Lizenzen: Einzelplatz, einmalig, ohne Abo. *Sprachpaket nur auf Anfrage.<br><b>Testversion 30 Tage gratis – mit allen Zusatzpaketen.</b></p>
       <div class="knoepfe"><a class="btn" href="#test">Testversion holen</a></div></div>
     <div class="edition hoch"><h3>Distributoren · White-Label</h3><div class="ziel">Ihre eigene Version für Ihre Kunden</div>
       <div class="preis"><b>auf Anfrage</b><span>Preis und Umfang nach Vereinbarung</span></div>
