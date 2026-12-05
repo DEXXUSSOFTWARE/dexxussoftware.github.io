@@ -92,11 +92,10 @@
   }
   const heute = () => {
     const d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    const m = merkLesen("dx_s1").pop() || "";
-    if (m > t) return m;
-    if (m !== t) merk("dx_s1", t);
+    if ((merkLesen("dx_s1").pop() || "") < t) merk("dx_s1", t);
     return t;
   };
+  const heuteTest = () => { const t = heute(), m = merkLesen("dx_s1").pop() || ""; return m > t ? m : t; };   // nur für die Testtage
   function testStart(s) {
     const alle = merkLesen("dx_s0").concat(ISO.test(s || "") ? [s] : []).sort(), st = alle[0] || heute();
     if (merkLesen("dx_s0")[0] !== st) merk("dx_s0", st);
@@ -114,7 +113,7 @@
     }
     // Entscheid Markus 16.11.: 30 Tage gratis OHNE Grenze; danach still auf 3 pro Tag + Kauf-Banner (Grenze nicht bewerben)
     const start = testStart(sp.start);
-    const restTage = GRATIS_TAGE - tageZwischen(start, t);
+    const restTage = GRATIS_TAGE - tageZwischen(start, heuteTest());
     const heuteGenutzt = sp.zaehler && sp.zaehler.tag === t ? sp.zaehler.anzahl : 0;
     if (restTage > 0) return { art: "test", frei: Infinity, restTage, text: "Gratis-Test: noch " + restTage + " Tag" + (restTage === 1 ? "" : "e") };
     const frei = Math.max(0, GRATIS_PRO_TAG - heuteGenutzt);
