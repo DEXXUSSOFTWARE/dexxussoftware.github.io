@@ -89,6 +89,23 @@ section + section { border-top: 1px solid var(--line); }
 .zusatz td { padding: 9px 0; border-top: 1px solid #E2E8F0; vertical-align: top; }
 .zusatz td:last-child { text-align: right; white-space: nowrap; font-weight: 700; padding-left: 14px; }
 .zusatz td span { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.zusatz .zk { display: block; margin-top: 4px; font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.zusatz .zk:hover { text-decoration: underline; }
+.zk-ov { position: fixed; inset: 0; z-index: 9500; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+.zk-ov.an { display: flex; }
+.zk-box { background: var(--surface); color: var(--ink); border-radius: 14px; width: min(460px, 100%); max-height: 92vh; overflow: auto; padding: 18px 20px; display: grid; gap: 11px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.zk-box h3 { margin: 0; font-size: 1.15rem; }
+.zk-box label.w { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.zk-box label.w span { flex: 1; } .zk-box label.w b { white-space: nowrap; }
+.zk-box .f { display: grid; gap: 4px; font-size: .88rem; font-weight: 600; }
+.zk-box .f input { padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; background: var(--surface); color: var(--ink); }
+.zk-box .h { font-size: .82rem; color: var(--muted); margin: 0; }
+.zk-sum { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; border-top: 1px solid var(--line); padding-top: 9px; }
+.zk-agb { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; cursor: pointer; }
+.zk-fehler { color: #B91C1C; font-size: .88rem; min-height: 1em; margin: 0; }
+.zk-knopf { display: flex; gap: 8px; justify-content: flex-end; }
+.zk-knopf button { border: 0; border-radius: 9px; padding: 11px 16px; font: 600 .95rem var(--f); cursor: pointer; background: var(--line); color: var(--ink); }
+.zk-knopf button.los { background: #2563EB; color: #FFFFFF; } .zk-knopf button.los:disabled { opacity: .45; cursor: default; }
 ul.haken { padding: 0; margin: 6px 0 0; } ul.haken li { list-style: none; margin: 4px 0; font-size: .95rem; position: relative; padding-left: 22px; }
 ul.haken li::before { content: "–"; color: var(--ok); font-weight: 800; position: absolute; left: 0; top: 0; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
@@ -238,12 +255,12 @@ footer .marke { color: #fff; font-weight: 700; }
       <div class="preis"><b>CHF 699.–</b><span>einmalig, inkl. 8.1 % MwSt. · Schweizer Version Deutsch</span></div>
       <ul class="haken"><li>Planen, Sicherheitskonzept, Offerte, Bestellliste und Kataloge</li><li>alle Produktgruppen, eigene Preislisten und Symbole</li><li>Version 9 inkl. Updates, kein Abo, kein Ablaufdatum</li></ul>
       <table class="zusatz"><caption>Zusatzpakete</caption>
-        <tr><td><b>Auftrag & Rechnung</b><span>Auftragsbestätigung, Akonto- und Schlussrechnung, Swiss QR-Einzahlungsschein</span></td><td>CHF 199.–</td></tr>
-        <tr><td><b>Sprachpaket</b><span>Englisch, Französisch, Italienisch, Spanisch</span></td><td>CHF 89.–</td></tr>
+        <tr><td><b>Auftrag & Rechnung</b><span>Auftragsbestätigung, Akonto- und Schlussrechnung, Swiss QR-Einzahlungsschein</span></td><td>CHF 199.–<a class="zk" href="#kauf" data-zusatz="Planer Zusatz Auftrag &amp; Rechnung">Dazukaufen</a></td></tr>
+        <tr><td><b>Sprachpaket</b><span>Englisch, Französisch, Italienisch, Spanisch</span></td><td>CHF 89.–<a class="zk" href="#kauf" data-zusatz="Planer Zusatz Sprachpaket">Dazukaufen</a></td></tr>
         <tr><td><b>Zusätzlicher Arbeitsplatz</b><span>gleiche Firma</span></td><td>CHF 499.–</td></tr>
         <tr><td><b>Supportpaket</b><span>30 Min. per TeamViewer</span></td><td>CHF 95.–</td></tr>
       </table>
-      <p class="klein" style="margin:10px 0 0">Alle Lizenzen: Einzelplatz, einmalig, ohne Abo.<br><b>Testversion 30 Tage gratis – mit allen Zusatzpaketen.</b></p>
+      <p class="klein" style="margin:10px 0 0">Alle Lizenzen: Einzelplatz, einmalig, ohne Abo. Zusatzpakete kaufen Sie jederzeit zu Ihrer Lizenz dazu, ohne Rabatt.<br><b>Testversion 30 Tage gratis – mit allen Zusatzpaketen.</b></p>
       <div class="knoepfe"><a class="btn" href="#test">Testversion holen</a></div></div>
     <div class="edition hoch"><h3>Distributoren · White-Label</h3><div class="ziel">Ihre eigene Version für Ihre Kunden</div>
       <div class="preis"><b>auf Anfrage</b><span>Preis und Umfang nach Vereinbarung</span></div>
@@ -273,5 +290,57 @@ footer .marke { color: #fff; font-weight: 700; }
   <div><span class="marke">DEXXUS® Planer Studio</span> – eine DEXXUS Software der avotec AG · Pünten 4 · 8602 Wangen · <a href="mailto:info@dexxus.ch">info@dexxus.ch</a></div>
   <div style="margin-top:8px"><a href="https://dexxus.ch">dexxus.ch</a><a href="https://dexxus.ch/impressum.html">Impressum</a><a href="https://dexxus.ch/datenschutz.html">Datenschutz</a><a href="https://dexxus.ch/agb.html">AGB</a></div>
 </div></footer>
+<div class="zk-ov" id="zk-ov" role="dialog" aria-modal="true" aria-labelledby="zk-titel"><div class="zk-box">
+  <h3 id="zk-titel">Zusatzpaket zu Ihrer Lizenz kaufen</h3>
+  <p class="h">Für Käufer von DEXXUS® Planer Studio. Sie zahlen nur das Zusatzpaket. Danach erhalten Sie per E-Mail eine neue Lizenzdatei mit allen Ihren Paketen. Lesen Sie sie im Planer mit «Lizenz einlesen» ein, Ihre Projekte bleiben erhalten.</p>
+  <label class="w"><input type="checkbox" id="zk-sp"><span><b>Sprachpaket</b><br><small>Englisch, Französisch, Italienisch, Spanisch</small></span><b>CHF 89.00</b></label>
+  <label class="w"><input type="checkbox" id="zk-rg"><span><b>Auftrag &amp; Rechnung</b><br><small>Auftragsbestätigung, Akonto- und Schlussrechnung, QR-Einzahlungsschein</small></span><b>CHF 199.00</b></label>
+  <label class="f">Ihre Lizenznummer<input id="zk-nr" placeholder="z. B. L-2026-0012" autocomplete="off" aria-describedby="zk-fehler"></label>
+  <label class="f">Geräte-ID<input id="zk-ger" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" aria-describedby="zk-fehler"></label>
+  <p class="h">Beides steht im Planer unter «Lizenz» und in der E-Mail mit Ihrer Lizenzdatei.</p>
+  <div class="zk-sum"><span>Total inkl. 8.1 % MwSt.</span><span id="zk-total">CHF 0.00</span></div>
+  <label class="zk-agb"><input type="checkbox" id="zk-agb"><span>Ich akzeptiere die <a href="agb.html" target="_blank">AGB / Lizenzbedingungen</a> und die Datenschutzerklärung.</span></label>
+  <p class="zk-fehler" id="zk-fehler" role="alert" aria-live="assertive"></p>
+  <div class="zk-knopf"><button type="button" id="zk-zu">Abbrechen</button><button type="button" class="los" id="zk-los" disabled>Weiter zur Zahlung</button></div>
+  <p class="h" style="text-align:center">TWINT · PostFinance · Karte – sichere Zahlung über Payrexx (Schweiz).</p>
+</div></div>
+<script>
+(function () {
+  var ZAHLUNG = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
+  var ov = document.getElementById("zk-ov"), sp = document.getElementById("zk-sp"), rg = document.getElementById("zk-rg"),
+      nr = document.getElementById("zk-nr"), ger = document.getElementById("zk-ger"), agb = document.getElementById("zk-agb"),
+      los = document.getElementById("zk-los"), fehler = document.getElementById("zk-fehler"), zuletzt = null;
+  function total() { return (sp.checked ? 89 : 0) + (rg.checked ? 199 : 0); }
+  function zeigen() { document.getElementById("zk-total").textContent = "CHF " + total().toFixed(2); los.disabled = !agb.checked || !total(); fehler.textContent = ""; }
+  function auf(paket, knopf) {
+    zuletzt = knopf; sp.checked = /Sprach/.test(paket); rg.checked = /Rechnung/.test(paket); agb.checked = false;
+    zeigen(); ov.classList.add("an"); nr.focus();
+  }
+  function zu() { ov.classList.remove("an"); if (zuletzt) { zuletzt.focus(); } }
+  document.querySelectorAll("[data-zusatz]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); auf(b.getAttribute("data-zusatz"), b); }); });
+  [sp, rg, agb].forEach(function (c) { c.addEventListener("change", zeigen); });
+  los.addEventListener("click", function () {
+    var n = nr.value.trim().toUpperCase(), g = ger.value.toUpperCase().replace(/[^0-9A-F]/g, "");
+    if (!/^L-\d{4}-\d{3,5}$/.test(n)) { fehler.textContent = "Bitte die Lizenznummer eingeben, z. B. L-2026-0012."; nr.focus(); return; }
+    if (g.length !== 16) { fehler.textContent = "Bitte die Geräte-ID mit 16 Zeichen eingeben."; ger.focus(); return; }
+    var paket = sp.checked && rg.checked ? "Planer Zusatz beide" : sp.checked ? "Planer Zusatz Sprachpaket" : "Planer Zusatz Auftrag & Rechnung";
+    var zweck = "DEXXUS Planer Studio Zusatzpaket zu " + n;
+    var q = new URLSearchParams({invoice_amount: total().toFixed(2), invoice_currency: "1", invoice_number: zweck, contact_country: "204",
+                                 referenceId: ["WEB", paket, 0, "", g.match(/.{4}/g).join("-"), n].join("|")});
+    location.href = ZAHLUNG + (ZAHLUNG.indexOf("?") > -1 ? "&" : "?") + q.toString();
+  });
+  document.getElementById("zk-zu").addEventListener("click", zu);
+  ov.addEventListener("click", function (e) { if (e.target === ov) { zu(); } });
+  document.addEventListener("keydown", function (e) {
+    if (!ov.classList.contains("an")) { return; }
+    if (e.key === "Escape") { zu(); return; }
+    if (e.key !== "Tab") { return; }
+    var f = Array.prototype.filter.call(ov.querySelectorAll("input, button, a[href]"), function (el) { return !el.disabled; });
+    var erst = f[0], letzt = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === erst || !ov.contains(document.activeElement))) { e.preventDefault(); letzt.focus(); }
+    else if (!e.shiftKey && (document.activeElement === letzt || !ov.contains(document.activeElement))) { e.preventDefault(); erst.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
