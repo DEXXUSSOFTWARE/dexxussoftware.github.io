@@ -505,8 +505,8 @@ Freundliche Grüsse
       <ul><li>unbegrenzt ausführen</li><li>alle KI-Dienste</li><li>Updates inbegriffen</li><li>Team-Aktion: 4 Lizenzen −25 %, 10 Lizenzen −35 %</li></ul>
       <div class="lz" role="radiogroup" aria-label="Laufzeit">
         <button type="button" role="radio" data-j="1" aria-checked="true">1 Jahr<small>&nbsp;</small></button>
-        <button type="button" role="radio" data-j="2" aria-checked="false">2 Jahre<small>−10 %</small></button>
-        <button type="button" role="radio" data-j="3" aria-checked="false">3 Jahre<small>−20 %</small></button>
+        <button type="button" role="radio" data-j="2" aria-checked="false">2 Jahre<small>−5 %</small></button>
+        <button type="button" role="radio" data-j="3" aria-checked="false">3 Jahre<small>−10 %</small></button>
       </div>
       <div class="summe" id="ws-summe"></div>
       <a class="k p" href="#kaufen" id="ws-kauf"> Jetzt kaufen</a></div>
@@ -577,8 +577,8 @@ Freundliche Grüsse
     <div><div class="dk-lab">Laufzeit</div>
       <div class="lz dk-lauf" role="radiogroup" aria-label="Laufzeit">
         <button type="button" role="radio" data-j="1">1 Jahr<small>&nbsp;</small></button>
-        <button type="button" role="radio" data-j="2">2 Jahre<small>−10 %</small></button>
-        <button type="button" role="radio" data-j="3">3 Jahre<small>−20 % · Bestseller</small></button>
+        <button type="button" role="radio" data-j="2">2 Jahre<small>−5 %</small></button>
+        <button type="button" role="radio" data-j="3">3 Jahre<small>−10 % · Bestseller</small></button>
       </div></div>
     <div class="dk-z"><span id="dk-rech-t"></span><span id="dk-rech-b"></span></div>
     <div class="dk-spar" id="dk-spar"></div>
@@ -594,7 +594,7 @@ Freundliche Grüsse
 (function () {
   var ZAHLUNG = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";   // gleiche Payrexx-Seite wie alle DEXXUS-Pakete
   // Pakete = DEXXUS-Lizenzverwaltung (gleiche Namen und Monatspreise, damit Payrexx-Zahlung und Lizenz automatisch passen)
-  var EINZEL = 9.90, RABATT = {1: 0, 2: 10, 3: 20};
+  var EINZEL = 9.90, RABATT = {1: 0, 2: 5, 3: 10};
   var PAKETE = {1: {name: "DEXXUS WEB Shield", monat: 9.90}, 4: {name: "DEXXUS WEB Shield Team 4", monat: 29.70}, 10: {name: "DEXXUS WEB Shield Team 10", monat: 64.35}};
   var jahre = 3, anzahl = 1, zuletzt = null;            // 3 Jahre vorgewählt (Bestseller)
   var ov = document.getElementById("dk-ov"), agb = document.getElementById("dk-agb"), los = document.getElementById("dk-los");
@@ -611,7 +611,7 @@ Freundliche Grüsse
     document.getElementById("dk-rech-t").textContent = t;
     document.getElementById("dk-rech-b").textContent = chf(betrag());
     document.getElementById("dk-total").textContent = chf(betrag());
-    document.getElementById("dk-spar").textContent = spar > 0 ? "Sie sparen " + chf(spar) + " gegenüber dem Einzelpreis pro Monat" : "Tipp: 3 Jahre wählen und 20 % sparen";
+    document.getElementById("dk-spar").textContent = spar > 0 ? "Sie sparen " + chf(spar) + " gegenüber dem Einzelpreis pro Monat" : "Tipp: 3 Jahre wählen und 10 % sparen";
     los.disabled = !agb.checked;
   }
   function auf(knopf) { zuletzt = knopf; agb.checked = false; zeigen(); ov.classList.add("an"); document.getElementById("dk-zu").focus(); }

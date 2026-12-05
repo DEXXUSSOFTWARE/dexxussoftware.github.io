@@ -541,7 +541,7 @@
   </div>
   <div class="rechts">
     <div class="pr">CHF 9.90 <small>/ Monat</small></div>
-    <div class="anr">1 Jahr CHF 118.80 · 2 Jahre CHF 213.85 (−10 %) · 3 Jahre CHF 285.10 (−20 %)</div>
+    <div class="anr">1 Jahr CHF 118.80 · 2 Jahre CHF 225.70 (−5 %) · 3 Jahre CHF 320.75 (−10 %)</div>
     <a class="cta" href="#web-shield" id="ws-download" aria-disabled="true" title="Folgt, sobald WEB Shield im Store ist">Gratis herunterladen <small>(bald im Store)</small></a>
     <a class="cta" href="#kaufen" data-kauf="DEXXUS WEB Shield" style="margin-top:8px">Abo kaufen</a>
     <a href="web-shield.html" style="display:block;margin-top:8px;font-weight:600;color:#2563EB">Mehr zu WEB Shield →</a>
@@ -595,7 +595,7 @@
   var ZAHLUNG = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";   // Payrexx-Seite «DEXXUS – Lizenz kaufen» (wie alte Webseite)
   var P = {"DEXXUS Shield": {e: 49, f: "#0891B2", k: "SH"}, "DEXXUS Starter": {e: 19.90, f: "#4F46E5", k: "ST"}, "DEXXUS Privat": {e: 79, f: "#059669", k: "PR"},
            "KMU Pro": {m: 29, f: "#2563EB", k: "KP"}, "KMU Enterprise": {m: 49, f: "#1E3A8A", k: "KE"},
-           "DEXXUS WEB Shield": {m: 9.90, f: "#2563EB", k: "DX", r: {1: 0, 2: 10, 3: 20}, platz: "1 Browser"}};   // 16.11.2026
+           "DEXXUS WEB Shield": {m: 9.90, f: "#2563EB", k: "DX", platz: "1 Browser"}};   // 16.11.2026
   var RABATT_STD = {1: 0, 2: 5, 3: 10};
   var ov = document.getElementById("dk-ov"), lzk = ov.querySelectorAll(".dk-lz button"), agb = document.getElementById("dk-agb"), los = document.getElementById("dk-los");
   var akt = null, jahre = 1, rabatt = 0, zuletzt = null;
@@ -614,7 +614,7 @@
   function auf(paket, knopf) {
     akt = paket; zuletzt = knopf; agb.checked = false;
     var karte = knopf.closest("[data-abo]"), gew = karte && karte.querySelector('.laufzeit button[aria-checked="true"]');
-    var rmap = P[paket].r || RABATT_STD;                       // Laufzeitrabatt je Paket (WEB Shield 10/20 %)
+    var rmap = P[paket].r || RABATT_STD;                       // Laufzeitrabatt einheitlich 5/10 %
     lzk.forEach(function (b) { var j = +b.getAttribute("data-j"); b.setAttribute("data-r", rmap[j] || 0);
       b.querySelector("small").innerHTML = rmap[j] ? "−" + rmap[j] + " %" : "&nbsp;"; });
     jahre = gew ? +gew.getAttribute("data-jahre") : (knopf.getAttribute("data-jahre") ? +knopf.getAttribute("data-jahre") : 1);

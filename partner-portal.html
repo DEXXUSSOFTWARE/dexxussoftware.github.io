@@ -274,10 +274,12 @@ async function ppLogin() {
   try {
     var d = await (await fetch("portal/daten.json?" + Date.now())).json();
     var enc = new TextEncoder();
-    var k = ppHex(await crypto.subtle.digest("SHA-256", enc.encode("DXPP:" + code))).slice(0, 12);
+    var basis = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey", "deriveBits"]);
+    var k = d.v >= 2
+      ? ppHex(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode("DXPP-Kennung-v2"), iterations: d.iter, hash: "SHA-256" }, basis, 48))
+      : ppHex(await crypto.subtle.digest("SHA-256", enc.encode("DXPP:" + code))).slice(0, 12);
     var e = d.codes.filter(function (x) { return x.k === k; })[0];
     if (!e) { throw new Error("x"); }
-    var basis = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
     var ck = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: ppB64(e.s), iterations: d.iter, hash: "SHA-256" }, basis, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
     var roh = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ppB64(e.i) }, ck, ppB64(e.c));
     var key = await crypto.subtle.importKey("raw", roh, "AES-GCM", false, ["decrypt"]);
