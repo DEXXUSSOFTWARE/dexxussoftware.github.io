@@ -9,14 +9,14 @@
   const WERBUNG = [
     "Jetzt kaufen und profitieren – unbegrenzt ab CHF 9.90/Mt",
     "Ihre KI. Ihre Regeln. – jetzt Abo sichern",
-    "3 Jahre = 20 % sparen – jetzt profitieren",
+    "3 Jahre = 10 % sparen – jetzt profitieren",
     "Jeder Prompt ohne Shield ist ein offenes Fenster – jetzt schliessen",
     "Jetzt kaufen – oder sollen Ihre Daten im Web erscheinen?"
   ];
   const ABOS = [
     { jahre: 1, chf: "118.80", text: "1 Jahr", hinweis: "CHF 9.90/Monat" },
-    { jahre: 2, chf: "213.85", text: "2 Jahre", hinweis: "−10 %" },                // = DEXXUS-Rechnung (auf 5 Rp. gerundet)
-    { jahre: 3, chf: "285.10", text: "3 Jahre", hinweis: "−20 %" }
+    { jahre: 2, chf: "225.70", text: "2 Jahre", hinweis: "−5 %" },                // = DEXXUS-Rechnung (auf 5 Rp. gerundet)
+    { jahre: 3, chf: "320.75", text: "3 Jahre", hinweis: "−10 %" }
   ];
 
   /* JSON so lesen, dass Zahlen genau so bleiben, wie Python sie geschrieben hat (z. B. 49.0) */
