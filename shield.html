@@ -591,6 +591,10 @@
   </div>
 </div></div>
 <script>
+  /* Kauf aus dem Programm: ?geraet=XXXX… kommt automatisch mit, der Kunde tippt nichts ab */
+  function dxGeraet() { var g = (new URLSearchParams(location.search).get("geraet") || sessionStorage.getItem("dxGeraet") || "").toUpperCase().replace(/[^0-9A-F]/g, ""); if (g.length !== 16) return ""; sessionStorage.setItem("dxGeraet", g); return g.match(/.{4}/g).join("-"); }
+  dxGeraet();
+
 (function () {
   var ZAHLUNG = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";   // Payrexx-Seite «DEXXUS – Lizenz kaufen» (wie alte Webseite)
   var P = {"DEXXUS Shield": {e: 49, f: "#0891B2", k: "SH"}, "DEXXUS Starter": {e: 19.90, f: "#4F46E5", k: "ST"}, "DEXXUS Privat": {e: 79, f: "#059669", k: "PR"},
@@ -631,7 +635,7 @@
   los.addEventListener("click", function () {
     var p = P[akt], zweck = (akt.indexOf("DEXXUS") === 0 ? akt : "DEXXUS " + akt) + (p.m ? ", " + (jahre * 12) + " Monate" : ", unbefristet");
     if (!ZAHLUNG) { alert("Layout: hier geht es weiter zur Zahlung (" + zweck + ", " + chf(betrag()) + ")."); return; }
-    var q = new URLSearchParams({invoice_amount: betrag().toFixed(2), invoice_currency: "1", invoice_number: zweck, contact_country: "204", referenceId: ["WEB", akt, p.m ? jahre * 12 : 0].join("|")});
+    var q = new URLSearchParams({invoice_amount: betrag().toFixed(2), invoice_currency: "1", invoice_number: zweck, contact_country: "204", referenceId: ["WEB", akt, p.m ? jahre * 12 : 0].concat(dxGeraet() ? ["", dxGeraet()] : []).join("|")});
     location.href = ZAHLUNG + (ZAHLUNG.indexOf("?") > -1 ? "&" : "?") + q.toString();
   });
   document.getElementById("dk-zu").addEventListener("click", zu);
