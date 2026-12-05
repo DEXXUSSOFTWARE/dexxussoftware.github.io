@@ -295,12 +295,12 @@ footer .marke { color: #fff; font-weight: 700; }
   <p class="h">Für Käufer von DEXXUS® Planer Studio. Sie zahlen nur das Zusatzpaket. Danach erhalten Sie per E-Mail eine neue Lizenzdatei mit allen Ihren Paketen. Lesen Sie sie im Planer mit «Lizenz einlesen» ein, Ihre Projekte bleiben erhalten.</p>
   <label class="w"><input type="checkbox" id="zk-sp"><span><b>Sprachpaket</b><br><small>Englisch, Französisch, Italienisch, Spanisch</small></span><b>CHF 89.00</b></label>
   <label class="w"><input type="checkbox" id="zk-rg"><span><b>Auftrag &amp; Rechnung</b><br><small>Auftragsbestätigung, Akonto- und Schlussrechnung, QR-Einzahlungsschein</small></span><b>CHF 199.00</b></label>
-  <div class="f">Ihre Lizenznummer<input id="zk-nr" placeholder="z. B. L-2026-0012" autocomplete="off"></div>
-  <div class="f">Geräte-ID<input id="zk-ger" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off"></div>
+  <label class="f">Ihre Lizenznummer<input id="zk-nr" placeholder="z. B. L-2026-0012" autocomplete="off" aria-describedby="zk-fehler"></label>
+  <label class="f">Geräte-ID<input id="zk-ger" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" aria-describedby="zk-fehler"></label>
   <p class="h">Beides steht im Planer unter «Lizenz» und in der E-Mail mit Ihrer Lizenzdatei.</p>
   <div class="zk-sum"><span>Total inkl. 8.1 % MwSt.</span><span id="zk-total">CHF 0.00</span></div>
   <label class="zk-agb"><input type="checkbox" id="zk-agb"><span>Ich akzeptiere die <a href="agb.html" target="_blank">AGB / Lizenzbedingungen</a> und die Datenschutzerklärung.</span></label>
-  <p class="zk-fehler" id="zk-fehler"></p>
+  <p class="zk-fehler" id="zk-fehler" role="alert" aria-live="assertive"></p>
   <div class="zk-knopf"><button type="button" id="zk-zu">Abbrechen</button><button type="button" class="los" id="zk-los" disabled>Weiter zur Zahlung</button></div>
   <p class="h" style="text-align:center">TWINT · PostFinance · Karte – sichere Zahlung über Payrexx (Schweiz).</p>
 </div></div>
@@ -331,7 +331,15 @@ footer .marke { color: #fff; font-weight: 700; }
   });
   document.getElementById("zk-zu").addEventListener("click", zu);
   ov.addEventListener("click", function (e) { if (e.target === ov) { zu(); } });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("an")) { zu(); } });
+  document.addEventListener("keydown", function (e) {
+    if (!ov.classList.contains("an")) { return; }
+    if (e.key === "Escape") { zu(); return; }
+    if (e.key !== "Tab") { return; }
+    var f = Array.prototype.filter.call(ov.querySelectorAll("input, button, a[href]"), function (el) { return !el.disabled; });
+    var erst = f[0], letzt = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === erst || !ov.contains(document.activeElement))) { e.preventDefault(); letzt.focus(); }
+    else if (!e.shiftKey && (document.activeElement === letzt || !ov.contains(document.activeElement))) { e.preventDefault(); erst.focus(); }
+  });
 })();
 </script>
 </body>
