@@ -10,5 +10,5 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(n => { const k = n.clone(); caches.open(STAND).then(c => c.put(e.request, k)); return n; })));
     return;
   }
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(n => { const k = n.clone(); caches.open(STAND).then(c => c.put(e.request, k)); return n; }).catch(() => caches.match(e.request)));
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(n => { const k = n.clone(); caches.open(STAND).then(c => c.put(e.request, k)); return n; }).catch(() => caches.match(e.request).then(r => r || caches.match(e.request, { ignoreSearch: true }))));
 });
