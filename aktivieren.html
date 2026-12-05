@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lizenz aktivieren – DEXXUS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<style>
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#F4F6FC;color:#0F1E5A}
+header{background:#0F1E5A;color:#fff;padding:16px 24px;font-weight:800;font-size:20px;letter-spacing:.5px}
+main{max-width:640px;margin:40px auto;padding:0 20px}
+.box{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(15,30,90,.10);padding:28px}
+h1{margin:0 0 10px;font-size:26px}
+p{line-height:1.55;color:#33406E}
+.k{display:block;width:100%;box-sizing:border-box;text-align:center;font:700 18px inherit;font-family:inherit;padding:16px;border:0;border-radius:12px;background:#1E3FCC;color:#fff;cursor:pointer;text-decoration:none;margin:18px 0 8px}
+.k:hover,.k:focus-visible{background:#0F1E5A;outline:3px solid #FFD400;outline-offset:2px}
+.z{background:#fff;color:#1E3FCC;border:2px solid #1E3FCC;font-size:15px;padding:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:15px}
+dt{color:#55608A}dd{margin:0;font-weight:700}
+.f{background:#FFF3F3;color:#9B1C1C;border-radius:10px;padding:12px 14px}
+small{color:#55608A}
+</style></head>
+<body>
+<header>DEXXUS</header>
+<main><div class="box" id="box">
+<h1>Lizenz aktivieren</h1>
+<p id="info">Einen Moment …</p>
+</div>
+<p><small>Die Lizenz steht nur in Ihrer Adresszeile und wird nicht an unseren Server gesendet. Sie gilt nur auf dem PC mit der passenden Geräte-ID.</small></p>
+</main>
+<script>
+(function(){
+  var NAMEN={planer:"DEXXUS® Planer Studio",buero:"DEXXUS Bürosoftware",shield:"DEXXUS PC Shield",rollout:"DEXXUS Rollout"};
+  var box=document.getElementById("box"),info=document.getElementById("info");
+  var h=new URLSearchParams(location.hash.slice(1)),p=h.get("p")||"",l=h.get("l")||"";
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var text="",d=null;
+  try{
+    var b=l.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
+    text=new TextDecoder().decode(Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}));
+    d=JSON.parse(text).daten;
+  }catch(e){d=null}
+  if(!NAMEN[p]||!d){
+    info.outerHTML='<p class="f">Dieser Link ist unvollständig. Bitte verwenden Sie die angehängte Lizenzdatei aus der E-Mail oder antworten Sie auf die E-Mail.</p>';
+    return;
+  }
+  var prog=NAMEN[p];
+  info.outerHTML='<p>Lizenz für <b>'+esc(prog)+'</b>. Öffnen Sie diese Seite auf dem PC, auf dem das Programm installiert ist, und klicken Sie auf den Knopf.</p>'+
+    '<dl><dt>Lizenz-Nr.</dt><dd>'+esc(d.nr||"–")+'</dd><dt>Geräte-ID</dt><dd>'+esc(d.geraet||"–")+'</dd><dt>Gültig</dt><dd>'+(d.unbefristet?"unbefristet":esc(d.bis||"–"))+'</dd></dl>'+
+    '<a class="k" id="los" href="dexxus-'+p+':aktivieren?l='+encodeURIComponent(l)+'">Lizenz aktivieren</a>'+
+    '<p><small>Fragt der Browser «'+esc(prog)+' öffnen?», bestätigen Sie mit «Öffnen». Das Programm startet und die Lizenz ist sofort aktiv.</small></p>'+
+    '<button class="k z" id="datei" type="button">Lizenzdatei speichern (falls der Knopf nicht geht)</button>'+
+    '<p><small>Die gespeicherte Datei lesen Sie im Programm mit «Lizenz einlesen» ein.</small></p>';
+  document.getElementById("datei").onclick=function(){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([text],{type:"application/octet-stream"}));
+    a.download=(d.nr||"lizenz")+".dxlic";document.body.appendChild(a);a.click();a.remove();
+  };
+})();
+</script>
+</body></html>
