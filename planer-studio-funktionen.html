@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://dexxus.ch/planer-studio-funktionen.html">
+<title>Funktionsliste Testversion – DEXXUS® Planer Studio</title>
+<meta name="description" content="Alle Funktionen der DEXXUS® Planer Studio Testversion 9.5: Einstellungen, Grundriss, Symbole von Hand setzen, Offerte, Bestellliste, Projekt-PDF, Auftrag &amp; Rechnung mit Swiss QR, ERP-Export, Sprachen, Lizenz und Kauf.">
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 800; font-display: swap; src: url("fonts/Inter-ExtraBold.woff") format("woff"); }
+:root { --bg: #F1F5F9; --surface: #FFFFFF; --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --accent: #3B82F6;
+  --wissen: #8B5CF6; --deep: #0F172A; --on-deep: #FFFFFF; --ok: #10B981; --mark: #FEF3C7; --mark-ink: #92400E;
+  --video: #1F5FBF; --ts: #1E8C4E; --alarm: #C62828;
+  --f: "Inter", "Segoe UI", Arial, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0B1120; --surface: #141C2F; --ink: #E2E8F0;
+  --muted: #94A3B8; --line: #24304A; --accent: #60A5FA; --wissen: #A78BFA; --deep: #060B17; --ok: #34D399; --mark: #4A3A12; --mark-ink: #FCD34D; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0B1120; --surface: #141C2F; --ink: #E2E8F0; --muted: #94A3B8; --line: #24304A; --accent: #60A5FA;
+  --wissen: #A78BFA; --deep: #060B17; --ok: #34D399; --mark: #4A3A12; --mark-ink: #FCD34D; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f); }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+header.top { background: var(--deep); position: sticky; top: 0; z-index: 5; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
+.logo { text-decoration: none; display: grid; line-height: 1.1; }
+.logo b { color: #fff; font-weight: 800; font-size: 1.4rem; }
+.logo small { color: #60A5FA; font-size: .62rem; font-weight: 700; letter-spacing: .1em; }
+nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: .92rem; align-items: center; }
+nav a { color: #94A3B8; text-decoration: none; }
+nav a:hover { color: #fff; }
+nav a.cta { color: #fff; background: var(--accent); padding: 6px 12px; border-radius: 7px; font-weight: 600; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; margin: 0 0 12px; }
+h3 { margin: 0 0 6px; font-size: 1.05rem; }
+section { padding-block: clamp(36px, 7vw, 68px); }
+section + section { border-top: 1px solid var(--line); }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.lead { color: var(--muted); font-size: 1.12rem; margin: 14px 0 22px; max-width: 58ch; }
+.hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 8px; font: 600 1rem var(--f);
+  border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
+.btn.sek { background: transparent; color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.knoepfe { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.klein { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+/* Demo-Chat */
+.hero-sub { font-size: 1.3rem; font-weight: 600; color: #1e3a8a; margin: .35em 0 .7em; line-height: 1.35; }
+.hero-punkte { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; color: var(--muted); font-size: 1.05rem; }
+.hero-punkte li { position: relative; padding-left: 26px; }
+.hero-punkte li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 800; }
+.hero-punkte b { color: var(--ink, #0f172a); }
+.hero-knall { font-weight: 800; font-size: 1.1rem; margin: 0 0 16px; }
+.hero-bild { margin: 0; min-width: 0; }
+.hero-bild img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(15,23,42,.22); }
+.hero-bild figcaption { font-size: .68rem; color: var(--muted); margin-top: 8px; text-align: right; }
+.hero-bild figcaption a { color: inherit; }
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 18px 50px rgba(15,23,42,.12); display: grid; gap: 10px; }
+.demo .k { font-size: .72rem; font-family: var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.msg { padding: 10px 13px; border-radius: 12px; font-size: .92rem; line-height: 1.45; }
+.msg.ich { justify-self: end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; max-width: 88%; }
+.msg.ki { background: var(--bg); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.ki div { margin: 2px 0; } .msg.ki .ok { color: var(--ok); font-weight: 800; margin-right: 6px; }
+.msg.ki .g { color: var(--muted); font-size: .82rem; margin-left: 20px; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; font-size: .78rem; margin: 2px 3px 0 0; color: var(--muted); }
+.fakten { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-top: 26px; }
+.fakten div { padding: 16px; border-right: 1px solid var(--line); }
+.fakten div:last-child { border-right: 0; }
+.fakten b { display: block; font-size: 1.02rem; }
+.fakten span { color: var(--muted); font-size: .9rem; }
+.raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.karte { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.karte .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem; background: color-mix(in srgb, var(--accent) 14%, transparent); margin-bottom: 10px; }
+.karte p { color: var(--muted); font-size: .94rem; margin: 0; }
+.schritte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; padding: 0; margin: 0; }
+.schritte li { list-style: none; display: grid; gap: 8px; align-content: start; }
+.schritte li::before { counter-increment: s; content: counter(s); font: 800 1.6rem var(--f); color: var(--accent); }
+.schritte p { color: var(--muted); font-size: .95rem; margin: 0; }
+.editionen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.edition { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 22px; display: grid; gap: 8px; align-content: start; }
+.edition.hoch { border-left-color: var(--wissen); }
+.edition .ziel { color: var(--muted); font-size: .92rem; }
+.edition .preis { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.edition .preis b { font-size: 1.7rem; font-weight: 800; }
+.edition .preis span { color: var(--muted); font-size: .9rem; }
+.zusatz { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .95rem; }
+.zusatz caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.zusatz td { padding: 9px 0; border-top: 1px solid #E2E8F0; vertical-align: top; }
+.zusatz td:last-child { text-align: right; white-space: nowrap; font-weight: 700; padding-left: 14px; }
+.zusatz td span { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.kaufweg { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #EEF2FF; color: #0F1E5A; font-size: .92rem; }
+.kaufweg ol { margin: 6px 0; padding-left: 20px; }
+.kaufweg span { color: #475569; font-size: .85rem; }
+ul.haken { padding: 0; margin: 6px 0 0; } ul.haken li { list-style: none; margin: 4px 0; font-size: .95rem; position: relative; padding-left: 22px; }
+ul.haken li::before { content: "–"; color: var(--ok); font-weight: 800; position: absolute; left: 0; top: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.zwei > * { min-width: 0; overflow-wrap: anywhere; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; } details p { color: var(--muted); margin: 8px 0 0; }
+.band { background: var(--deep); color: var(--on-deep); border-radius: 16px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; }
+.band p { color: #CBD5E1; margin: 8px 0 0; }
+.gewerke { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.gewerke span { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; color: #fff; }
+footer { background: var(--deep); color: #94A3B8; font-size: .88rem; padding-block: 26px; }
+footer a { color: #CBD5E1; margin-right: 16px; }
+footer .marke { color: #fff; font-weight: 700; }
+@media (max-width: 900px) { .raster { grid-template-columns: 1fr 1fr; } .fakten, .schritte { grid-template-columns: 1fr 1fr; } }
+.wl-karte { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); color: #fff; padding: 24px 22px; margin-top: 12px; }
+.wl-kopf { display: flex; align-items: center; gap: 14px; }
+.wl-logo { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(15,23,42,.4); }
+.wl-name { font-size: clamp(1.4rem, 6vw, 1.9rem); font-weight: 900; letter-spacing: .1em; line-height: 1; }
+.wl-sub { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
+.wl-slogan { font-size: 1.35rem; font-weight: 800; font-style: italic; margin-top: 18px; }
+.wl-orte { font-size: .82rem; color: #CBD5E1; margin-top: 10px; letter-spacing: .03em; }
+.wl-knoepfe { display: grid; gap: 8px; margin-top: 18px; }
+.wl-knoepfe span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 9px 10px; border-radius: 9px; font-weight: 700; font-size: .76rem; line-height: 1.25; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); }
+.wl-l1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wl-l1 span:first-child { grid-column: 1 / -1; }
+.wl-l2 { grid-template-columns: 1fr; }
+.wl-l3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wl-knoepfe span { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .wl-l3 { grid-template-columns: 1fr; } }
+.wl-weitere > .box { display: flex; flex-direction: column; }
+.wl-weitere > .box > .wl-karte { flex: 1; display: flex; flex-direction: column; }
+.wl-weitere .wl-powered { margin-top: auto; padding-top: 14px; }
+.wl-knoepfe span:first-child { background: #fff; border-color: #fff; color: var(--wl); }
+.wl-knoepfe.wl-rot span:first-child { background: #C8102E; border-color: #C8102E; color: #fff; }
+.wl-knoepfe.wl-petrol span:first-child { background: #00C1C1; border-color: #00C1C1; color: #000028; }
+.wl-powered { font-size: .7rem; color: #94A3B8; margin-top: 14px; text-align: right; }
+.wl-weitere { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.wl-weitere > *, .wl-kopf > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .hero, .editionen, .zwei, .band, .wl-weitere { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .raster, .fakten, .schritte { grid-template-columns: 1fr; } .fakten div { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+.fl-kopf { padding-block: clamp(30px,6vw,56px) 0; }
+.fl { position: relative; }
+.fl .wz { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 0; }
+.fl .wz span { transform: rotate(-35deg); font-size: clamp(80px,16vw,220px); font-weight: 800; letter-spacing: .1em; color: var(--accent); opacity: .05; }
+.fl .wrap { position: relative; z-index: 1; }
+.fl .inh { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 22px; margin: 22px 0; }
+.fl .inh ol { margin: 6px 0 0; columns: 2; }
+.fl .inh a { text-decoration: none; color: var(--accent); }
+.fl .inh a:hover { text-decoration: underline; }
+.fl h2 { margin-top: 34px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); scroll-margin-top: 80px; }
+.fl h3 { margin-top: 18px; }
+.fl ul { margin: 6px 0 10px; padding-left: 22px; }
+.fl li { margin: 3px 0; }
+.fl .box { background: var(--mark); color: var(--mark-ink); border-radius: 10px; padding: 12px 16px; font-weight: 600; margin: 10px 0; }
+.fl table { border-collapse: collapse; width: 100%; background: var(--surface); margin: 8px 0 12px; font-size: .95rem; }
+.fl th, .fl td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+.fl th { background: var(--accent); color: #fff; }
+.fl td:last-child, .fl th:last-child { text-align: right; }
+.fl .tab { overflow-x: auto; }
+@media (max-width: 620px) { .fl .inh ol { columns: 1; } }
+@media (max-width: 980px) { .fl h2 { scroll-margin-top: 165px; } }
+@media (max-width: 500px) { .fl h2 { scroll-margin-top: 210px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><b>DEXXUS</b><small>PLANER STUDIO</small></a>
+  <nav><a href="planer-studio.html#funktionen">Funktionen</a><a href="planer-studio-funktionen.html" aria-current="page" style="color:#fff">Funktionsliste</a><a href="planer-studio.html#ablauf">So geht's</a><a href="planer-studio-demo.html" target="_blank" rel="noopener">Live-Demo</a><a href="planer-studio.html#distributoren">Für Distributoren</a><a href="planer-studio.html#preise">Preise</a><a href="planer-studio.html#faq">FAQ</a><a class="cta" href="planer-studio.html#test">Testversion 30 Tage</a></nav>
+</div></header>
+
+<main class="fl">
+<div class="wz" aria-hidden="true"><span>DEXXUS</span></div>
+<section class="fl-kopf"><div class="wrap">
+  <p class="eyebrow"><a href="planer-studio.html" style="text-decoration:none">DEXXUS® Planer Studio</a> · Funktionsliste</p>
+  <h1>Funktionsliste der Testversion</h1>
+  <p class="lead">Version 9.5 · Stand Dezember 2026. Alles, was DEXXUS® Planer Studio in den 30 Testtagen kann.</p>
+  <div class="knoepfe"><a class="btn" href="media/DEXXUS_Planer_Studio_Funktionsliste_Testversion.pdf" download>Als PDF herunterladen</a><a class="btn sek" href="planer-studio.html#test">Testversion 30 Tage gratis</a></div>
+  <nav class="inh" aria-label="Inhalt" style="display:block"><b>Inhalt</b><ol><li><a href="#k1">Testversion im Überblick</a></li><li><a href="#k2">Start und Bedienung</a></li><li><a href="#k3">Einstellungen</a></li><li><a href="#k4">Grundriss</a></li><li><a href="#k5">Planen</a></li><li><a href="#k6">Belege: Offerte, Bestellliste, Kataloge</a></li><li><a href="#k7">Projekt-PDF und Sicherheitskonzept</a></li><li><a href="#k8">Auftrag &amp; Rechnung (Zusatzpaket)</a></li><li><a href="#k9">ERP-Export</a></li><li><a href="#k10">Sprachen (Sprachpaket)</a></li><li><a href="#k11">Lizenz und Kauf</a></li><li><a href="#k12">Datenschutz und Datenhaltung</a></li></ol></nav>
+
+<h2 id="k1">1. Testversion im Überblick</h2>
+<ul><li>30 Tage kostenlos testen, ohne Verpflichtung, für Windows 10/11.</li>
+<li>Voller Funktionsumfang während der Testzeit, inklusive «Auftrag &amp; Rechnung» und aller fünf Sprachen.</li>
+<li>Kauf direkt im Programm: Die Lizenz wird nach der Zahlung per E-Mail mit einem Klick aktiviert. Projekte und Daten bleiben erhalten.</li></ul>
+
+<h2 id="k2">2. Start und Bedienung</h2>
+<ul><li>Geführter Ablauf in fünf Schritten: 1. Start · 2. Einstellungen · 3. Grundriss · 4. Planen · 5. Belege.</li>
+<li>Schritte oben direkt anwählbar, «Zurück» und «Weiter» führen der Reihe nach durch das Projekt.</li>
+<li>«Speichern» (Ctrl+S) speichert Projekt und Einstellungen lokal auf dem PC.</li>
+<li>Hilfe «i» auf jeder Seite: erklärt alle Knöpfe und Eingaben dieser Seite.</li>
+<li>Bedienoberfläche in Deutsch, Englisch, Französisch, Italienisch und Spanisch, sofort umschaltbar.</li></ul>
+
+<h2 id="k3">3. Einstellungen</h2>
+<h3>3.1 Benutzer &amp; Firma</h3>
+<ul><li>Firma und Briefkopf: Adresse, Telefon, E-Mail, Website, MwSt.-Nr., Logo und Belegfarbe mit Vorschau.</li>
+<li>Benutzer: Name, Funktion, Kürzel (Plankopf und Belegnummern), direkte Telefonnummer und E-Mail; Unterschrift auf der Offerte wählbar.</li>
+<li>Lizenznehmer auf dem Deckblatt.</li>
+<li>Zahlungsverbindung (Bank, IBAN oder QR-IBAN) und MwSt.-Satz für die Rechnungen.</li></ul>
+<h3>3.2 Lieferanten</h3>
+<ul><li>Lieferanten anlegen mit Kontakt, E-Mail für Bestellungen und eigener Kunden-Nr.</li>
+<li>Lieferantenliste aus Excel oder CSV einlesen, Excel-Vorlage zum Herunterladen, ohne Dubletten.</li></ul>
+<h3>3.3 Preislisten</h3>
+<ul><li>Preislisten der Lieferanten als Excel (.xlsx) oder CSV einlesen, Excel-Vorlage zum Herunterladen.</li>
+<li>Mehrere Hersteller und Produktgruppen pro Liste; Produktgruppe wird pro Zeile erkannt und kann bestätigt werden.</li>
+<li>Artikeltabelle mit Filter nach Produktgruppe, direkte Bearbeitung von Symbol, Produktgruppe, EKP netto und VP.</li>
+<li>Unvollständige Artikel anzeigen und ergänzen.</li></ul>
+<h3>3.4 Verkaufspreise</h3>
+<ul><li>Zuschlag auf den EKP für alle Produkte, in Prozent oder als Faktor.</li>
+<li>Zuschlag pro Hersteller mit Vorrang; Beispielrechnung «ergibt».</li></ul>
+<h3>3.5 Datenblätter &amp; Kataloge</h3>
+<ul><li>Datenblätter und Kataloge als PDF hochladen und lokal speichern.</li>
+<li>Seiten der verwendeten Produkte werden über die Art.-Nr. gefunden, auch von Hand zuordenbar.</li></ul>
+<h3>3.6 Symbole &amp; Farben</h3>
+<ul><li>Symbolstil wählbar: DEXXUS (gelb, eckig), VdS 2135, BHE-Zeichensymbole oder eigene Symboldatei (SVG/PNG).</li>
+<li>Farbe je Produktgruppe, Darstellung farbig oder einheitlich mit farbiger Nummer.</li>
+<li>Positionsnummer im Plan ein- oder ausblenden.</li></ul>
+<h3>3.7 Produktgruppen und Favoriten</h3>
+<ul><li>Produktgruppen pro Projekt wählen, z. B. Einbruchmeldeanlage (EMA), Videotürsprechanlage, Videoüberwachung.</li>
+<li>Mehrere Favoritenlisten, z. B. für Einfamilienhaus, Gewerbe oder Filiale; Favoriten von Hand oder aus allen Produkten.</li>
+<li>Zubehör pro Favorit mit Kürzel und Preis, wird pro Symbol in Offerte und Bestellliste übernommen.</li></ul>
+<h3>3.8 Projekt und Kunde</h3>
+<ul><li>Projekte anlegen, öffnen, kopieren und löschen, mit Versionen (V1, V2 …); Vorschau ohne Öffnen.</li>
+<li>Kundenstamm: Kundenlisten aus Excel oder CSV einlesen, Kunden erfassen, ins Projekt übernehmen, als CSV speichern.</li>
+<li>Standards: Einstellungen eines Projekts unter einem Namen speichern und in neue Projekte laden.</li></ul>
+
+<h2 id="k4">4. Grundriss</h2>
+<ul><li>Pläne als PDF, JPG oder PNG hochladen; jede PDF-Seite wird eine eigene Planseite.</li>
+<li>Geschoss pro Planseite (UG, EG, OG, DG …), Reihenfolge mit ▲ / ▼.</li>
+<li>Zuschneiden: nur den benötigten Planausschnitt behalten, z. B. ohne fremde Legende.</li>
+<li>Planseite in Originalgrösse öffnen oder löschen.</li></ul>
+
+<h2 id="k5">5. Planen</h2>
+<div class="box">Symbole werden von Hand gesetzt: Produkt anfassen und genau dort in den Plan ziehen, wo es hingehört.</div>
+<ul><li>Gesetzte Produkte erscheinen sofort mit Menge und Preis in Offerte und Bestellliste.</li>
+<li>Varianten pro Symbol, z. B. Kamera innen oder aussen.</li>
+<li>Symbol-Menü: Drehen, Kopieren (Ctrl+C, auch auf andere Geschosse), Duplizieren (Ctrl+D), Entfernen.</li>
+<li>Kameras mit Sichtkegel: Reichweite, Winkel und Richtung mit der Maus ziehen.</li>
+<li>Symbole als Option einzeichnen: in der Offerte mit Einzelpreis, aber nicht im Total.</li>
+<li>Filter nach Produktgruppe und Favoritenleiste.</li>
+<li>Symbolgrösse für das ganze Projekt, Beschriftung mit Bezeichnung und Art.-Nr. ein- oder ausblenden.</li>
+<li>Geschoss-Reiter, «Alles entfernen» pro Geschoss, Zoom − / + / 1:1 / ganz.</li>
+<li>Plankopf unter dem Plan direkt bearbeitbar (Projekt, Kunde, Datum, Version, Gezeichnet).</li></ul>
+
+<h2 id="k6">6. Belege: Offerte, Bestellliste, Kataloge</h2>
+<h3>6.1 Offerte</h3>
+<ul><li>Entsteht automatisch aus den Symbolen im Plan, gegliedert nach Geschoss.</li>
+<li>Variante pro Zeile tauschen, Preis und Total ändern sich sofort.</li>
+<li>Zubehör ohne Symbol, Reserve (10 % vom Warenwert), Rabatt in % oder CHF.</li>
+<li>Dienstleistungen und freie Positionen, z. B. Montage, Verkabelung, Programmierung, Einweisung.</li>
+<li>Einleitung, Konditionen, Lieferzeit und Bemerkungen direkt bearbeiten.</li>
+<li>Drucken / PDF und «Speichern unter …» als Excel, CSV oder XML.</li></ul>
+<h3>6.2 Bestellliste</h3>
+<ul><li>Gruppiert nach Lieferant mit Art.-Nr., Menge und EKP; wahlweise ohne Preise.</li>
+<li>Speichern als Excel oder CSV (z. B. für die Schnellbestellung im Shop) und als PDF.</li>
+<li>Fehlende Lieferanten- oder Herstellerangaben werden rot markiert.</li></ul>
+<h3>6.3 Kataloge &amp; Datenblätter</h3>
+<ul><li>Seiten auswählen und als Beilage ins Projekt-PDF übernehmen.</li>
+<li>Logos der Lieferanten abdecken, eigener Firmenname als Wasserzeichen.</li></ul>
+<h3>6.4 Belegübersicht</h3>
+<ul><li>Alle Offerten, Auftragsbestätigungen, Akonto- und Schlussrechnungen aller Projekte an einem Ort.</li>
+<li>Suchen nach Nummer, Kunde oder Projekt, filtern nach Belegart und Jahr, als Excel-Liste speichern.</li></ul>
+
+<h2 id="k7">7. Projekt-PDF und Sicherheitskonzept</h2>
+<ul><li>Ein Klick: Deckblatt, alle Pläne mit Legende und Plankopf, Offerte, Bestellliste und ausgewählte Kataloge in einer Datei.</li>
+<li>Sicherheitskonzept A4: pro Geschoss ein Blatt mit Plan, Legende und eigenem Plankopf.</li>
+<li>Im eigenen Auftritt mit Logo, Firmenfarbe und Absender.</li></ul>
+
+<h2 id="k8">8. Auftrag &amp; Rechnung (Zusatzpaket)</h2>
+<ul><li>Auftragsbestätigung aus der Offerte mit einem Klick, mit eigener Nummer und Datum.</li>
+<li>Akontorechnungen in % der Auftragssumme oder in CHF, jede mit eigener Nummer.</li>
+<li>Schlussrechnung mit Abzug aller Akontorechnungen und Restbetrag.</li>
+<li>Swiss QR-Einzahlungsschein auf allen Rechnungen; mit QR-IBAN QR-Referenz, sonst Creditor Reference (RF).</li>
+<li>Nummernkreise mit Jahr und Benutzerkürzel, z. B. AB26AB001 und R26AB001.</li>
+<li>Zahlungsfrist in Tagen bestimmt «Zahlbar bis» und die Konditionen.</li>
+<li>Erstellte Belege bleiben unverändert, auch wenn das Projekt später geändert wird.</li></ul>
+
+<h2 id="k9">9. ERP-Export</h2>
+<ul><li>Export-Profile pro ERP (z. B. Abacus, bexio), kopieren, als Datei speichern und weitergeben.</li>
+<li>Format, Trennzeichen, Dezimalzeichen und Zeichensatz einstellbar.</li>
+<li>Eine Zeile pro Geschoss oder ein Total pro Art.-Nr.; Spalten, Spaltennamen und Reihenfolge frei wählbar.</li>
+<li>Vorschau der ersten 5 Zeilen.</li></ul>
+
+<h2 id="k10">10. Sprachen (Sprachpaket)</h2>
+<ul><li>Deutsch ist immer enthalten.</li>
+<li>Englisch, Französisch, Italienisch und Spanisch: in der Testversion offen, danach mit dem Sprachpaket oder einem Paket mit Sprachen.</li></ul>
+
+<h2 id="k11">11. Lizenz und Kauf</h2>
+<div class="tab"><table><tr><th>Lizenz</th><th>Sprachen EN/FR/IT/ES</th><th>Auftrag &amp; Rechnung</th><th>Preis CHF</th></tr>
+<tr><td>Planer Studio</td><td>–</td><td>–</td><td>699.00</td></tr>
+<tr><td>Planer Studio + Sprachpaket</td><td>✓</td><td>–</td><td>788.00</td></tr>
+<tr><td>Planer Studio + Auftrag &amp; Rechnung</td><td>–</td><td>✓</td><td>898.00</td></tr>
+<tr><td>Planer Studio komplett</td><td>✓</td><td>✓</td><td>987.00</td></tr>
+<tr><td>Zusatzpaket Sprachen</td><td>✓</td><td></td><td>89.00</td></tr>
+<tr><td>Zusatzpaket Auftrag &amp; Rechnung</td><td></td><td>✓</td><td>199.00</td></tr></table></div>
+<ul><li>Einmalige Lizenz für Version 9 inkl. Updates, kein Abo, kein Ablaufdatum.</li>
+<li>Kauf im Programm mit «Jetzt kaufen»; der PC wird automatisch erkannt, nichts abschreiben.</li>
+<li>Zahlung mit TWINT, PostFinance oder Karte.</li>
+<li>Aktivierung per Klick auf «Lizenz aktivieren» in der E-Mail; die Lizenzdatei liegt zusätzlich bei.</li>
+<li>Zusatzpakete später dazukaufen, ohne Neuinstallation; Projekte bleiben erhalten.</li></ul>
+
+<h2 id="k12">12. Datenschutz und Datenhaltung</h2>
+<ul><li>Das Programm läuft lokal auf dem PC; Pläne und Kundendaten gehen nicht ins Internet.</li>
+<li>Projekte als Sicherungsdatei speichern.</li></ul>
+
+
+  <p class="klein" style="margin-top:28px">Änderungen vorbehalten.</p>
+  <div class="knoepfe"><a class="btn" href="planer-studio.html#test">Testversion holen</a><a class="btn sek" href="planer-studio.html#preise">Preise</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><span class="marke">DEXXUS® Planer Studio</span> – eine DEXXUS Software der avotec AG · Pünten 4 · 8602 Wangen · <a href="mailto:info@dexxus.ch">info@dexxus.ch</a></div>
+  <div style="margin-top:8px"><a href="https://dexxus.ch">dexxus.ch</a><a href="https://dexxus.ch/impressum.html">Impressum</a><a href="https://dexxus.ch/datenschutz.html">Datenschutz</a><a href="https://dexxus.ch/agb.html">AGB</a></div>
+</div></footer>
+</body>
+</html>
