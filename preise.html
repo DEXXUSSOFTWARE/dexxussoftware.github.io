@@ -1065,8 +1065,9 @@
   /* Kauf aus dem Programm: #geraet=XXXX… (im #-Teil, geht nicht an Statistik/Server) kommt automatisch mit, der Kunde tippt nichts ab */
   var DX_GER = (function () {
     var g = (new URLSearchParams(location.hash.slice(1)).get("geraet") || "").toUpperCase().replace(/[^0-9A-F]/g, "");
-    try { if (g.length === 16) { sessionStorage.setItem("dxGeraet", g); } else { g = sessionStorage.getItem("dxGeraet") || ""; } } catch (e) {}
-    if (/(^|&)geraet=/.test(location.hash.slice(1))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    var gespeichert = false;
+    try { if (g.length === 16) { sessionStorage.setItem("dxGeraet", g); gespeichert = true; } else { g = sessionStorage.getItem("dxGeraet") || ""; } } catch (e) {}
+    if (gespeichert) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
     return g.length === 16 ? g.match(/.{4}/g).join("-") : "";
   })();
   function dxGeraet() { return DX_GER; }
