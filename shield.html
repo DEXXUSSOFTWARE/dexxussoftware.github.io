@@ -530,7 +530,7 @@
   <span class="eyebrow">Neu · direkt im Browser</span>
   <h2>DEXXUS WEB Shield – schwärzt direkt in ChatGPT, Claude &amp; Copilot</h2>
   <p class="lead">Die Erweiterung für Edge und Chrome: Text oder Dokument einfügen, Frage oder Anweisung schreiben, «Ausführen». WEB Shield schwärzt auf Ihrem PC, sendet an die KI und zeigt die Antwort mit den echten Namen – alle Antworten werden gespeichert.</p>
-<div class="store-hinweis" role="note" style="max-width:900px;margin:14px auto;padding:12px 16px;border-radius:12px;background:#FAFAFF;border:1.5px solid #3B82F6;color:#1E3A8A;font-size:14.5px;line-height:1.5;text-align:left"><b style="color:#1D4ED8">WEB Shield ist im Microsoft Edge Add-ons Store.</b> <a href="https://microsoftedge.microsoft.com/addons/detail/llbfnokdmjjakbddhehkkbidhjbembmn" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700">Jetzt für Edge hinzufügen</a> – 30 Tage gratis. Google Chrome: in Prüfung bei Google – folgt in Kürze. App Shield auf dem Mobile und PC Shield für Windows funktionieren sofort.</div>
+<div class="store-hinweis" role="note" style="max-width:900px;margin:14px auto;padding:12px 16px;border-radius:12px;background:#FAFAFF;border:1.5px solid #3B82F6;color:#1E3A8A;font-size:14.5px;line-height:1.5;text-align:left"><b style="color:#1D4ED8">WEB Shield ist im Microsoft Edge Add-ons Store und im Chrome Web Store.</b> <a href="https://microsoftedge.microsoft.com/addons/detail/llbfnokdmjjakbddhehkkbidhjbembmn" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700">Jetzt für Edge hinzufügen</a> · <a href="https://chromewebstore.google.com/detail/dexxus-web-shield/mmkpinopmijfcccbmgpdjmmphoijddnm" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700">Jetzt für Chrome hinzufügen</a> – 30 Tage gratis. App Shield auf dem Mobile und PC Shield für Windows funktionieren sofort.</div>
 <div class="shband" aria-label="DEXXUS WEB Shield">
   <div class="ic" aria-hidden="true">DX</div>
   <div>
@@ -542,7 +542,7 @@
   <div class="rechts">
     <div class="pr">CHF 9.90 <small>/ Monat</small></div>
     <div class="anr">1 Jahr CHF 118.80 · 2 Jahre CHF 225.70 (−5 %) · 3 Jahre CHF 320.75 (−10 %)</div>
-    <a class="cta" href="#web-shield" id="ws-download" aria-disabled="true" title="Folgt, sobald WEB Shield im Store ist">Gratis herunterladen <small>(bald im Store)</small></a>
+    <a class="cta" href="web-shield.html#installation" id="ws-download">Gratis herunterladen</a>
     <a class="cta" href="#kaufen" data-kauf="DEXXUS WEB Shield" style="margin-top:8px">Abo kaufen</a>
     <a href="web-shield.html" style="display:block;margin-top:8px;font-weight:600;color:#2563EB">Mehr zu WEB Shield →</a>
   </div>
@@ -646,7 +646,6 @@
   document.getElementById("dk-zu").addEventListener("click", zu);
   ov.addEventListener("click", function (e) { if (e.target === ov) { zu(); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("an")) { zu(); } });
-  document.getElementById("ws-download").addEventListener("click", function (e) { e.preventDefault(); });   // Store-Link folgt
   var schwebe = document.getElementById("schwebe");
   addEventListener("scroll", function () { schwebe.classList.toggle("an", scrollY > innerHeight * 0.9); }, { passive: true });
   // Aus WEB Shield: shield.html?produkt=web-shield&jahre=2 öffnet direkt den Kauf
