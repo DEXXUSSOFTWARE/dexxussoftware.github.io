@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEXXUS Partnerprogramm</title>
+<title>Partner werden | DEXXUS</title>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7a0ae6f3-3157-462a-adf0-4d28d2832ae1"></script>
 <meta name="description" content="Das DEXXUS Partnerprogramm für Treuhänder und IT-Dienstleister.">
 <link rel="canonical" href="https://dexxus.ch/partner.html">
@@ -250,6 +250,7 @@
 var DX_PARTNER = [];
 function spEsc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function spListe() {
+  document.querySelector(".sp-bar").style.display = DX_PARTNER.length ? "" : "none";
   var k = document.getElementById("sp-kanton").value, el = document.getElementById("sp-liste");
   var l = DX_PARTNER.filter(function (p) { return !k || p.kantone.indexOf(k) >= 0; });
   if (!l.length) { el.innerHTML = '<div class="sp-leer">' + (DX_PARTNER.length ? "In diesem Kanton gibt es noch keinen Support-Partner." : "Die ersten Support-Partner werden zurzeit aufgenommen.") + ' <a href="#anmeldung" style="color:#2563EB;font-weight:600">Als Partner anmelden</a></div>'; return; }
