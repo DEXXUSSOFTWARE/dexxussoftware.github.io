@@ -17,7 +17,7 @@ de: {
   weiterePlatz: "Weitere Frage/Auftrag, z. B. «Mach es kürzer»",
   ausfuehren: "Ausführen", schwaerzenKopieren: "Schwärzen und kopieren", dokSumme: "{0} Dokumente · zusammen {1}",
   kopiertApp: "Geschwärzt und kopiert. In der KI-App einfügen und senden, die Antwort kopieren – dann:",
-  kopiertPC: "Geschwärzt und kopiert. In der KI einfügen und senden. Danach die Antwort kopieren und hier einfügen:",
+  kopiertPC: "Geschwärzt und kopiert. In der KI einfügen (Strg+V) und senden. Danach die Antwort kopieren und hier einfügen:",
   teilKopiert: "Teil {0} von {1} ist kopiert.", naechsterTeil: "Nächsten Teil kopieren ({0} von {1})",
   einfFeldPlatz: "Hier lange drücken und «Einfügen» wählen", uniPlatz: "Antwort der KI hier einfügen (Strg+V)",
   antwortEinfuegen: "Antwort einfügen", antwortUebernehmen: "Antwort übernehmen", nochmalKopieren: "Nochmals kopieren", zurueck: "Zurück",
