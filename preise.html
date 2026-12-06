@@ -95,6 +95,11 @@
 #w-preise .unten { max-width: 1160px; margin: 0 auto; padding: 8px 16px 72px; display: grid; gap: 18px; }
 #w-preise .karte { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
 #w-preise .karte h3 { margin: 0 0 8px; font-size: 18px; }
+#w-preise .zp { max-width: 1160px; margin: 0 auto; padding: 8px 16px 18px; }
+#w-preise .zusatz { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 15px; }
+#w-preise .zusatz td { padding: 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+#w-preise .zusatz td:last-child { text-align: right; white-space: nowrap; font-weight: 700; padding-left: 14px; }
+#w-preise .zusatz td span { display: block; color: var(--text-2); font-size: 14px; margin-top: 2px; }
 #w-preise .klein { font-size: 12.5px; color: var(--muted); }
 @media (max-width: 1080px) {
 #w-preise .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -601,6 +606,15 @@
       <p class="verkauf">Jetzt Abo kaufen und vom Einführungspreis profitieren.</p>
     </div>
   </article>
+</section>
+<section class="zp" id="zusatzpakete" aria-labelledby="zp-titel">
+  <div class="karte">
+    <h3 id="zp-titel">Zusatzpaket</h3>
+    <table class="zusatz">
+      <tr><td><b>Einrichtungspaket</b><span>Sofort startklar: Wir bereiten Ihre Firmendaten, Ihr Logo, Ihre Kundenliste sowie Ihre Artikel- und Preisliste (Excel oder CSV) vor. Sie lesen das Paket unter «Einstellungen → Lizenz» mit einem Klick ein.</span></td><td>CHF 380.– pauschal</td></tr>
+    </table>
+    <p class="klein" style="font-size:14px;color:var(--text-2);margin:10px 0 0">Für alle Pakete der Bürosoftware, einmalig, inkl. 8.1 % MWST. Bestellung per E-Mail an <a href="mailto:info@dexxus.ch?subject=Einrichtungspaket%20DEXXUS%20B%C3%BCrosoftware">info@dexxus.ch</a>.</p>
+  </div>
 </section>
 
 <!-- ================= TEIL 3: HINWEISE UND PREISRECHNER ================= -->
