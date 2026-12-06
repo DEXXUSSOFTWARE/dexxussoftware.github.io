@@ -1,5 +1,5 @@
 /* DEXXUS WEB Shield – Lizenz und Gratis-Grenzen.
-   Lizenzen sind normale DEXXUS-Lizenzen (Lizenzverwaltung, Payrexx), unterschrieben mit dem avotec-Schlüssel (Ed25519).
+   Lizenzen sind normale DEXXUS-Lizenzen (Lizenzverwaltung, Payrexx), unterschrieben mit dem DEXXUS-Schlüssel (Ed25519).
    Geprüft wird lokal mit dem öffentlichen Schlüssel – keine Verbindung ins Internet nötig. */
 "use strict";
 (function (glob) {
@@ -66,7 +66,7 @@
       const sig = b64(normal(wurzel.v.signatur));
       const key = await crypto.subtle.importKey("spki", b64(pubTest || PUB_SPKI_B64), { name: "Ed25519" }, false, ["verify"]);
       const echt = await crypto.subtle.verify({ name: "Ed25519" }, key, sig, bytes);
-      if (!echt) return { ok: false, fehler: "Unterschrift ungültig – die Lizenz ist nicht von avotec oder wurde verändert." };
+      if (!echt) return { ok: false, fehler: "Unterschrift ungültig – die Lizenz ist nicht von DEXXUS oder wurde verändert." };
       const daten = normal(wurzel.v.daten);
       const passt = /web\s*shield/i.test(daten.paket || "") || (daten.module || []).includes("web_shield");
       if (!passt) return { ok: false, fehler: "Diese Lizenz gilt nicht für DEXXUS WEB Shield (Paket: " + (daten.paket || "?") + ")." };
