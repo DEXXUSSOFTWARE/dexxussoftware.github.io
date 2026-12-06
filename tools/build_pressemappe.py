@@ -48,7 +48,7 @@ def draw_header(c):
     c.setFont(F_BOLD, 10.5)
     c.setFillColorRGB(*BLUE)
     tagline_baseline = 748.5354  # = 764.5354 - 16 (korrigierter Abstand)
-    c.drawString(L, tagline_baseline, "BÜRO · DOKUMENTE · KI · SHIELD   ·   ein Produkt der avotec AG")
+    c.drawString(L, tagline_baseline, "BÜRO · DOKUMENTE · KI · SHIELD")
 
     line_y = 741.4354
     c.setStrokeColorRGB(*BORDER)
@@ -137,7 +137,7 @@ UEBER_TEXT = (
     "QR-Code Einzahlungsschein, Korrespondenz, Projekte, Einkauf, Dokumente und eine KI-Suche – alles in einem Programm "
     "auf dem eigenen PC, ohne Cloud. Die interne KI arbeitet lokal; wer eine Online-KI nutzen will, schützt seine Daten "
     "mit DEXXUS Shield: Namen, Adressen und Bankdaten werden vor dem Senden geschwärzt und in der Antwort wieder eingesetzt. "
-    "Dazu kommen virtuelle Mitarbeiter, die Routinearbeit erledigen. DEXXUS ist ein Produkt der avotec AG, Wangen ZH."
+    "Dazu kommen virtuelle Mitarbeiter, die Routinearbeit erledigen."
 )
 
 CARDS = [
@@ -184,7 +184,7 @@ def main():
     out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "media", "DEXXUS_Pressemappe.pdf")
     c = canvas.Canvas(out, pagesize=A4)
     c.setTitle("DEXXUS – Pressemappe")
-    c.setAuthor("avotec AG")
+    c.setAuthor("DEXXUS")
 
     line_y = draw_header(c)
     y = line_y - 42.0
@@ -240,7 +240,7 @@ def main():
     y -= 23.0
     c.setFont(F_REG, 10.5)
     c.setFillColorRGB(*DARKISH)
-    c.drawString(L, y, "avotec AG · Pünten 4 · 8602 Wangen ZH   ·   dexxus.ch   ·   info@dexxus.ch")
+    c.drawString(L, y, "dexxus.ch   ·   info@dexxus.ch")
     y -= 24.0
     c.setFont(F_REG, 8.6)
     c.setFillColorRGB(*MUTED)
