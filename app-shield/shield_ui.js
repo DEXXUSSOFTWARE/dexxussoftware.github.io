@@ -754,7 +754,7 @@ async function klick(ev) {
       const b = $("sh").querySelector(".begriffe"); if (b) b.scrollTop = b.scrollHeight;
       const f = $("sh").querySelector('[data-feld="neuBegriff"]'); if (f) f.focus(); return;
     }
-    case "hilfe": return oeffne("https://www.dexxus.ch/hilfe.html#block-sh");
+    case "hilfe": return oeffne("https://www.dexxus.ch/hilfe.html#block-appshield");
     case "universal": EINST.ki = EINST.ki === "universal" ? "auto" : "universal"; einstSichern(); zeigen(); kiPruefen(); return meldung(T(EINST.ki === "universal" ? "universalAn" : "universalAus"), 4500);
     case "empfehlen": {
       const tx = T("empfehlenText"), u = "https://dexxus.ch/app-shield/";
