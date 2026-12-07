@@ -654,7 +654,6 @@ function imPlan(e){const r=$("#plansvg").getBoundingClientRect(),s=$("#scroll").
 function schliesseMenu(){document.querySelectorAll(".kmenu").forEach(k=>k.remove());}
 function markerNeu(m){const s=seite(),g=document.querySelector(`.mk[data-id="${m.id}"]`);if(g)g.outerHTML=markerSVG(m,s);}
 function drehSetzen(m,w){m.rot=((Math.round(w)%360)+360)%360;markerNeu(m);const sl=$("#dreh-sl"),n=$("#dreh-nr");if(sl)sl.value=m.rot;if(n&&document.activeElement!==n)n.value=m.rot;saveP();}
-function zaehlerNeu(){const z=$("#zaehler-box");if(z)z.innerHTML=zaehlerHTML(seite());}
 function oeffneMenu(m){schliesseMenu();const a=artikel(m.a),sc=$("#scroll"),svg=$("#plansvg"),ctm=svg.getScreenCTM(),sr=sc.getBoundingClientRect();
  const px=m.x*ctm.a+ctm.e-sr.left+sc.scrollLeft,py=m.y*ctm.d+ctm.f-sr.top+sc.scrollTop;
  const k=document.createElement("div");k.className="kmenu";k.style.left=Math.max(4,Math.min(px+50,sc.scrollLeft+sc.clientWidth-255))+"px";k.style.top=Math.max(4,py-20)+"px";
