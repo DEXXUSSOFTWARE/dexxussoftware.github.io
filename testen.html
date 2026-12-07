@@ -40,7 +40,7 @@
   <section class="karte aus" id="pc">
     <h1>DEXXUS Shield 30 Tage gratis testen</h1>
     <p>Der Download der Testversion für Windows startet automatisch. Falls nicht, klicken Sie auf den grünen Knopf.</p>
-    <a class="k gruen" id="dl" href="https://www.dropbox.com/scl/fi/t8ytdicarh91tdaaidihj/DEXXUS_Testversion_V21.0_2026-12-07.zip?rlkey=fg7tet0uuqpzg6um7y6p6taig&amp;dl=1">Testversion für Windows herunterladen</a>
+    <a class="k gruen" id="dl" data-umami-event="Download Testversion Bürosoftware" data-umami-event-seite="Testen" href="https://www.dropbox.com/scl/fi/t8ytdicarh91tdaaidihj/DEXXUS_Testversion_V21.0_2026-12-07.zip?rlkey=fg7tet0uuqpzg6um7y6p6taig&amp;dl=1">Testversion für Windows herunterladen</a>
     <a class="k rand" href="installation.html">Installationsanleitung</a>
     <h2 style="margin-top:18px">So geht es weiter</h2>
     <ol>
@@ -69,12 +69,17 @@
   }
   document.getElementById("pc").classList.remove("aus");
   var dl = document.getElementById("dl");
+  // automatischer Download wird in der Webseiten-Statistik gezählt (Master → Statistik)
+  function zaehlenUndLaden(n) {
+    if (window.umami && umami.track) { try { umami.track("Download Testversion Bürosoftware", {seite: "Testen (automatisch)"}); } catch (e) {} setTimeout(function () { location.href = dl.href; }, 300); return; }
+    if (n > 0) { setTimeout(function () { zaehlenUndLaden(n - 1); }, 200); } else { location.href = dl.href; }
+  }
   // aktuellste Testversion von der Startseite übernehmen (gleicher Link wie dexxus.ch → Download)
   fetch("index.html", {cache: "no-store"}).then(function (r) { return r.text(); }).then(function (h) {
     var m = h.match(/href="(https:\/\/www\.dropbox\.com\/[^"]*DEXXUS_Testversion[^"]*)"/);
     if (m) { var t = document.createElement("textarea"); t.innerHTML = m[1]; dl.href = t.value; }
   }).catch(function () {}).then(function () {
-    if (new URLSearchParams(location.search).get("auto") !== "0") { setTimeout(function () { location.href = dl.href; }, 900); }
+    if (new URLSearchParams(location.search).get("auto") !== "0") { setTimeout(function () { zaehlenUndLaden(10); }, 900); }
   });
 })();
 </script>
