@@ -9,7 +9,7 @@ body { background:#FAFAFF; color:#0F172A; font-family:"Segoe UI Variable Text","
 /* Mobile: nur die App. PC: Verkaufsseite, App live im Mobile-Rahmen in der Mitte */
 @media (max-width: 899px) {
   .mk-held-text, .mk-kis, .mk-mitte2, .mk-klein,
-  .dxw-top, .dx-leiste, .mk-kopf, .mk-oben, .mk-foto, .mk-vorteile, .mk-reihe, .mk-erkl, .mk-fuer, .mk-faq, .mk-preis, .mk-cta, .mk-schluss, .mk-adresse, .mk-fuss, .mk-probe { display:none !important; }
+  .dxw-top, .dx-leiste, .mk-foto, .mk-vorteile, .mk-reihe, .mk-erkl, .mk-fuer, .mk-faq, .mk-preis, .mk-cta, .mk-schluss, .mk-adresse, .mk-fuss, .mk-probe { display:none !important; }
   .mk-seite, .mk-mitte, .mk-held, .mk-handy-platz, .handy { display:contents; }
 }
 @media (min-width: 900px) {
@@ -23,11 +23,6 @@ body { background:#FAFAFF; color:#0F172A; font-family:"Segoe UI Variable Text","
   html, body { background:#E8EEFB; }
   body { display:block; padding:0; }
   .mk-seite { max-width:1200px; margin:24px auto 40px; background:var(--bg); border-radius:24px; padding:22px 40px 40px; box-shadow:0 20px 50px rgba(15,23,42,.12); text-align:center; }
-  .mk-kopf { display:flex; align-items:center; gap:14px; padding-bottom:18px; border-bottom:1px solid var(--line); }
-  .mk-logo { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; color:#2563EB; font-size:18px; }
-  .mk-logo b { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#1E3A8A,#2563EB); color:#FAFAFF; display:flex; align-items:center; justify-content:center; font-size:15px; }
-  .mk-sp { flex:1; } .mk-link { color:#475569; text-decoration:none; font-weight:600; font-size:15px; }
-  .mk-kauf { background:#16A34A; color:#FAFAFF; text-decoration:none; font-weight:800; border-radius:10px; padding:9px 16px; font-size:14.5px; }
   .mk-pille { display:inline-block; margin-top:30px; font-size:13px; font-weight:800; color:#2563EB; background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:99px; padding:4px 14px; }
   .mk-titel { font-size:54px; line-height:1.08; letter-spacing:-.03em; margin:16px auto 0; color:#0F172A; } .mk-titel span { color:#2563EB; }
   .mk-slogan { display:inline-block; margin-top:18px; font-size:24px; font-weight:800; color:#FAFAFF; background:linear-gradient(90deg,#1E3A8A,#2563EB); padding:9px 26px; border-radius:99px; box-shadow:0 12px 26px rgba(37,99,235,.25); }
