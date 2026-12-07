@@ -35,10 +35,10 @@ button.knopf.rot, a.knopf.rot { background: #F87171 !important; border: 0 !impor
 button.knopf.rot:hover, a.knopf.rot:hover { background: #EF4444 !important; }
 
 /* Kaufen = grün (einheitlich, ohne Schimmer) */
-:root body [data-kauf], :root body [data-kaufen], :root body #ws-kauf, :root body a.fn-k.gruen, :root body a.k.gruen, :root body a.sp-kauf, :root body a.knopf.gruen, :root body a.schwebe, :root body .kaufleiste a, :root body a.mk-k2, :root body a.dxw-btn, :root body button.pp-btn.gruen {
+:root body [data-kauf], :root body [data-kaufen], :root body #ws-kauf, :root body a.fn-k.gruen, :root body a.k.gruen, :root body a.knopf.gruen, :root body a.schwebe, :root body .kaufleiste a, :root body a.mk-k2, :root body a.dxw-btn, :root body button.pp-btn.gruen {
   background: #22C55E !important; border: 0 !important; color: #FAFAFF !important; font-weight: 700 !important; box-shadow: none !important; animation: none !important;
 }
-:root body [data-kauf]:hover, :root body [data-kaufen]:hover, :root body #ws-kauf:hover, :root body a.fn-k.gruen:hover, :root body a.k.gruen:hover, :root body a.sp-kauf:hover, :root body a.knopf.gruen:hover, :root body a.schwebe:hover, :root body .kaufleiste a:hover,
+:root body [data-kauf]:hover, :root body [data-kaufen]:hover, :root body #ws-kauf:hover, :root body a.fn-k.gruen:hover, :root body a.k.gruen:hover, :root body a.knopf.gruen:hover, :root body a.schwebe:hover, :root body .kaufleiste a:hover,
 :root body a.mk-k2:hover, :root body a.dxw-btn:hover, :root body button.pp-btn.gruen:hover { background: #16A34A !important; }
 :root body .cta.primaer[data-kauf], :root body .kaufleiste a[href*="komplett"] { background: #16A34A !important; }
 :root body .cta.primaer[data-kauf]:hover, :root body .kaufleiste a[href*="komplett"]:hover { background: #15803D !important; }
