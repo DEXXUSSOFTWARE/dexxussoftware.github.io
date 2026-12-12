@@ -85,14 +85,15 @@
   let lastInterimTranscript = "";
   let awaitingPartnerAnswer = false;
   let lastAskedMyQuestion = "";
+  let lastAskedAt = 0;
 
   function isEchoOfMyQuestion(transcript) {
-    if (!lastAskedMyQuestion) return false;
+    if (!lastAskedMyQuestion || (Date.now() - lastAskedAt) > 6000) return false;
     const tWords = String(transcript || "").toLowerCase().split(/\W+/).filter((w) => w.length > 2);
     const qWords = lastAskedMyQuestion.split(/\W+/).filter((w) => w.length > 2);
-    if (!tWords.length || !qWords.length) return false;
+    if (!tWords.length || !qWords.length || tWords.length > qWords.length + 3) return false;
     const matches = tWords.filter((w) => qWords.includes(w)).length;
-    return (matches / tWords.length) >= 0.6;
+    return (matches / tWords.length) >= 0.85;
   }
 
   function detectLang() {
@@ -693,6 +694,7 @@
       const myQ = state.questions[qIdx];
       awaitingPartnerAnswer = true;
       lastAskedMyQuestion = String(myQ || "").toLowerCase();
+      lastAskedAt = Date.now();
       const ansBubble = document.getElementById("ans-bubble");
       ansBubble.className = "bubble bubble-me-q";
       document.getElementById("ans-who").textContent = "Du · Frage an die Firma";
