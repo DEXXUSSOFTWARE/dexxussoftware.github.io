@@ -796,7 +796,8 @@
         const kb = Math.max(1, Math.round(f.size / 1024)) + " KB";
         const id = "doc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
         sessionFiles.set(id, f);
-        state.docs = state.docs.filter((existing) => existing.name !== f.name);
+        // Only replace a stale reloaded entry of the same name that has lost its in-memory File handle
+        state.docs = state.docs.filter((existing) => !(existing.name === f.name && !sessionFiles.has(existing.id || existing.name)));
         if (/\.(txt|md|csv)$/i.test(f.name)) {
           const reader = new FileReader();
           reader.onload = () => {
