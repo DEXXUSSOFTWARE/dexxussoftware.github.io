@@ -178,7 +178,19 @@
 
   function timeStamp() {
     const d = new Date();
-    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    const ss = String(d.getSeconds()).padStart(2, "0");
+    return dd + "." + mm + "." + yyyy + " " + hh + ":" + mi + ":" + ss;
+  }
+
+  function logTransmission(names) {
+    if (!names || !names.length) return;
+    state.rapport.push("[" + timeStamp() + "] Übermittelt (Dokumente): " + names.join(", "));
+    saveState();
   }
 
   function showDirectAnswer(question, answerText, recordToRapport, targetIndex, sessionId) {
@@ -334,17 +346,24 @@
   function renderDocs() {
     const box = document.getElementById("doc-list");
     const cnt = document.getElementById("doc-count");
+    const shareAllBtn = document.getElementById("btn-share-selected");
     const activeCount = state.docs.filter((d) => Boolean(d.text && d.text.trim())).length;
     cnt.textContent = activeCount + " aktiv";
     box.innerHTML = "";
     if (!state.docs.length) {
       box.innerHTML = "<div style='font-size:12px;color:#64748b'>Noch keine Dateien hochgeladen.</div>";
+      if (shareAllBtn) shareAllBtn.style.display = "none";
       return;
     }
     state.docs.forEach((d, i) => {
       const hasText = Boolean(d.text && d.text.trim());
       const row = document.createElement("div");
       row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;padding:9px 11px;border-radius:12px";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = Boolean(d.selected);
+      chk.style.cssText = "width:18px;height:18px;accent-color:#ea580c;flex-shrink:0;cursor:pointer";
+      chk.addEventListener("change", () => { d.selected = chk.checked; saveState(); updateShareSelectedBtn(); });
       const info = document.createElement("div");
       info.style.cssText = "min-width:0;flex:1";
       const nm = document.createElement("div");
@@ -357,48 +376,55 @@
         : "<span style='color:#ea580c;font-weight:700'>Text bitte unten einfügen (nur TXT/MD/CSV direkt lesbar)</span>");
       info.appendChild(nm);
       info.appendChild(meta);
-      const acts = document.createElement("div");
-      acts.style.cssText = "display:flex;align-items:center;gap:6px;flex-shrink:0";
-      const shareBtn = document.createElement("button");
-      shareBtn.type = "button";
-      shareBtn.textContent = "Freigeben";
-      shareBtn.style.cssText = "border:none;background:#0f172a;color:#ffffff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer";
-      shareBtn.addEventListener("click", () => shareDocument(d, shareBtn));
       const del = document.createElement("button");
       del.type = "button";
       del.textContent = "×";
       del.style.cssText = "border:none;background:#fee2e2;color:#b91c1c;border-radius:999px;width:26px;height:26px;font-weight:900;cursor:pointer;flex-shrink:0";
       del.addEventListener("click", () => { sessionFiles.delete(d.id || d.name); state.docs.splice(i, 1); saveState(); renderDocs(); });
-      acts.appendChild(shareBtn);
-      acts.appendChild(del);
+      row.appendChild(chk);
       row.appendChild(info);
-      row.appendChild(acts);
+      row.appendChild(del);
       box.appendChild(row);
     });
+    updateShareSelectedBtn();
   }
 
-  async function shareDocument(doc, btn) {
-    const file = sessionFiles.get(doc.id || doc.name) || (doc.text ? new File([doc.text], doc.name, { type: "text/plain" }) : null);
+  function updateShareSelectedBtn() {
+    const btn = document.getElementById("btn-share-selected");
+    if (!btn) return;
+    const selected = state.docs.filter((d) => d.selected);
+    btn.style.display = state.docs.length ? "inline-flex" : "none";
+    btn.disabled = selected.length === 0;
+    btn.style.opacity = selected.length ? "1" : "0.5";
+    btn.textContent = selected.length ? ("Ausgewählte freigeben (" + selected.length + ")") : "Dokumente per Haken auswählen";
+  }
+
+  async function shareSelectedDocuments() {
+    const btn = document.getElementById("btn-share-selected");
+    const selected = state.docs.filter((d) => d.selected);
+    if (!selected.length) return;
+    const files = selected.map((d) => sessionFiles.get(d.id || d.name)).filter(Boolean);
+    if (files.length < selected.length) {
+      btn.textContent = "Bitte Datei(en) nach Neustart neu hochladen";
+      setTimeout(updateShareSelectedBtn, 2200);
+      return;
+    }
     try {
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: doc.name, files: [file] });
+      const names = selected.map((d) => d.name);
+      if (navigator.canShare && navigator.canShare({ files })) {
+        await navigator.share({ title: "Bewerbungsunterlagen", files });
+        logTransmission(names);
         return;
       }
-      if (navigator.share) {
-        await navigator.share({ title: doc.name, text: doc.text ? doc.text.slice(0, 2000) : doc.name });
-        return;
-      }
-      if (file) {
+      files.forEach((file) => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(file);
-        a.download = doc.name;
+        a.download = file.name;
         a.click();
-        btn.textContent = "✓ Bereit";
-        setTimeout(() => { btn.textContent = "Freigeben"; }, 1500);
-        return;
-      }
-      btn.textContent = "Neu wählen";
-      setTimeout(() => { btn.textContent = "Freigeben"; }, 1800);
+      });
+      logTransmission(names);
+      btn.textContent = "✓ " + files.length + " Datei(en) dokumentiert & bereit";
+      setTimeout(updateShareSelectedBtn, 1800);
     } catch (_) {}
   }
 
@@ -446,15 +472,21 @@
       state.rapport.forEach((line) => {
         const isPartner = line.includes("] Gegenseite") || line.includes("] Gesprächspartner:");
         const isMyQuestion = line.includes("] Du · Frage:");
+        const isSystem = line.includes("] Übermittelt") || line.includes("] Einwilligung");
         const div = document.createElement("div");
-        div.className = "bubble " + (isPartner ? "bubble-partner" : (isMyQuestion ? "bubble-me-q" : "bubble-me"));
+        div.className = "bubble " + (isSystem ? "bubble-partner" : (isPartner ? "bubble-partner" : (isMyQuestion ? "bubble-me-q" : "bubble-me")));
         div.style.fontSize = "12.5px";
+        if (isSystem) {
+          div.style.alignSelf = "stretch";
+          div.style.maxWidth = "100%";
+          div.style.background = "#e2e8f0";
+        }
         const who = document.createElement("span");
         who.className = "bubble-who";
-        const m = line.match(/^\[[^\]]+\]\s*([^:]+):\s*([\s\S]*)$/);
-        who.textContent = m ? m[1] : (isPartner ? "Gegenseite" : "Du · KI-Antwort");
+        const m = line.match(/^\[([^\]]+)\]\s*([^:]+):\s*([\s\S]*)$/);
+        who.textContent = m ? (m[2] + " · " + m[1]) : (isPartner ? "Gegenseite" : "Du · KI-Antwort");
         const txt = document.createElement("div");
-        txt.textContent = m ? m[2] : line;
+        txt.textContent = m ? m[3] : line;
         div.appendChild(who);
         div.appendChild(txt);
         body.appendChild(div);
@@ -500,7 +532,7 @@
     if (syncInputs) {
       document.getElementById("cv-text").value = state.cvText;
       const ct = document.getElementById("consent-text");
-      if (ct && state.consentText) ct.value = state.consentText;
+      if (ct && typeof state.consentText === "string") ct.value = state.consentText;
     }
     document.getElementById("cv-text").disabled = !active;
 
@@ -672,7 +704,7 @@
       lastAskedMyQuestion = "";
       lastInterimTranscript = "";
       state.recordingAllowed = true;
-      state.rapport = [];
+      state.rapport = ["[" + timeStamp() + "] Einwilligung: Gegenseite hat Text-Aufzeichnung bestätigt."];
       saveState();
       renderAll(false);
       showView("live");
@@ -750,6 +782,7 @@
       document.getElementById("q-drawer").classList.remove("open");
     });
 
+    document.getElementById("btn-share-selected").addEventListener("click", shareSelectedDocuments);
     document.getElementById("btn-upload-doc").addEventListener("click", () => {
       if (!hasValidLicenseProof()) return openPayModal();
       document.getElementById("cv-file").click();
@@ -763,13 +796,13 @@
         if (/\.(txt|md|csv)$/i.test(f.name)) {
           const reader = new FileReader();
           reader.onload = () => {
-            state.docs.unshift({ id, name: f.name, size: kb, text: String(reader.result || "").slice(0, 6000) });
+            state.docs.unshift({ id, name: f.name, size: kb, text: String(reader.result || "").slice(0, 6000), selected: true });
             saveState();
             renderDocs();
           };
           reader.readAsText(f);
         } else {
-          state.docs.unshift({ id, name: f.name, size: kb, text: "" });
+          state.docs.unshift({ id, name: f.name, size: kb, text: "", selected: true });
           saveState();
           renderDocs();
         }
