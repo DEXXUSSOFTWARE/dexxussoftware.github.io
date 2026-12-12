@@ -56,6 +56,125 @@
     }
   };
 
+  const UI_TEXT = {
+    de: {
+      audioChip: "Audioanwendung", videoMode: "Videoanwendung", audioMode: "Audioanwendung",
+      callType: "Gesprächsart", consentLbl: "Einwilligung für Text-Rapport (editierbar)",
+      consentDef: "Sind Sie einverstanden, dass ich unser Gespräch als Text für meine persönliche Nachbereitung aufzeichne?",
+      copyConsent: "Text für Chat kopieren", consentYes: "Gegenseite sagt JA · KI + Rapport starten",
+      consentNo: "Abgelehnt / nur Live-KI (kein Rapport)", endCall: "Beenden",
+      recOn: "● Rapport aktiv", recOff: "Nur Live-KI", btnLic: "Lizenz", btnAct: "Aktivieren",
+      localTag: "Lokal", drawerLbl: "Meine Frage an die Firma", close: "Schliessen",
+      askMyQ: "Diese Frage jetzt stellen (im Chat als «Du · Frage»)", openFragen: "Meine Fragen (an die Firma)",
+      cvTitle: "Dokumente (100 % lokal)", uploadDoc: "Datei hochladen", shareSel: "Ausgewählte freigeben",
+      freeText: "Freier Text für die KI", cvPh: "Lebenslauf, Erfahrungen oder Stelleninserat hier eingeben…",
+      save: "Speichern", onlineAi: "Optionale Online-KI (eigener Key)",
+      aiLocal: "Nur lokal (kein Datenversand)", aiOpenAi: "ChatGPT (eigener API-Key)", aiGemini: "Google Gemini (eigener API-Key)",
+      aiKeyPh: "Optional eigener API-Key",
+      aiSendCv: "Bei Online-KI kurzen Text-Auszug an meinen gewählten Anbieter (OpenAI / Google) senden. Ohne Häkchen bleibt alles zu 100 % lokal.",
+      qTitle: "Meine Fragen an die Firma", qSub: "Erscheinen im Live-Gespräch über den Button «Fragen» mit ▲ / ▼.",
+      qPh: "Neue Frage eintippen…", addQ: "Hinzufügen",
+      rapTitle: "Text-Rapport", newCall: "Neues Gespräch", copyRap: "Rapport kopieren", dlRap: "Als TXT speichern",
+      navStart: "Start", navLive: "Live", navCv: "Dateien", navQ: "Fragen", navRap: "Rapport",
+      payTitle: "Vollversion freischalten", paySub: "Einmalkauf ohne Abo · gültig für 1 PC + 1 Mobile (Geräte-geschützt via license.dexxus.ch).",
+      buyBtn: "Jetzt kaufen (TWINT / Karte / Apple Pay)", haveKey: "Lizenzschlüssel bereits erhalten?",
+      actMob: "Mobile aktivieren", deactMob: "Dieses Mobile abmelden (Gerät wechseln)"
+    },
+    en: {
+      audioChip: "Audio mode", videoMode: "Video app", audioMode: "Audio app",
+      callType: "Interview type", consentLbl: "Consent for text report (editable)",
+      consentDef: "Do you agree that I record our conversation as text for my personal review?",
+      copyConsent: "Copy text for chat", consentYes: "Interviewer says YES · Start AI + Report",
+      consentNo: "Declined / Live AI only (no report)", endCall: "End",
+      recOn: "● Report active", recOff: "Live AI only", btnLic: "License", btnAct: "Activate",
+      localTag: "Local", drawerLbl: "My question for the company", close: "Close",
+      askMyQ: "Ask this question now (in chat as «You · Question»)", openFragen: "My Questions (for the company)",
+      cvTitle: "Documents (100% local)", uploadDoc: "Upload file", shareSel: "Share selected",
+      freeText: "Free text for AI", cvPh: "Paste CV, experience, or job description here…",
+      save: "Save", onlineAi: "Optional online AI (own key)",
+      aiLocal: "Local only (no data sent)", aiOpenAi: "ChatGPT (own API key)", aiGemini: "Google Gemini (own API key)",
+      aiKeyPh: "Optional own API key",
+      aiSendCv: "Send a short text excerpt to my chosen online AI provider (OpenAI / Google). Unchecked stays 100% local.",
+      qTitle: "My Questions for the Company", qSub: "Shown during the live call via the «Questions» button with ▲ / ▼.",
+      qPh: "Type a new question…", addQ: "Add",
+      rapTitle: "Text Report", newCall: "New call", copyRap: "Copy report", dlRap: "Save as TXT",
+      navStart: "Start", navLive: "Live", navCv: "Files", navQ: "Questions", navRap: "Report",
+      payTitle: "Unlock Full Version", paySub: "One-time purchase, no subscription · valid for 1 PC + 1 Mobile (protected via license.dexxus.ch).",
+      buyBtn: "Buy now (Card / Apple Pay / TWINT)", haveKey: "Already have a license key?",
+      actMob: "Activate mobile", deactMob: "Deactivate this mobile (switch device)"
+    },
+    fr: {
+      audioChip: "Mode audio", videoMode: "Application vidéo", audioMode: "Application audio",
+      callType: "Type d'entretien", consentLbl: "Consentement pour le rapport texte (modifiable)",
+      consentDef: "Acceptez-vous que j'enregistre notre entretien en texte pour mon suivi personnel ?",
+      copyConsent: "Copier le texte pour le chat", consentYes: "Accord OUI · Lancer IA + Rapport",
+      consentNo: "Refusé / IA en direct uniquement (sans rapport)", endCall: "Terminer",
+      recOn: "● Rapport actif", recOff: "IA directe", btnLic: "Licence", btnAct: "Activer",
+      localTag: "Local", drawerLbl: "Ma question à l'entreprise", close: "Fermer",
+      askMyQ: "Poser cette question maintenant", openFragen: "Mes questions (à l'entreprise)",
+      cvTitle: "Documents (100 % local)", uploadDoc: "Téléverser un fichier", shareSel: "Partager la sélection",
+      freeText: "Texte libre pour l'IA", cvPh: "Collez votre CV, expérience ou offre d'emploi ici…",
+      save: "Enregistrer", onlineAi: "IA en ligne optionnelle (propre clé)",
+      aiLocal: "Local uniquement (aucun envoi)", aiOpenAi: "ChatGPT (propre clé API)", aiGemini: "Google Gemini (propre clé API)",
+      aiKeyPh: "Clé API personnelle (optionnel)",
+      aiSendCv: "Envoyer un court extrait à mon fournisseur IA choisi (OpenAI / Google). Sans coche, tout reste 100 % local.",
+      qTitle: "Mes questions à l'entreprise", qSub: "Affichées en direct via le bouton «Questions» avec ▲ / ▼.",
+      qPh: "Saisir une nouvelle question…", addQ: "Ajouter",
+      rapTitle: "Rapport texte", newCall: "Nouvel appel", copyRap: "Copier le rapport", dlRap: "Enregistrer TXT",
+      navStart: "Départ", navLive: "Direct", navCv: "Fichiers", navQ: "Questions", navRap: "Rapport",
+      payTitle: "Débloquer la version complète", paySub: "Achat unique sans abonnement · valable pour 1 PC + 1 Mobile (via license.dexxus.ch).",
+      buyBtn: "Acheter maintenant (TWINT / Carte / Apple Pay)", haveKey: "Vous avez déjà une clé de licence ?",
+      actMob: "Activer le mobile", deactMob: "Désactiver ce mobile (changer d'appareil)"
+    },
+    it: {
+      audioChip: "Modalità audio", videoMode: "App video", audioMode: "App audio",
+      callType: "Tipo di colloquio", consentLbl: "Consenso per il rapporto testo (modificabile)",
+      consentDef: "Acconsente che io registri il nostro colloquio come testo per il mio riepilogo personale?",
+      copyConsent: "Copia testo per la chat", consentYes: "Accetta SÌ · Avvia IA + Rapporto",
+      consentNo: "Rifiutato / solo IA live (nessun rapporto)", endCall: "Termina",
+      recOn: "● Rapporto attivo", recOff: "Solo IA live", btnLic: "Licenza", btnAct: "Attiva",
+      localTag: "Locale", drawerLbl: "La mia domanda per l'azienda", close: "Chiudi",
+      askMyQ: "Poni questa domanda ora", openFragen: "Le mie domande (all'azienda)",
+      cvTitle: "Documenti (100% locale)", uploadDoc: "Carica file", shareSel: "Condividi selezionati",
+      freeText: "Testo libero per l'IA", cvPh: "Inserisci CV, esperienze o annuncio di lavoro…",
+      save: "Salva", onlineAi: "IA online opzionale (chiave propria)",
+      aiLocal: "Solo locale (nessun invio)", aiOpenAi: "ChatGPT (chiave API propria)", aiGemini: "Google Gemini (chiave API propria)",
+      aiKeyPh: "Chiave API opzionale",
+      aiSendCv: "Invia un breve estratto al provider IA scelto (OpenAI / Google). Senza spunta tutto resta 100% locale.",
+      qTitle: "Le mie domande per l'azienda", qSub: "Visibili nel colloquio tramite il pulsante «Domande» con ▲ / ▼.",
+      qPh: "Scrivi una nuova domanda…", addQ: "Aggiungi",
+      rapTitle: "Rapporto testo", newCall: "Nuova chiamata", copyRap: "Copia rapporto", dlRap: "Salva TXT",
+      navStart: "Avvio", navLive: "Live", navCv: "File", navQ: "Domande", navRap: "Rapporto",
+      payTitle: "Sblocca versione completa", paySub: "Acquisto unico senza abbonamento · valido per 1 PC + 1 Mobile (via license.dexxus.ch).",
+      buyBtn: "Acquista ora (TWINT / Carta / Apple Pay)", haveKey: "Hai già una chiave di licenza?",
+      actMob: "Attiva mobile", deactMob: "Disattiva questo mobile (cambia dispositivo)"
+    },
+    es: {
+      audioChip: "Modo audio", videoMode: "App de vídeo", audioMode: "App de audio",
+      callType: "Tipo de entrevista", consentLbl: "Consentimiento para informe de texto (editable)",
+      consentDef: "¿Está de acuerdo en que registre nuestra conversación en texto para mi repaso personal?",
+      copyConsent: "Copiar texto para el chat", consentYes: "Acepta SÍ · Iniciar IA + Informe",
+      consentNo: "Rechazado / solo IA en vivo (sin informe)", endCall: "Finalizar",
+      recOn: "● Informe activo", recOff: "Solo IA", btnLic: "Licencia", btnAct: "Activar",
+      localTag: "Local", drawerLbl: "Mi pregunta para la empresa", close: "Cerrar",
+      askMyQ: "Hacer esta pregunta ahora", openFragen: "Mis preguntas (a la empresa)",
+      cvTitle: "Documentos (100% local)", uploadDoc: "Subir archivo", shareSel: "Compartir seleccionados",
+      freeText: "Texto libre para la IA", cvPh: "Pega tu CV, experiencia o descripción del puesto…",
+      save: "Guardar", onlineAi: "IA online opcional (clave propia)",
+      aiLocal: "Solo local (sin envío de datos)", aiOpenAi: "ChatGPT (clave API propia)", aiGemini: "Google Gemini (clave API propia)",
+      aiKeyPh: "Clave API opcional",
+      aiSendCv: "Enviar un breve extracto a mi proveedor de IA elegido (OpenAI / Google). Sin marcar permanece 100% local.",
+      qTitle: "Mis preguntas para la empresa", qSub: "Aparecen en directo con el botón «Preguntas» y ▲ / ▼.",
+      qPh: "Escribe una nueva pregunta…", addQ: "Añadir",
+      rapTitle: "Informe de texto", newCall: "Nueva llamada", copyRap: "Copiar informe", dlRap: "Guardar TXT",
+      navStart: "Inicio", navLive: "Vivo", navCv: "Archivos", navQ: "Preguntas", navRap: "Informe",
+      payTitle: "Desbloquear versión completa", paySub: "Pago único sin suscripción · válido para 1 PC + 1 Móvil (vía license.dexxus.ch).",
+      buyBtn: "Comprar ahora (Tarjeta / Apple Pay / TWINT)", haveKey: "¿Ya tienes una clave de licencia?",
+      actMob: "Activar móvil", deactMob: "Desactivar este móvil (cambiar dispositivo)"
+    }
+  };
+  function U() { return UI_TEXT[state.lang] || UI_TEXT.de; }
+
   let state = {
     lang: "de",
     unlocked: false,
@@ -506,13 +625,59 @@
   function renderAll(syncInputs) {
     const t = T();
     const loc = L();
+    const u = U();
     const active = hasValidLicenseProof();
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
 
     document.getElementById("lang-sel").value = state.lang;
     document.body.classList.toggle("audio-only", Boolean(state.audioOnly));
     document.getElementById("btn-audio-mode").classList.toggle("active", Boolean(state.audioOnly));
+    setTxt("btn-audio-mode", u.audioChip);
     document.getElementById("mode-video").className = "btn btn-sm " + (state.audioOnly ? "btn-sec" : "btn-navy");
     document.getElementById("mode-audio").className = "btn btn-sm " + (state.audioOnly ? "btn-navy" : "btn-sec");
+    setTxt("mode-video", u.videoMode);
+    setTxt("mode-audio", u.audioMode);
+    setTxt("lbl-call-type", u.callType);
+    setTxt("lbl-consent", u.consentLbl);
+    setTxt("btn-copy-consent", u.copyConsent);
+    setTxt("btn-consent-yes", u.consentYes);
+    setTxt("btn-consent-no", u.consentNo);
+    setTxt("btn-end-call", u.endCall);
+    setTxt("q-drawer-lbl", u.drawerLbl);
+    setTxt("btn-close-drawer", u.close);
+    setTxt("btn-ask-my-q", u.askMyQ);
+    setTxt("btn-open-fragen", u.openFragen);
+    setTxt("cv-title", u.cvTitle);
+    setTxt("btn-upload-doc", u.uploadDoc);
+    setTxt("lbl-free-text", u.freeText);
+    setPh("cv-text", u.cvPh);
+    setTxt("btn-save-cv", u.save);
+    setTxt("lbl-online-ai", u.onlineAi);
+    setTxt("opt-ai-local", u.aiLocal);
+    setTxt("opt-ai-openai", u.aiOpenAi);
+    setTxt("opt-ai-gemini", u.aiGemini);
+    setPh("ai-key", u.aiKeyPh);
+    setTxt("lbl-ai-send-cv", u.aiSendCv);
+    setTxt("q-title", u.qTitle);
+    setTxt("q-sub", u.qSub);
+    setPh("new-q-input", u.qPh);
+    setTxt("btn-add-q", u.addQ);
+    setTxt("rap-title", u.rapTitle);
+    setTxt("btn-new-call", u.newCall);
+    setTxt("btn-copy-rap", u.copyRap);
+    setTxt("btn-dl-rap", u.dlRap);
+    setTxt("nav-start", u.navStart);
+    setTxt("nav-live", u.navLive);
+    setTxt("nav-cv", u.navCv);
+    setTxt("nav-q", u.navQ);
+    setTxt("nav-rap", u.navRap);
+    setTxt("pay-title", u.payTitle);
+    setTxt("pay-sub", u.paySub);
+    setTxt("btn-buy-payrexx", u.buyBtn);
+    setTxt("have-key-lbl", u.haveKey);
+    setTxt("btn-activate-key", u.actMob);
+    setTxt("btn-deactivate-key", u.deactMob);
 
     const pill = document.getElementById("status-pill");
     pill.textContent = active ? t.modeActive : t.modePreview;
@@ -520,9 +685,9 @@
 
     const rec = document.getElementById("rec-badge");
     rec.className = "rec-badge " + (state.recordingAllowed ? "on" : "off");
-    rec.textContent = state.recordingAllowed ? "● Rapport aktiv" : "Nur Live-KI";
+    rec.textContent = state.recordingAllowed ? u.recOn : u.recOff;
 
-    document.getElementById("btn-open-pay").textContent = active ? "Lizenz" : "Aktivieren";
+    document.getElementById("btn-open-pay").textContent = active ? u.btnLic : u.btnAct;
     const buyLink = document.getElementById("btn-buy-payrexx");
     if (buyLink) buyLink.href = "../job-interview-optimizer.html?lang=" + encodeURIComponent(state.lang) + "#checkout";
     document.getElementById("btn-deactivate-key").style.display = active ? "inline-flex" : "none";
@@ -530,7 +695,14 @@
     document.getElementById("ai-provider").value = state.aiProvider;
     document.getElementById("ai-key").value = state.apiKey;
     document.getElementById("ai-send-cv").checked = Boolean(state.allowAiCv);
-    document.getElementById("live-source-tag").textContent = state.aiProvider === "local" ? "Lokal" : state.aiProvider.toUpperCase();
+    document.getElementById("live-source-tag").textContent = state.aiProvider === "local" ? u.localTag : state.aiProvider.toUpperCase();
+
+    const defaultConsents = Object.values(UI_TEXT).map((x) => x.consentDef);
+    if (defaultConsents.includes(state.consentText)) {
+      state.consentText = u.consentDef;
+      const ctEl = document.getElementById("consent-text");
+      if (ctEl) ctEl.value = state.consentText;
+    }
 
     if (syncInputs) {
       document.getElementById("cv-text").value = state.cvText;

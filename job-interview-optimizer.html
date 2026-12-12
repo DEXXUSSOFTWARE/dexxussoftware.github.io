@@ -716,10 +716,10 @@
         <span>JOB INTERVIEW OPTIMIZER</span>
       </a>
       <nav class="cust-links">
-        <a onclick="showTab('t8')">Funktionen</a>
-        <a onclick="showTab('t7')">Mobile-App</a>
-        <a onclick="showTab('t6')">Wegweiser</a>
-        <a onclick="showTab('t8')">AGB &amp; Info</a>
+        <a id="nav-feat" onclick="showTab('t8')">Funktionen</a>
+        <a id="nav-mob" onclick="showTab('t7')">Mobile-App</a>
+        <a id="nav-guide" onclick="showTab('t6')">Wegweiser</a>
+        <a id="nav-agb" onclick="openJioAgb(event)">AGB &amp; Info</a>
         <a class="cust-nav-cta" onclick="openPayModal('Sofort-Aktivierung (Mobile &amp; PC)', false)">Jetzt nur CHF 49.–</a>
         <select id="v5-lang" class="v5-lang-sel" aria-label="Sprache wählen" onchange="setCulture(this.value)"><option value="dach" selected>DE</option><option value="us">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
       </nav>
@@ -833,12 +833,12 @@
         <div class="guide-box">
           <div class="guide-head">
             <div>
-              <h2 style="margin:0 0 3px;font-size:19px;font-weight:900;color:#0f172a">🧭 Vorbereitungs-Wegweiser (Dein fixer 8-Schritte-Ablauf)</h2>
-              <p style="margin:0;font-size:13px;color:#475569">Arbeite diese <b>8 Punkte vor dem Interview</b> der Reihe nach ab – so hast du für jede klassische Frage sofort die perfekte Antwort bereit:</p>
+              <h2 id="guide-title" style="margin:0 0 3px;font-size:19px;font-weight:900;color:#0f172a">Vorbereitungs-Wegweiser (Dein fixer 8-Schritte-Ablauf)</h2>
+              <p id="guide-sub" style="margin:0;font-size:13px;color:#475569">Arbeite diese <b>8 Punkte vor dem Interview</b> der Reihe nach ab – so hast du für jede klassische Frage sofort die perfekte Antwort bereit:</p>
             </div>
-            <button class="btn-sec" style="font-size:12px;padding:7px 12px" onclick="showTab('t3')">📎 Schritt 1: Lebenslauf hochladen →</button>
+            <button id="guide-step1-btn" class="btn-sec" style="font-size:12px;padding:7px 12px" onclick="showTab('t3')">Schritt 1: Lebenslauf hochladen →</button>
           </div>
-          <div class="guide-steps">
+          <div class="guide-steps" id="guide-steps-list">
             <div class="guide-step done"><div class="guide-num">1</div><div><strong>Lebenslauf hochladen</strong><span>PDF / Zeugnisse unter «Dateien» ablegen</span></div></div>
             <div class="guide-step done"><div class="guide-num">2</div><div><strong>Infos über die Firma</strong><span>Was macht die Firma genau &amp; warum dort?</span></div></div>
             <div class="guide-step done"><div class="guide-num">3</div><div><strong>60-Sek.-Vorstellung</strong><span>Kurz &amp; souverän auf «Erzählen Sie von sich»</span></div></div>
@@ -1149,6 +1149,120 @@ function setTimeSlot(slot) {
   updateDeadline();
 }
 
+const PAGE_I18N = {
+  dach: {
+    navFeat: 'Funktionen', navMob: 'Mobile-App', navGuide: 'Wegweiser', navAgb: 'AGB & Info',
+    prevBar: 'Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.',
+    actBtn: 'Jetzt aktivieren (CHF 49.00) →',
+    guideTitle: 'Vorbereitungs-Wegweiser (Dein fixer 8-Schritte-Ablauf)',
+    guideSub: 'Arbeite diese 8 Punkte vor dem Interview der Reihe nach ab – so hast du für jede klassische Frage sofort die perfekte Antwort bereit:',
+    step1Btn: 'Schritt 1: Lebenslauf hochladen →',
+    steps: [
+      ['Lebenslauf hochladen','PDF / Zeugnisse unter «Dateien» ablegen'],
+      ['Infos über die Firma','Was macht die Firma genau & warum dort?'],
+      ['60-Sek.-Vorstellung','Kurz & souverän auf «Erzählen Sie von sich»'],
+      ['Meine Stärken','2–3 stärkste Erfolge mit Beispielen'],
+      ['Meine Schwächen','Ehrlich + wie du aktiv daran arbeitest'],
+      ['In 5–10 Jahren','Deine Ziele & langfristige Motivation'],
+      ['Lohn & Startdatum','Realistische Bandbreite & Verfügbarkeit'],
+      ['Fragen an Interviewer','Kluge Rückfragen an die Firma bereithalten']
+    ]
+  },
+  us: {
+    navFeat: 'Features', navMob: 'Mobile App', navGuide: 'Prep Guide', navAgb: 'Terms & Info',
+    prevBar: 'Preview Mode (Free Download) · Explore all features – editing unlocks upon activation.',
+    actBtn: 'Activate now ($59.00) →',
+    guideTitle: 'Preparation Guide (Your 8-Step Interview Roadmap)',
+    guideSub: 'Complete these 8 steps before your interview so every classic question has a clear, confident answer ready:',
+    step1Btn: 'Step 1: Upload Resume →',
+    steps: [
+      ['Upload Resume','Store CV / certificates locally under «Files»'],
+      ['Company Research','What the company does & why you want to join'],
+      ['60-Sec Introduction','Crisp & confident answer to «Tell me about yourself»'],
+      ['My Strengths','2–3 strongest achievements with concrete examples'],
+      ['My Weaknesses','Honest + how you actively improve'],
+      ['In 5–10 Years','Your career goals & long-term motivation'],
+      ['Salary & Start Date','Realistic range & availability'],
+      ['Questions to Ask','Smart follow-up questions for the interviewer']
+    ]
+  },
+  fr: {
+    navFeat: 'Fonctions', navMob: 'App Mobile', navGuide: 'Guide', navAgb: 'CGV & Info',
+    prevBar: 'Mode Aperçu (Téléchargement gratuit) · Découvrez toutes les fonctions – saisie débloquée après activation.',
+    actBtn: 'Activer maintenant (€ 54.00) →',
+    guideTitle: 'Guide de préparation (Votre parcours en 8 étapes)',
+    guideSub: 'Préparez ces 8 points avant l’entretien pour avoir une réponse claire et assurée à chaque question classique :',
+    step1Btn: 'Étape 1 : Importer le CV →',
+    steps: [
+      ['Importer le CV','Déposer CV / certificats dans «Fichiers»'],
+      ['Infos sur l’entreprise','Activité principale & motivation pour ce poste'],
+      ['Présentation 60 sec','Réponse claire à «Parlez-moi de vous»'],
+      ['Mes points forts','2–3 réussites concrètes avec exemples'],
+      ['Mes axes de progrès','Honnête + actions d’amélioration'],
+      ['Dans 5 à 10 ans','Vos objectifs & motivation durable'],
+      ['Salaire & disponibilité','Fourchette réaliste & date de début'],
+      ['Questions au recruteur','Questions pertinentes à poser à l’entreprise']
+    ]
+  },
+  it: {
+    navFeat: 'Funzioni', navMob: 'App Mobile', navGuide: 'Guida', navAgb: 'Termini & Info',
+    prevBar: 'Modalità Anteprima (Download gratuito) · Esplora tutte le funzioni – modifica sbloccata dopo attivazione.',
+    actBtn: 'Attiva ora (€ 54.00) →',
+    guideTitle: 'Guida alla preparazione (Percorso fisso in 8 passi)',
+    guideSub: 'Completa questi 8 punti prima del colloquio per avere sempre pronta una risposta sicura a ogni domanda:',
+    step1Btn: 'Passo 1: Carica CV →',
+    steps: [
+      ['Carica CV','Salva CV / attestati nella sezione «File»'],
+      ['Info sull’azienda','Cosa fa l’azienda & perché candidarsi qui'],
+      ['Presentazione 60 sec','Risposta chiara a «Mi parli di lei»'],
+      ['I miei punti di forza','2–3 risultati chiave con esempi concreti'],
+      ['Aree di miglioramento','Onesto + come ci stai lavorando'],
+      ['Tra 5–10 anni','I tuoi obiettivi e motivazione a lungo termine'],
+      ['Stipendio & data inizio','Fascia realistica e disponibilità'],
+      ['Domande all’intervistatore','Domande intelligenti da fare all’azienda']
+    ]
+  },
+  es: {
+    navFeat: 'Funciones', navMob: 'App Móvil', navGuide: 'Guía', navAgb: 'Términos e Info',
+    prevBar: 'Modo Vista Previa (Descarga gratuita) · Explora todas las funciones – edición disponible tras activar.',
+    actBtn: 'Activar ahora (€ 54.00) →',
+    guideTitle: 'Guía de preparación (Tu ruta fija de 8 pasos)',
+    guideSub: 'Completa estos 8 puntos antes de la entrevista para tener siempre lista una respuesta segura:',
+    step1Btn: 'Paso 1: Subir currículum →',
+    steps: [
+      ['Subir currículum','Guardar CV / certificados en «Archivos»'],
+      ['Info de la empresa','Qué hace la empresa y por qué ese puesto'],
+      ['Presentación 60 seg','Respuesta clara a «Háblame de ti»'],
+      ['Mis fortalezas','2–3 logros clave con ejemplos reales'],
+      ['Mis áreas de mejora','Sincero + cómo trabajas en ello'],
+      ['En 5–10 años','Tus metas y motivación a largo plazo'],
+      ['Salario y fecha inicio','Banda realista y disponibilidad'],
+      ['Preguntas al entrevistador','Preguntas inteligentes para la empresa']
+    ]
+  }
+};
+function applyPageI18n(key) {
+  const p = PAGE_I18N[key] || PAGE_I18N.dach;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt('nav-feat', p.navFeat);
+  setTxt('nav-mob', p.navMob);
+  setTxt('nav-guide', p.navGuide);
+  setTxt('nav-agb', p.navAgb);
+  setTxt('preview-bar-txt', p.prevBar);
+  setTxt('btn-activate-now', p.actBtn);
+  setTxt('guide-title', p.guideTitle);
+  setTxt('guide-sub', p.guideSub);
+  setTxt('guide-step1-btn', p.step1Btn);
+  const cards = document.querySelectorAll('#guide-steps-list .guide-step');
+  cards.forEach((card, i) => {
+    if (!p.steps[i]) return;
+    const st = card.querySelector('strong');
+    const sp = card.querySelector('span');
+    if (st) st.textContent = p.steps[i][0];
+    if (sp) sp.textContent = p.steps[i][1];
+  });
+}
+
 function setCulture(key, btn) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   if (btn && btn.classList) btn.classList.add('active');
@@ -1159,6 +1273,7 @@ function setCulture(key, btn) {
   CURRENT_CULTURE = key;
   applyTodTitle();
   updateDeadline();
+  applyPageI18n(key);
   setTxt('c-sub', c.sub);
   setTxt('c-urgency', c.urgency);
   setTxt('c-oldprice', c.oldprice);
