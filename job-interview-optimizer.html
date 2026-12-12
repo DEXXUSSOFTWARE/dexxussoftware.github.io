@@ -1852,7 +1852,7 @@ function updateV2LocalizedPeople(code) {
             </div>
           </div>
 
-          <div class="legal-box">
+          <div class="legal-box" id="jio-agb">
             <h3>⚖ Allgemeine Geschäftsbedingungen (AGB – Kurzfassung)</h3>
             <div class="agb-list">
               <div><b>1. Geltungsbereich &amp; Produkt:</b> Diese AGB gelten für den Kauf und die Nutzung der Software <i>JOB INTERVIEW OPTIMIZER</i> (avotec AG, Abteilung xxyxx).</div>
@@ -1901,7 +1901,7 @@ function updateV2LocalizedPeople(code) {
       </div>
       <label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;line-height:1.4;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:10px 0 12px;cursor:pointer">
         <input type="checkbox" id="pm-agb" onchange="document.getElementById('pm-pay-btn').disabled=!this.checked" style="margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#ea580c">
-        <span>Ich habe die Gratis-Vorschau getestet, akzeptiere die <a href="rechtliches.html" target="_blank" style="color:#ea580c;font-weight:700">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
+        <span>Ich habe die Gratis-Vorschau getestet, akzeptiere die <a href="#jio-agb" onclick="openJioAgb(event)" style="color:#ea580c;font-weight:700">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
       </label>
       <button id="pm-pay-btn" class="btn-orange-pay" disabled style="width:100%;font-size:16.5px;padding:14px 20px" onclick="goToPayrexx()">Jetzt sicher über Payrexx bezahlen →</button>
       <div style="font-size:11px;color:#64748b;margin-top:7px">Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail</div>
@@ -1910,6 +1910,13 @@ function updateV2LocalizedPeople(code) {
   </div>
 <script>
 const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
+function openJioAgb(e) {
+  if (e) e.preventDefault();
+  closePayModal();
+  if (typeof showTab === 'function') showTab('t8');
+  const el = document.getElementById('jio-agb');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function goToPayrexx() {
   const agb = document.getElementById('pm-agb');
   if (agb && !agb.checked) return;
