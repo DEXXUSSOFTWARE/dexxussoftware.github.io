@@ -84,6 +84,16 @@
   let callSessionId = 0;
   let lastInterimTranscript = "";
   let awaitingPartnerAnswer = false;
+  let lastAskedMyQuestion = "";
+
+  function isEchoOfMyQuestion(transcript) {
+    if (!lastAskedMyQuestion) return false;
+    const tWords = String(transcript || "").toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+    const qWords = lastAskedMyQuestion.split(/\W+/).filter((w) => w.length > 2);
+    if (!tWords.length || !qWords.length) return false;
+    const matches = tWords.filter((w) => qWords.includes(w)).length;
+    return (matches / tWords.length) >= 0.6;
+  }
 
   function detectLang() {
     const raw = (navigator.language || "de").slice(0, 2).toLowerCase();
@@ -290,11 +300,13 @@
         if (ev.results[i].isFinal) isFinal = true;
       }
       if (transcript.trim()) {
+        if (awaitingPartnerAnswer && isEchoOfMyQuestion(transcript.trim())) return;
         lastInterimTranscript = isFinal ? "" : transcript.trim();
         document.getElementById("heard-box").textContent = "«" + transcript.trim() + "»";
         if (isFinal) {
           if (awaitingPartnerAnswer) {
             awaitingPartnerAnswer = false;
+            lastAskedMyQuestion = "";
             showPartnerAnswer(transcript.trim());
           } else {
             askAI(transcript.trim());
@@ -613,6 +625,9 @@
     });
     document.getElementById("btn-consent-yes").addEventListener("click", () => {
       callSessionId += 1;
+      awaitingPartnerAnswer = false;
+      lastAskedMyQuestion = "";
+      lastInterimTranscript = "";
       state.recordingAllowed = true;
       state.rapport = [];
       saveState();
@@ -621,6 +636,9 @@
     });
     document.getElementById("btn-consent-no").addEventListener("click", () => {
       callSessionId += 1;
+      awaitingPartnerAnswer = false;
+      lastAskedMyQuestion = "";
+      lastInterimTranscript = "";
       state.recordingAllowed = false;
       state.rapport = [];
       saveState();
@@ -637,8 +655,14 @@
       if (lastInterimTranscript) {
         const pending = lastInterimTranscript;
         lastInterimTranscript = "";
-        askAI(pending);
+        if (awaitingPartnerAnswer) {
+          showPartnerAnswer(pending);
+        } else {
+          askAI(pending);
+        }
       }
+      awaitingPartnerAnswer = false;
+      lastAskedMyQuestion = "";
       stopMic();
       state.recordingAllowed = false;
       saveState();
@@ -646,6 +670,9 @@
       showView("rapport");
     });
     document.getElementById("btn-new-call").addEventListener("click", () => {
+      awaitingPartnerAnswer = false;
+      lastAskedMyQuestion = "";
+      lastInterimTranscript = "";
       state.recordingAllowed = false;
       saveState();
       renderAll(false);
@@ -665,6 +692,7 @@
       if (!state.questions.length) return;
       const myQ = state.questions[qIdx];
       awaitingPartnerAnswer = true;
+      lastAskedMyQuestion = String(myQ || "").toLowerCase();
       const ansBubble = document.getElementById("ans-bubble");
       ansBubble.className = "bubble bubble-me-q";
       document.getElementById("ans-who").textContent = "Du · Frage an die Firma";
