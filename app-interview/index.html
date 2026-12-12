@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JOB INTERVIEW OPTIMIZER – Mobile App</title>
+  <meta name="description" content="JOB INTERVIEW OPTIMIZER Mobile App (iPhone & Android PWA) – Live-Antworten im Split-Screen mit Teams/Zoom oder als Zweitgerät. Swiss Made by DEXXUS®.">
+  <meta name="theme-color" content="#EA580C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Interview">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon-192.png" alt="JOB INTERVIEW OPTIMIZER" class="brand-logo">
+        <div>
+          <div class="brand-name">JOB INTERVIEW OPTIMIZER</div>
+          <div class="brand-sub">Mobile App · DEXXUS&reg; · Swiss Made</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-split" class="mode-chip" type="button" title="Kompakt-Modus für Split-Screen unter Teams/Zoom">Split-Screen</button>
+        <select id="lang-sel" class="lang-sel" aria-label="Sprache wählen">
+          <option value="de">DE</option>
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="it">IT</option>
+          <option value="es">ES</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span id="status-pill" class="status-pill">Vorschau-Modus</span>
+      <div style="display:flex;gap:6px">
+        <button id="btn-guide" class="btn btn-sec btn-sm" type="button">Teams-Anleitung</button>
+        <button id="btn-open-pay" class="btn btn-primary btn-sm" type="button">Aktivieren</button>
+      </div>
+    </div>
+
+    <div id="install-banner" class="install-banner">
+      <div id="install-text" class="install-text">Als App auf den Homescreen installieren (iPhone &amp; Android).</div>
+      <button id="btn-install" class="btn btn-primary btn-sm" type="button">Installieren</button>
+    </div>
+
+    <main class="main">
+      <!-- LIVE VIEW (Primary Split-Screen View) -->
+      <section id="view-live" class="view active">
+        <div class="live-strip">
+          <span id="live-status-txt">● LIVE · JOB INTERVIEW OPTIMIZER</span>
+          <span id="live-source-tag" style="color:#ea580c">Lokal</span>
+        </div>
+
+        <div class="mic-row">
+          <button id="btn-mic" class="mic-btn" type="button">Mikrofon starten</button>
+          <button id="btn-clear-live" class="btn btn-sec" type="button">Neu</button>
+        </div>
+
+        <div id="heard-box" class="heard-box">
+          Tippe unten auf eine Frage oder starte das Mikrofon – Sofort-Antwort erscheint hier.
+        </div>
+
+        <div class="ans-box">
+          <div id="ans-label" class="ans-label">SOFORT-ANTWORT</div>
+          <ul id="ans-list" class="ans-list"></ul>
+        </div>
+
+        <div id="quick-chips" class="chips"></div>
+
+        <div class="input-row split-hide">
+          <input id="ask-input" class="input" type="text" placeholder="Frage eintippen oder einfügen…">
+          <button id="btn-ask" class="btn btn-navy" type="button">Antwort</button>
+        </div>
+
+        <div class="card split-hide">
+          <div class="card-title" id="ai-card-title">KI-Quelle (optional, 100 % lokal)</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <select id="ai-provider" class="select">
+              <option value="local">Nur lokal (Wegweiser &amp; Lebenslauf)</option>
+              <option value="openai">ChatGPT (eigener API-Key)</option>
+              <option value="gemini">Google Gemini (eigener API-Key)</option>
+            </select>
+            <input id="ai-key" class="input" type="password" placeholder="Optional eigener API-Key (bleibt lokal auf deinem Gerät)">
+          </div>
+        </div>
+      </section>
+
+      <!-- 8-STEP WEGWEISER -->
+      <section id="view-weg" class="view">
+        <div class="card">
+          <h2 id="weg-title" class="card-title">Vorbereitungs-Wegweiser (8 Schritte)</h2>
+          <p id="weg-sub" class="card-sub"></p>
+          <div id="weg-list"></div>
+        </div>
+      </section>
+
+      <!-- LOCAL CV & PERSONAL DATA -->
+      <section id="view-cv" class="view">
+        <div class="card">
+          <h2 id="cv-title" class="card-title">Lebenslauf &amp; persönliche Daten (100 % lokal)</h2>
+          <p id="cv-sub" class="card-sub">Alle Angaben bleiben ausschliesslich lokal auf deinem Mobile gespeichert.</p>
+          <div style="margin-bottom:8px">
+            <input id="cv-file" type="file" accept=".txt,.md,.csv,.json" class="input">
+          </div>
+          <textarea id="cv-text" class="textarea" style="min-height:170px" placeholder="Lebenslauf, Erfahrungen, Kennzahlen oder Stelleninserat hier einfügen…"></textarea>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <span id="cv-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
+            <button id="btn-save-cv" class="btn btn-primary" type="button">Lokal speichern</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY QUESTIONS TO INTERVIEWER -->
+      <section id="view-questions" class="view">
+        <div class="card">
+          <h2 id="q-title" class="card-title">Meine Fragen an die Firma</h2>
+          <p id="q-sub" class="card-sub">Eigene Rückfragen für das Ende des Interviews – 1-Klick-Abruf im Live-Gespräch.</p>
+          <textarea id="my-questions" class="textarea" style="min-height:170px" placeholder="Eine Frage pro Zeile…"></textarea>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <span id="q-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
+            <button id="btn-save-q" class="btn btn-primary" type="button">Lokal speichern</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="credit">Ein Service von <strong>DEXXUS&reg;</strong> · Swiss Made · 1 PC + 1 Mobile</div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation">
+      <div class="bottom-nav-inner">
+        <button class="bnav-btn active" data-view="live" type="button" id="nav-live">Live</button>
+        <button class="bnav-btn" data-view="weg" type="button" id="nav-weg">Wegweiser</button>
+        <button class="bnav-btn" data-view="cv" type="button" id="nav-cv">Lebenslauf</button>
+        <button class="bnav-btn" data-view="questions" type="button" id="nav-q">Fragen</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- LICENSE / ACTIVATION MODAL -->
+  <div id="pay-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="pay-title" class="card-title">Vollversion freischalten</h3>
+      <p id="pay-sub" class="card-sub">Einmalkauf ohne Abo · gültig für 1 PC + 1 Mobile (Geräte-geschützt via license.dexxus.ch).</p>
+      <a id="btn-buy-payrexx" class="btn btn-primary btn-full" href="../job-interview-optimizer.html#checkout" style="text-decoration:none">Jetzt kaufen (TWINT / Karte / Apple Pay)</a>
+      <label for="key-input" style="font-size:12px;font-weight:800;margin-top:4px" id="have-key-lbl">Lizenzschlüssel bereits erhalten?</label>
+      <input id="key-input" class="input" type="text" placeholder="JIO-CH-XXXX-XXXX-XXXX" autocomplete="off">
+      <div id="key-err" class="err-msg"></div>
+      <button id="btn-activate-key" class="btn btn-navy btn-full" type="button">Mobile aktivieren</button>
+      <button id="btn-deactivate-key" class="btn btn-sec btn-full" type="button" style="display:none">Dieses Mobile abmelden (Gerät wechseln)</button>
+      <button id="btn-close-pay" class="btn btn-sec btn-full" type="button">Schliessen</button>
+    </div>
+  </div>
+
+  <!-- TEAMS / SPLIT-SCREEN GUIDE MODAL -->
+  <div id="guide-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="card-title">Teams / Zoom + JOB INTERVIEW OPTIMIZER auf dem Mobile</h3>
+      <div style="font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:8px">
+        <div><strong>Android (echter Split-Screen):</strong><br>1. Teams/Zoom starten.<br>2. Übersichtstaste antippen → App-Symbol oben → <em>Geteilter Bildschirm</em>.<br>3. Unten <strong>JOB INTERVIEW OPTIMIZER</strong> wählen und oben rechts <strong>Split-Screen</strong> aktivieren.</div>
+        <div><strong>iPhone (iOS):</strong><br>1. In Safari <em>Teilen → Zum Home-Bildschirm</em> wählen.<br>2. Im Video-Call Teams/Zoom als schwebendes Video (Bild-in-Bild) oder das iPhone als Zweitgerät direkt unter der Laptop-Kamera nutzen.</div>
+      </div>
+      <button id="btn-close-guide" class="btn btn-primary btn-full" type="button">Verstanden</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

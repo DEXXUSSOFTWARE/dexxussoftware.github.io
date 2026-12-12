@@ -2063,11 +2063,15 @@ function setAppActivated(state) {
 }
 
 function startFreeDownload(platformLabel) {
+  if (/iOS|Android/i.test(String(platformLabel || ''))) {
+    window.location.href = './app-interview/';
+    return;
+  }
   setAppActivated(false);
   showTab('t6');
   const txt = document.getElementById('preview-bar-txt');
   if (txt) {
-    txt.textContent = '✓ Gratis-Download gestartet (' + platformLabel + ') · Du siehst jetzt die App im 🔒 Vorschau-Modus (Eingaben gesperrt) – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
+    txt.textContent = 'Gratis-Vorschau gestartet (' + platformLabel + ') · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
   }
 }
 
