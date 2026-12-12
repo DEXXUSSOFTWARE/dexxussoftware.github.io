@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JOB INTERVIEW OPTIMIZER – App-Vorschau V2 (nach Gratis-Download, vor Zahlung)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }
+  body {
+    background: #f1f5f9;
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+  }
+  .app-shell {
+    width: 100%;
+    max-width: 1060px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 22px 54px rgba(15,23,42,.10);
+  }
+  .app-bar {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .3px;
+  }
+  .bar-right { display: flex; align-items: center; gap: 12px; }
+  .mode-pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mode-pill.unlocked { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+  .btn-orange {
+    background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(234,88,12,.28);
+  }
+  .btn-orange:hover { filter: brightness(1.04); }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: 560px;
+  }
+  .sidebar {
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin-bottom: 12px;
+    padding-left: 6px;
+  }
+  .side-nav { display: flex; flex-direction: column; gap: 8px; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+  }
+  .nav-item:hover { border-color: #94a3b8; background: #f1f5f9; }
+  .nav-item.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  .lock-badge {
+    font-size: 12px;
+    color: #64748b;
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-item.active .lock-badge {
+    background: #1e293b;
+    color: #cbd5e1;
+  }
+  .free-badge {
+    font-size: 10px;
+    color: #ffffff;
+    background: #ea580c;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-weight: 800;
+  }
+  .view-badge {
+    font-size: 10px;
+    color: #0f172a;
+    background: #e2e8f0;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-weight: 800;
+  }
+  .nav-item.active .view-badge { background: #ea580c; color: #ffffff; }
+  .side-foot {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .stage {
+    padding: 28px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .view { display: none; flex-direction: column; gap: 18px; flex: 1; }
+  .view.active { display: flex; }
+
+  .stage-head h1 { font-size: 21px; font-weight: 900; color: #0f172a; margin-bottom: 5px; }
+  .stage-head p { font-size: 13.5px; color: #475569; line-height: 1.45; }
+
+  /* Demo Question Row */
+  .demo-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .demo-trigger:hover { border-color: #ea580c; background: #ffffff; }
+  .demo-q-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ea580c;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 3px;
+  }
+  .demo-q-txt { font-size: 16px; font-weight: 900; color: #0f172a; }
+  .demo-play {
+    flex-shrink: 0;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 9px;
+  }
+
+  .ans-card {
+    background: #ffffff;
+    border: 2px solid #ea580c;
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 28px rgba(234,88,12,.08);
+  }
+  .ans-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+  }
+  .ans-tag { font-size: 11.5px; font-weight: 900; color: #ea580c; text-transform: uppercase; letter-spacing: .5px; }
+  .ans-speed {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .ans-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .ans-list li {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.36;
+  }
+  .ans-list li::before { content: "✓"; color: #ea580c; font-weight: 900; }
+
+  .next-q-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .q-counter { font-size: 12px; font-weight: 700; color: #64748b; }
+  .btn-next-q {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-next-q:hover { border-color: #ea580c; color: #ea580c; background: #ffffff; }
+
+  /* Wegweiser 8-Step Preview Grid */
+  .weg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .weg-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .weg-card:hover { border-color: #ea580c; background: #ffffff; }
+  .weg-left { display: flex; align-items: center; gap: 11px; }
+  .weg-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .weg-title { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+  .weg-sub { font-size: 11.5px; color: #64748b; margin-top: 1px; }
+
+  /* Locked Module Calm 2-Sentence Pitch View */
+  .pitch-card {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pitch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+  }
+  .pitch-card h2 { font-size: 20px; font-weight: 900; color: #0f172a; }
+  .pitch-card p { font-size: 14.5px; color: #334155; line-height: 1.55; max-width: 560px; }
+
+  /* Bottom Unlock Strip */
+  .unlock-bar {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .unlock-txt strong { display: block; font-size: 14px; font-weight: 900; color: #0f172a; margin-bottom: 2px; }
+  .unlock-txt span { font-size: 12px; color: #475569; font-weight: 600; }
+
+  /* Payment Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(15,23,42,.28);
+  }
+  .modal h2 { font-size: 19px; font-weight: 900; margin-bottom: 6px; }
+  .modal p { font-size: 13.5px; color: #475569; line-height: 1.45; margin-bottom: 16px; }
+  .pay-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .pay-summary strong { font-size: 18px; color: #0f172a; }
+  .pay-methods { font-size: 12px; color: #64748b; font-weight: 700; text-align: center; margin-top: 10px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 9px; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @keyframes ansPulse {
+    0%   { opacity: 0.45; transform: translateY(3px); box-shadow: 0 0 0 4px rgba(234,88,12,.22); }
+    100% { opacity: 1;    transform: translateY(0);   box-shadow: 0 10px 28px rgba(234,88,12,.08); }
+  }
+  .ans-card.flash {
+    animation: ansPulse 0.35s ease-out;
+  }
+
+  @media (max-width: 760px) {
+    body { padding: 8px; }
+    .app-bar { padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+    .app-body { grid-template-columns: 1fr; }
+    .side { border-right: none; border-bottom: 1px solid #e2e8f0; padding: 14px; }
+    .stage { padding: 16px 14px; }
+    .demo-q-btn { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+    .demo-next-row { justify-content: flex-start; }
+    .demo-next-btn { width: 100%; justify-content: center; }
+    .weg-grid { grid-template-columns: 1fr; }
+    .unlock-bar { flex-direction: column; align-items: stretch; }
+    .unlock-btn { width: 100%; text-align: center; }
+  }
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="28" height="28"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="46" y="26" width="28" height="44" rx="14" fill="#fff"/><path d="M35 58 C35 74 46 84 60 84 C74 84 85 74 85 58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="84" x2="60" y2="97" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="46" y1="97" x2="74" y2="97" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+      JOB INTERVIEW OPTIMIZER
+    </div>
+    <div class="bar-right">
+      <span class="mode-pill" id="mode-pill"><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Vorschau-Modus</span>
+      <button class="btn-orange" id="top-pay-btn" onclick="openPay()">Jetzt freischalten – CHF 49.–</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div>
+        <div class="side-lbl">Menü</div>
+        <div class="side-nav">
+          <button class="nav-item active" id="nav-demo" onclick="showView('demo')">
+            <span>Live-Demo testen</span>
+            <span class="free-badge">GRATIS</span>
+          </button>
+          <button class="nav-item" id="nav-weg" onclick="showView('weg')">
+            <span>Wegweiser (8 Schritte)</span>
+            <span class="view-badge">ANSICHT</span>
+          </button>
+          <button class="nav-item" id="nav-cv" onclick="showLockedPitch('cv')">
+            <span>Lebenslauf hochladen</span>
+            <span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          </button>
+          <button class="nav-item" id="nav-fr" onclick="showLockedPitch('fr')">
+            <span>Meine Fragen</span>
+            <span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          </button>
+          <button class="nav-item" id="nav-live" onclick="showLockedPitch('live')">
+            <span>Live-Gespräch starten</span>
+            <span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="side-foot">Ein Service von DEXXUS® · Swiss Made</div>
+    </aside>
+
+    <main class="stage">
+      <!-- VIEW 1: LIVE DEMO (3 universal questions) -->
+      <section class="view active" id="view-demo">
+        <div class="stage-head">
+          <h1>Willkommen – teste sofort, wie es funktioniert</h1>
+          <p>Probiere 3 typische Interview-Fragen aus. Nach der Freischaltung nutzt du die App mit deinem eigenen Lebenslauf, deinen Antworten und Live-Audio.</p>
+        </div>
+
+        <button class="demo-trigger" onclick="runDemo()">
+          <div>
+            <div class="demo-q-lbl">Beispiel-Frage im Gespräch</div>
+            <div class="demo-q-txt" id="demo-q-txt">«Warum sollten wir genau Sie einstellen?»</div>
+          </div>
+          <span class="demo-play">▶ Antwort zeigen</span>
+        </button>
+
+        <div class="ans-card">
+          <div class="ans-top">
+            <span class="ans-tag">Sofort-Antwort · Stichpunkte</span>
+            <span class="ans-speed" id="ans-speed">● LIVE · 0.5 Sek.</span>
+          </div>
+          <ul class="ans-list" id="ans-list">
+            <li>Zuverlässig, pünktlich und sofort voll einsatzbereit im Team</li>
+            <li>Lerne neue Abläufe sehr schnell und packe aktiv mit an</li>
+            <li>Bleibe auch bei viel Betrieb ruhig, freundlich und lösungsorientiert</li>
+          </ul>
+          <div class="next-q-row">
+            <span class="q-counter" id="q-counter">Beispiel-Frage 1 von 3</span>
+            <button class="btn-next-q" onclick="nextDemoQuestion()">Nächste Beispiel-Frage testen →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: WEGWEISER (8 SCHRITTE) READ-ONLY PREVIEW -->
+      <section class="view" id="view-weg">
+        <div class="stage-head">
+          <h1>Vorbereitungs-Wegweiser (8 Schritte)</h1>
+          <p>Diese fixe Checkliste zeigt dir Schritt für Schritt, was du vor dem Gespräch hinterlegst. Eingaben sind nach der Freischaltung sofort aktiv.</p>
+        </div>
+
+        <div class="weg-grid">
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">1</div><div><div class="weg-title">Lebenslauf hochladen</div><div class="weg-sub">PDF oder Word-Datei</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">2</div><div><div class="weg-title">Infos über die Firma</div><div class="weg-sub">Stelle, Team &amp; Aufgaben</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">3</div><div><div class="weg-title">60-Sekunden-Vorstellung</div><div class="weg-sub">Klarer Einstieg ohne Stottern</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">4</div><div><div class="weg-title">Meine Stärken</div><div class="weg-sub">3 konkrete Beispiele</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">5</div><div><div class="weg-title">Meine Schwächen</div><div class="weg-sub">Ehrlich &amp; positiv formuliert</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">6</div><div><div class="weg-title">Ziele in 5–10 Jahren</div><div class="weg-sub">Realistische Entwicklung</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">7</div><div><div class="weg-title">Lohn &amp; Startdatum</div><div class="weg-sub">Souveräne Lohn-Spanne</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="weg-card" onclick="openPay()"><div class="weg-left"><div class="weg-num">8</div><div><div class="weg-title">Fragen an den Interviewer</div><div class="weg-sub">Starke Rückfragen zum Schluss</div></div></div><span class="lock-badge" data-lock><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CALM 2-SENTENCE PITCH FOR LOCKED ITEMS -->
+      <section class="view" id="view-pitch">
+        <div class="pitch-card">
+          <span class="pitch-pill"><svg style="vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> In der Vollversion enthalten</span>
+          <h2 id="pitch-title">Lebenslauf hochladen</h2>
+          <p id="pitch-desc">Lade deinen Lebenslauf und das Stelleninserat einmal hoch. Im Live-Gespräch zieht die App daraus automatisch passende Stichpunkte zu deiner Erfahrung – ohne Suchen und ohne Abschreiben.</p>
+          <div>
+            <button class="btn-orange" onclick="openPay()">Jetzt freischalten – CHF 49.–</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="unlock-bar" id="unlock-bar">
+        <div class="unlock-txt">
+          <strong>Bereit für dein eigenes Bewerbungsgespräch?</strong>
+          <span>Einmalkauf ohne Abo · Kauf gültig für Nutzung Mobile und PC · inkl. MwSt.</span>
+        </div>
+        <button class="btn-orange" onclick="openPay()">Jetzt aktivieren – CHF 49.–</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-bg" id="pay-modal">
+  <div class="modal">
+    <h2>JOB INTERVIEW OPTIMIZER freischalten</h2>
+    <p>Schalte alle 8 Wegweiser-Schritte, Lebenslauf-Upload, eigene Fragen und Live-Audio sofort ohne Neustart frei.</p>
+    <div class="pay-summary">
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#0f172a">Vollversion (Mobile &amp; PC)</div>
+        <div style="font-size:11.5px;color:#64748b">Einmalkauf ohne Abo · inkl. MwSt.</div>
+      </div>
+      <strong>CHF 49.–</strong>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-orange" style="padding:12px;font-size:14px" onclick="completeUnlock()">Jetzt bezahlen &amp; sofort freischalten</button>
+      <button class="btn-ghost" onclick="closePay()">Weiter in der Gratis-Vorschau</button>
+    </div>
+    <div class="pay-methods">TWINT · Kreditkarte · Apple Pay · PayPal</div>
+  </div>
+</div>
+
+<script>
+  const DEMO_QS = [
+    {
+      q: '«Warum sollten wir genau Sie einstellen?»',
+      bullets: [
+        'Zuverlässig, pünktlich und sofort voll einsatzbereit im Team',
+        'Lerne neue Abläufe sehr schnell und packe aktiv mit an',
+        'Bleibe auch bei viel Betrieb ruhig, freundlich und lösungsorientiert'
+      ]
+    },
+    {
+      q: '«Was ist Ihre grösste Schwäche?»',
+      bullets: [
+        'Ich bin manchmal sehr genau und möchte Aufgaben sofort perfekt lösen',
+        'Habe mir deshalb angewöhnt, Prioritäten klar zu setzen und rechtzeitig abzugeben',
+        'Dadurch bleiben Qualität und Tempo sauber im Gleichgewicht'
+      ]
+    },
+    {
+      q: '«Was sind Ihre Lohnvorstellungen?»',
+      bullets: [
+        'Richte mich nach dem marktüblichen Rahmen für diese Stelle und Verantwortung',
+        'Nenne klar eine faire Spanne statt einer einzelnen harten Zahl',
+        'Mir ist wichtig, dass Leistung, Team und langfristige Perspektive passen'
+      ]
+    }
+  ];
+
+  const PITCHES = {
+    cv: {
+      title: 'Lebenslauf & Dokumente hochladen',
+      desc: 'Lade deinen Lebenslauf und das Stelleninserat in Sekunden hoch. Im Gespräch greift die App blitzschnell auf deine echten Erfahrungen zu – so wirkt jede Antwort persönlich und glaubwürdig.'
+    },
+    fr: {
+      title: 'Meine Fragen an den Interviewer',
+      desc: 'Wähle starke Profi-Fragen oder speichere deine eigenen Rückfragen. Am Ende des Gesprächs erscheinen sie sofort übersichtlich als abhakbare Liste – das hinterlässt einen starken letzten Eindruck.'
+    },
+    live: {
+      title: 'Live-Gespräch starten (Audio + Online-KI)',
+      desc: 'Die App hört im Teams-, Zoom- oder Meet-Gespräch mit, erkennt Fragen in unter 1 Sekunde und zeigt sofort deine vorbereiteten Stichpunkte oder eine blitzschnelle Antwort deiner Online-KI – für dein Gegenüber unsichtbar.'
+    }
+  };
+
+  let qIdx = 0;
+  let unlocked = false;
+
+  function renderDemoQ() {
+    const item = DEMO_QS[qIdx];
+    document.getElementById('demo-q-txt').textContent = item.q;
+    document.getElementById('ans-list').innerHTML = item.bullets.map(b => '<li>' + b + '</li>').join('');
+    document.getElementById('q-counter').textContent = 'Beispiel-Frage ' + (qIdx + 1) + ' von ' + DEMO_QS.length;
+  }
+
+  function runDemo() {
+    const sp = document.getElementById('ans-speed');
+    const card = document.querySelector('.ans-card');
+    sp.textContent = '● Erkennt Frage…';
+    if (card) {
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+    }
+    setTimeout(() => { sp.textContent = '● LIVE · 0.5 Sek.'; }, 220);
+  }
+
+  function nextDemoQuestion() {
+    qIdx = (qIdx + 1) % DEMO_QS.length;
+    renderDemoQ();
+    runDemo();
+  }
+
+  function clearNav() {
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  }
+
+  function showView(id) {
+    clearNav();
+    document.getElementById('nav-' + id).classList.add('active');
+    document.getElementById('view-' + id).classList.add('active');
+  }
+
+  function showLockedPitch(key) {
+    clearNav();
+    document.getElementById('nav-' + key).classList.add('active');
+    document.getElementById('pitch-title').textContent = PITCHES[key].title;
+    document.getElementById('pitch-desc').textContent = PITCHES[key].desc;
+    document.getElementById('view-pitch').classList.add('active');
+  }
+
+  function openPay() { document.getElementById('pay-modal').classList.add('open'); }
+  function closePay() { document.getElementById('pay-modal').classList.remove('open'); }
+  function completeUnlock() {
+    unlocked = true;
+    closePay();
+    const pill = document.getElementById('mode-pill');
+    pill.textContent = '✓ Vollversion aktiv';
+    pill.classList.add('unlocked');
+    document.getElementById('top-pay-btn').style.display = 'none';
+    document.getElementById('unlock-bar').style.display = 'none';
+    document.querySelectorAll('[data-lock]').forEach(el => {
+      el.textContent = '✓';
+      el.style.color = '#15803d';
+      el.style.background = '#dcfce7';
+    });
+  }
+
+  // Support ?view=weg for clean screenshot rendering
+  if (location.search.includes('view=weg')) showView('weg');
+</script>
+</body>
+</html>
