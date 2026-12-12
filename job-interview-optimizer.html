@@ -1739,44 +1739,45 @@ function updateV2LocalizedPeople(code) {
         </div>
 
         <div class="mob-col">
-          <div class="mob-cap">3. Live-Interview (Split-Screen &amp; Zweitgerät)</div>
-          <div class="mob-sub">Oben Teams/Zoom · unten Antworten (oder als Zweitgerät unter dem Laptop)</div>
+          <div class="mob-cap">3. Live-Interview (Split-Screen auf dem Mobile)</div>
+          <div class="mob-sub">Oben Teams-Video (Gegenseite + eigene Kamera) · unten Antworten</div>
           <div class="phone-frame">
             <div class="phone-screen">
               <div class="phone-notch"><div class="phone-pill"></div></div>
-              <div class="phone-body" style="gap:7px;padding:8px 11px 11px">
-                <div style="background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;padding:9px 10px;color:#fff;position:relative">
-                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:9.5px;font-weight:800;margin-bottom:7px;opacity:.9">
-                    <span>Microsoft Teams · Video-Call</span>
+              <div class="phone-body" style="gap:6px;padding:7px 10px 10px">
+                <div style="position:relative;height:166px;border-radius:12px;overflow:hidden;background:#0f172a;border:1px solid #334155">
+                  <img id="mob-teams-hr" alt="Interviewer Video" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block">
+                  <div style="position:absolute;top:0;left:0;right:0;padding:5px 8px;background:linear-gradient(180deg,rgba(15,23,42,.78),transparent);display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:800;color:#fff">
+                    <span>Microsoft Teams · Live-Video</span>
                     <span style="color:#4ade80">● 14:22</span>
                   </div>
-                  <div style="display:flex;align-items:center;gap:9px">
-                    <div style="width:42px;height:42px;border-radius:50%;background:#334155;border:2px solid #64748b;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#e2e8f0;flex-shrink:0">HR</div>
-                    <div style="flex:1;min-width:0">
-                      <div style="font-size:11px;font-weight:800;color:#fff">HR-Leitung spricht</div>
-                      <div style="font-size:10px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">«Wo sehen Sie sich in 10 Jahren?»</div>
-                    </div>
+                  <div style="position:absolute;bottom:7px;left:7px;background:rgba(15,23,42,.76);color:#fff;font-size:9px;font-weight:800;padding:3px 7px;border-radius:6px">
+                    HR-Leitung spricht
+                  </div>
+                  <div style="position:absolute;bottom:7px;right:7px;width:54px;height:68px;border-radius:8px;overflow:hidden;border:2px solid #ffffff;box-shadow:0 4px 12px rgba(0,0,0,.45);background:#1e293b">
+                    <img id="mob-teams-me" alt="Eigene Kamera" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block">
+                    <span style="position:absolute;bottom:2px;left:3px;background:rgba(15,23,42,.78);color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:4px">Du</span>
                   </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;margin:1px 0">
+                <div style="display:flex;align-items:center;gap:7px;margin:0">
                   <div style="flex:1;height:2px;background:#cbd5e1;border-radius:2px"></div>
-                  <span style="font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px">Split-Screen</span>
+                  <span style="font-size:8.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px">Split-Screen</span>
                   <div style="flex:1;height:2px;background:#cbd5e1;border-radius:2px"></div>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:5px 8px">
-                  <span style="font-size:10px;font-weight:900;color:#15803d">● LIVE · JOB INTERVIEW OPTIMIZER</span>
-                  <span style="font-size:9.5px;font-weight:800;color:#ea580c">Wegweiser #6</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:4px 8px">
+                  <span style="font-size:9.5px;font-weight:900;color:#15803d">● LIVE · JOB INTERVIEW OPTIMIZER</span>
+                  <span style="font-size:9px;font-weight:800;color:#ea580c">Wegweiser #6</span>
                 </div>
-                <div class="mob-live-ans" id="mob-live-box" style="padding:9px 10px;font-size:12px;line-height:1.38">
-                  <div style="font-size:9.5px;font-weight:900;color:#ea580c;margin-bottom:3px">SOFORT-ANTWORT</div>
-                  «In den nächsten Jahren möchte ich hier zuerst im Alltag voll überzeugen und Verantwortung übernehmen. Langfristig sehe ich mich als verlässliche Schlüsselperson im Team.»
+                <div class="mob-live-ans" id="mob-live-box" style="padding:8px 9px;font-size:11.5px;line-height:1.35">
+                  <div style="font-size:9px;font-weight:900;color:#ea580c;margin-bottom:3px">FRAGE: «WO SEHEN SIE SICH IN 10 JAHREN?»</div>
+                  «Zuerst im Alltag voll überzeugen und Verantwortung übernehmen. Langfristig als verlässliche Schlüsselperson im Team mitgestalten.»
                 </div>
                 <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  <button onclick="setMobDemo('ziele')" style="flex:1;background:#f8fafc;border:1px solid #ea580c;color:#ea580c;border-radius:8px;padding:5px;font-size:10px;font-weight:800;cursor:pointer">10 Jahre?</button>
-                  <button onclick="setMobDemo('firma')" style="flex:1;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;border-radius:8px;padding:5px;font-size:10px;font-weight:800;cursor:pointer">Über Firma?</button>
-                  <button onclick="setMobDemo('fragen')" style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:5px;font-size:10px;font-weight:800;cursor:pointer">Meine Fragen?</button>
+                  <button onclick="setMobDemo('ziele')" style="flex:1;background:#f8fafc;border:1px solid #ea580c;color:#ea580c;border-radius:8px;padding:4px;font-size:9.5px;font-weight:800;cursor:pointer">10 Jahre?</button>
+                  <button onclick="setMobDemo('firma')" style="flex:1;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;border-radius:8px;padding:4px;font-size:9.5px;font-weight:800;cursor:pointer">Über Firma?</button>
+                  <button onclick="setMobDemo('fragen')" style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:4px;font-size:9.5px;font-weight:800;cursor:pointer">Meine Fragen?</button>
                 </div>
-                <div class="mob-tabbar">
+                <div class="mob-tabbar" style="padding-top:5px">
                   <div class="mob-tabpill" onclick="setMobDemo('vorstellung')">Vorstellung</div>
                   <div class="mob-tabpill active" onclick="setMobDemo('ziele')">Live</div>
                   <div class="mob-tabpill" onclick="setMobDemo('fragen')">Fragen (4)</div>
@@ -1785,6 +1786,15 @@ function updateV2LocalizedPeople(code) {
               </div>
             </div>
           </div>
+          <script>
+          (function(){
+            const imgs = document.querySelectorAll('#v2-stories-grid .v2-photo img');
+            const hr = document.getElementById('mob-teams-hr');
+            const me = document.getElementById('mob-teams-me');
+            if (hr && imgs[0]) hr.src = imgs[0].src;
+            if (me && imgs[1]) me.src = imgs[1].src;
+          })();
+          </script>
         </div>
       </div>
     </div>
