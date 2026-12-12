@@ -68,6 +68,7 @@
     apiKey: "",
     allowAiCv: false,
     cvText: "",
+    consentText: "Sind Sie einverstanden, dass ich unser Gespräch als Text für meine persönliche Nachbereitung aufzeichne?",
     docs: [],
     questions: [
       "Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?",
@@ -86,6 +87,7 @@
   let awaitingPartnerAnswer = false;
   let lastAskedMyQuestion = "";
   let lastAskedAt = 0;
+  const sessionFiles = new Map();
 
   function isEchoOfMyQuestion(transcript) {
     if (!lastAskedMyQuestion || (Date.now() - lastAskedAt) > 6000) return false;
@@ -355,15 +357,49 @@
         : "<span style='color:#ea580c;font-weight:700'>Text bitte unten einfügen (nur TXT/MD/CSV direkt lesbar)</span>");
       info.appendChild(nm);
       info.appendChild(meta);
+      const acts = document.createElement("div");
+      acts.style.cssText = "display:flex;align-items:center;gap:6px;flex-shrink:0";
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.textContent = "Freigeben";
+      shareBtn.style.cssText = "border:none;background:#0f172a;color:#ffffff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer";
+      shareBtn.addEventListener("click", () => shareDocument(d, shareBtn));
       const del = document.createElement("button");
       del.type = "button";
       del.textContent = "×";
       del.style.cssText = "border:none;background:#fee2e2;color:#b91c1c;border-radius:999px;width:26px;height:26px;font-weight:900;cursor:pointer;flex-shrink:0";
-      del.addEventListener("click", () => { state.docs.splice(i, 1); saveState(); renderDocs(); });
+      del.addEventListener("click", () => { sessionFiles.delete(d.id || d.name); state.docs.splice(i, 1); saveState(); renderDocs(); });
+      acts.appendChild(shareBtn);
+      acts.appendChild(del);
       row.appendChild(info);
-      row.appendChild(del);
+      row.appendChild(acts);
       box.appendChild(row);
     });
+  }
+
+  async function shareDocument(doc, btn) {
+    const file = sessionFiles.get(doc.id || doc.name) || (doc.text ? new File([doc.text], doc.name, { type: "text/plain" }) : null);
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: doc.name, files: [file] });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: doc.name, text: doc.text ? doc.text.slice(0, 2000) : doc.name });
+        return;
+      }
+      if (file) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(file);
+        a.download = doc.name;
+        a.click();
+        btn.textContent = "✓ Bereit";
+        setTimeout(() => { btn.textContent = "Freigeben"; }, 1500);
+        return;
+      }
+      btn.textContent = "Neu wählen";
+      setTimeout(() => { btn.textContent = "Freigeben"; }, 1800);
+    } catch (_) {}
   }
 
   function renderQuestions() {
@@ -463,6 +499,8 @@
 
     if (syncInputs) {
       document.getElementById("cv-text").value = state.cvText;
+      const ct = document.getElementById("consent-text");
+      if (ct && state.consentText) ct.value = state.consentText;
     }
     document.getElementById("cv-text").disabled = !active;
 
@@ -619,8 +657,12 @@
     document.getElementById("mode-video").addEventListener("click", () => { state.audioOnly = false; saveState(); renderAll(false); });
     document.getElementById("mode-audio").addEventListener("click", () => { state.audioOnly = true; saveState(); renderAll(false); });
 
+    document.getElementById("consent-text").addEventListener("input", (e) => {
+      state.consentText = e.target.value;
+      saveState();
+    });
     document.getElementById("btn-copy-consent").addEventListener("click", (e) => {
-      const txt = document.getElementById("consent-text").textContent.trim();
+      const txt = (document.getElementById("consent-text").value || "").trim();
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
       e.target.textContent = "✓ Kopiert – in Chat einfügen";
     });
@@ -716,16 +758,18 @@
       const files = Array.from(e.target.files || []);
       files.forEach((f) => {
         const kb = Math.max(1, Math.round(f.size / 1024)) + " KB";
+        const id = "doc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+        sessionFiles.set(id, f);
         if (/\.(txt|md|csv)$/i.test(f.name)) {
           const reader = new FileReader();
           reader.onload = () => {
-            state.docs.unshift({ name: f.name, size: kb, text: String(reader.result || "").slice(0, 6000) });
+            state.docs.unshift({ id, name: f.name, size: kb, text: String(reader.result || "").slice(0, 6000) });
             saveState();
             renderDocs();
           };
           reader.readAsText(f);
         } else {
-          state.docs.unshift({ name: f.name, size: kb, text: "" });
+          state.docs.unshift({ id, name: f.name, size: kb, text: "" });
           saveState();
           renderDocs();
         }
