@@ -38,7 +38,8 @@
   .tab-btn.active { background: #f4f7fb; color: #0f172a; border-color: #7c3aed; box-shadow: inset 0 3px 0 #7c3aed; }
   .num { width: 20px; height: 20px; border-radius: 50%; background: #e2e8f0; color: #334155; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
   .tab-btn.active .num { background: #7c3aed; color: #fff; }
-  .wrap { max-width: 1300px; margin: 0 auto; padding: 20px 18px 46px 18px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 22px 36px 22px; }
+  #panel-t7, #panel-t8 { max-width: 1180px; margin: 0 auto; padding: 18px 22px 36px 22px; }
   .panel { display: none; }
   .panel.active { display: block; animation: fadeIn 0.18s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -53,13 +54,15 @@
     border: 1px solid #e9d5ff; border-radius: 18px; padding: 26px;
   }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
-  .pill-gold { display: inline-block; background: #fff7ed; color: #334155; border: 1px solid #ea580c; font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
-  .hero h1 { margin: 0 0 8px 0; font-size: 27px; color: #1e1b4b; line-height: 1.2; }
+  .pill-gold { display: inline-block; background: #f8fafc; color: #0f172a; border: 1px solid #ea580c; font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 8px 0; font-size: 27px; color: #0f172a; line-height: 1.2; }
   .hero p { margin: 0 0 16px 0; color: #475569; font-size: 14.5px; }
-  .btn-gold { background: linear-gradient(90deg, #ea580c, #eab308); color: #1c1917; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 900; font-size: 13.5px; cursor: pointer; }
+  .btn-gold { background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 900; font-size: 13.5px; cursor: pointer; }
   .btn-vio { background: #6d28d9; color: #fff; border: none; padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
   .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-  .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-sec { background: #f1f5f9; color: #0f172a; border: none; padding: 9px 15px; border-radius: 999px; font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit; transition: .15s; }
+  .btn-sec:hover { background: #e2e8f0; color: #ea580c; }
+  .btn-red { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; }
 
   /* Culture table */
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #dbe3ef; }
@@ -156,7 +159,7 @@
   @media(max-width:620px){.stories-grid{grid-template-columns:1fr}}
 
 
-  .p1-urgency{display:inline-block;margin:4px auto 16px;padding:9px 20px;border-radius:12px;background:linear-gradient(90deg,#fff7ed,#fed7aa);border:1.5px solid #ea580c;color:#0f172a;font-size:18px;font-weight:900;letter-spacing:-.2px;box-shadow:0 6px 16px rgba(245,158,11,.18)}
+  .p1-urgency{display:inline-block;margin:4px auto 16px;padding:9px 20px;border-radius:12px;background:#f8fafc;border:1.5px solid #ea580c;color:#0f172a;font-size:18px;font-weight:900;letter-spacing:-.2px;box-shadow:0 6px 16px rgba(15,23,42,.06)}
 
 
   .tod-bar{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 auto 10px;background:#ffffff;border:1px solid #e2e8f0;padding:4px 8px;border-radius:999px;font-size:11.5px;color:#475569}
@@ -164,7 +167,7 @@
   .tod-btn.active{background:#ea580c;color:#ffffff}
 
 
-  .p1-hero{background:linear-gradient(135deg,#ffffff 0%,#f8fafc 60%,#fff7ed 100%) !important;border:1.5px solid #e2e8f0 !important;box-shadow:0 12px 30px rgba(15,23,42,.06) !important}
+  .p1-hero{background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%) !important;border:1.5px solid #e2e8f0 !important;box-shadow:0 12px 30px rgba(15,23,42,.06) !important}
   .pill-gold{background:#f1f5f9 !important;color:#334155 !important;border:1px solid #cbd5e1 !important}
   .p1-urgency{background:#ffffff !important;border:1.5px solid #cbd5e1 !important;color:#0f172a !important;font-size:16px !important;font-weight:800 !important;box-shadow:0 4px 12px rgba(15,23,42,.05) !important}
   .p1-buy-headline{font-size:22px;font-weight:900;color:#ea580c;letter-spacing:-.3px;margin:6px auto 12px}
@@ -186,17 +189,17 @@
   .ww-step-title{font-size:14px;font-weight:900;color:#0f172a}
   .ww-status{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
   .ww-status.ok{background:#d1fae5;color:#065f46}
-  .ww-status.open{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+  .ww-status.open{background:#f8fafc;color:#ea580c;border:1px solid #cbd5e1}
   .ww-hint{font-size:12px;color:#64748b;line-height:1.35}
   .side-chk-box{margin-top:14px;padding-top:12px;border-top:1.5px solid #e2e8f0}
   .side-chk-hdr{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:900;color:#0f172a;margin-bottom:8px}
   .side-chk-badge{background:#d1fae5;color:#065f46;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
   .chk-item{width:100%;text-align:left;display:flex;align-items:flex-start;gap:8px;padding:8px 9px;margin-bottom:6px;border-radius:10px;border:1px solid #dbe3ef;background:#ffffff;cursor:pointer;transition:.14s;font-family:inherit}
-  .chk-item:hover{border-color:#ea580c;background:#fff7ed}
+  .chk-item:hover{border-color:#ea580c;background:#f8fafc}
   .chk-item.done{border-color:#a7f3d0;background:#f0fdf4}
   .chk-dot{flex-shrink:0;width:18px;height:18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;margin-top:1px}
   .chk-dot.ok{background:#10b981;color:#ffffff}
-  .chk-dot.open{background:#fff7ed;color:#ea580c;border:1.5px solid #ea580c}
+  .chk-dot.open{background:#ffffff;color:#ea580c;border:1.5px solid #ea580c}
   .chk-txt strong{display:block;font-size:12px;color:#0f172a}
   .chk-txt span{display:block;font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
 
@@ -205,8 +208,8 @@
   .sim-audio-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#f8fafc;border:1px solid #dbe3ef;border-radius:12px;padding:9px 12px;margin-bottom:12px}
   .sim-audio-lbl{font-size:11.5px;font-weight:900;color:#334155;margin-right:4px}
   .sim-chip{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;transition:.14s}
-  .sim-chip:hover{border-color:#ea580c;color:#ea580c;background:#fff7ed}
-  .chk-item.active-hit{border:2px solid #ea580c !important;background:#fff7ed !important;box-shadow:0 4px 12px rgba(234,88,12,.18)}
+  .sim-chip:hover{border-color:#ea580c;color:#ea580c;background:#f8fafc}
+  .chk-item.active-hit{border:2px solid #ea580c !important;background:#f8fafc !important;box-shadow:0 4px 12px rgba(234,88,12,.14)}
   .chk-active-tag{display:inline-block;background:#ea580c;color:#ffffff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;margin-left:4px}
   .q-cat-box{margin-top:18px;padding-top:16px;border-top:1.5px solid #e2e8f0}
   .q-cat-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
@@ -218,14 +221,14 @@
   .live-q-item.asked{opacity:.55;text-decoration:line-through;background:#f0fdf4;border-color:#a7f3d0}
   .btn-side-q{width:100%;margin-top:7px;margin-bottom:7px;padding:10px 12px;border-radius:10px;border:1.5px solid #059669;background:#ecfdf5;color:#065f46;font-size:12.5px;font-weight:900;cursor:pointer;text-align:left;transition:.14s}
   .btn-side-q:hover{background:#d1fae5}
-  .source-pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;margin-left:8px}
+  .source-pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#f8fafc;color:#0f172a;border:1px solid #ea580c;margin-left:8px}
 
 
   .app-credit{display:none;max-width:1120px;margin:18px auto 26px;padding:10px 16px;text-align:center;font-size:12px;font-weight:700;color:#64748b;border-top:1px solid #e2e8f0}
   .app-credit.visible{display:block}
 
 
-  .promo-deadline{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff7ed;border:1.5px solid #fdba74;color:#c2410c;font-size:13px;font-weight:900;letter-spacing:.1px}
+  .promo-deadline{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#f8fafc;border:1.5px solid #cbd5e1;color:#0f172a;font-size:13px;font-weight:900;letter-spacing:.1px}
 
 
   .p1-price-box{display:inline-flex;align-items:baseline;gap:10px;background:#ffffff;border:1.5px solid #e2e8f0;border-radius:14px;padding:11px 18px;box-shadow:0 6px 16px rgba(15,23,42,.05)}
@@ -237,7 +240,7 @@
   /* 3 DOWNLOAD BUTTONS + ZAHLFENSTER MODAL */
   .dl-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
   .btn-dl{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13.5px;font-weight:800;cursor:pointer;transition:.15s;box-shadow:0 4px 10px rgba(15,23,42,.04)}
-  .btn-dl:hover{border-color:#ea580c;color:#ea580c;background:#fff7ed;transform:translateY(-1px)}
+  .btn-dl:hover{border-color:#ea580c;color:#ea580c;background:#f8fafc;transform:translateY(-1px)}
   .pay-modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:120;align-items:center;justify-content:center;padding:18px}
   .pay-modal-bg.open{display:flex}
   .pay-modal{width:min(520px,95vw);background:#ffffff;border-radius:20px;border:2px solid #ea580c;padding:24px 26px;box-shadow:0 24px 60px rgba(15,23,42,.32);text-align:center}
@@ -247,10 +250,10 @@
 
 
   /* VORSCHAU-MODUS (GRATIS-DOWNLOAD -> EINGABEN GESPERRT -> AKTIVIEREN -> ZAHLFENSTER) */
-  .preview-bar{display:none;max-width:1120px;margin:12px auto 0;padding:11px 18px;border-radius:14px;background:#fff7ed;border:1.5px solid #fdba74;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 6px 16px rgba(234,88,12,.1)}
+  .preview-bar{display:none;max-width:1136px;margin:14px auto 0;padding:12px 18px;border-radius:14px;background:#ffffff;border:1.5px solid #cbd5e1;border-left:4px solid #ea580c;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(15,23,42,.06)}
   .preview-bar.visible{display:flex}
-  .preview-bar.unlocked{background:#ecfdf5;border-color:#6ee7b7;box-shadow:0 6px 16px rgba(5,150,105,.08)}
-  .preview-bar-txt{font-size:13px;font-weight:800;color:#9a3412}
+  .preview-bar.unlocked{background:#ecfdf5;border-color:#6ee7b7;border-left:4px solid #10b981;box-shadow:0 6px 16px rgba(5,150,105,.08)}
+  .preview-bar-txt{font-size:13px;font-weight:800;color:#0f172a}
   .preview-bar.unlocked .preview-bar-txt{color:#065f46}
   .btn-activate-sm{background:linear-gradient(135deg,#f97316,#ea580c);color:#ffffff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(234,88,12,.26)}
   .btn-activate-sm:hover{filter:brightness(1.06)}
@@ -259,7 +262,7 @@
   body.preview-locked .panel:not(#panel-t1) .inp,
   body.preview-locked .panel:not(#panel-t1) .big-input input{background:#f1f5f9 !important;color:#64748b !important;cursor:not-allowed !important;border-style:dashed !important}
   body.preview-locked .lock-shield-note{display:inline-flex !important}
-  .lock-shield-note{display:none;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#c2410c;background:#fff7ed;border:1px solid #fdba74;padding:3px 9px;border-radius:999px;margin-left:8px}
+  .lock-shield-note{display:none;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;padding:3px 9px;border-radius:999px;margin-left:8px}
 
 
   .p1-valid-note{font-size:13.5px;font-weight:800;color:#0f172a;margin:-6px auto 14px}
@@ -279,8 +282,8 @@
   .mob-btn-orange{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:14px;padding:11px 14px;width:100%;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px rgba(234,88,12,.30)}
   .mob-dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .mob-dl-btn{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 6px;font-size:11px;font-weight:800;color:#0f172a;cursor:pointer;font-family:inherit}
-  .mob-dl-btn:hover{border-color:#ea580c;color:#ea580c;background:#fff7ed}
-  .mob-lock-bar{background:#fff7ed;border:1.5px solid #fdba74;border-radius:10px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;color:#9a3412}
+  .mob-dl-btn:hover{border-color:#ea580c;color:#ea580c;background:#f8fafc}
+  .mob-lock-bar{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;color:#0f172a}
   .mob-field-lock{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:10px;padding:8px 10px;color:#64748b;font-size:11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
   .mob-live-ans{background:#f8fafc;border:2px solid #ea580c;border-radius:14px;padding:11px;font-size:13.5px;line-height:1.42;color:#0f172a;font-weight:600}
   .mob-tabbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid #e2e8f0}
@@ -407,7 +410,7 @@
 
 
   .p1-hero {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #fff7ed 100%) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
     text-align: left !important;
     padding: 34px 36px !important;
   }
@@ -510,9 +513,9 @@
   }
   .v4-eyebrow {
     display: inline-block;
-    background: #fff7ed;
-    color: #c2410c;
-    border: 1px solid #fed7aa;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 11px;
@@ -724,10 +727,10 @@
   </header>
 
   <div class="preview-bar" id="preview-bar">
-    <div class="preview-bar-txt" id="preview-bar-txt">🔒 Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.</div>
+    <div class="preview-bar-txt" id="preview-bar-txt">Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.</div>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="btn-activate-sm" id="btn-activate-now" onclick="openPayModal('Vollversion aktivieren (Windows, Apple &amp; Mobile)', false)">Jetzt aktivieren (CHF 49.00) →</button>
-      <button class="btn-sec" id="btn-relock" style="display:none;font-size:11.5px;padding:6px 12px" onclick="setAppActivated(false)">🔒 Vorschau-Modus testen</button>
+      <button class="btn-sec" id="btn-relock" style="display:none;font-size:11.5px;padding:6px 12px" onclick="setAppActivated(false)">Vorschau-Modus testen</button>
     </div>
   </div>
   <div class="wrap">
@@ -1184,7 +1187,9 @@ function showTab(id) {
   const cr = document.getElementById('app-credit');
   if (cr) cr.classList.toggle('visible', id !== 't1');
   const pb = document.getElementById('preview-bar');
-  if (pb) pb.classList.toggle('visible', id !== 't1');
+  if (pb) pb.classList.toggle('visible', id !== 't1' && id !== 't8');
+  const wrap = document.querySelector('.wrap');
+  if (wrap) wrap.style.display = (id === 't7' || id === 't8') ? 'none' : 'block';
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -1643,10 +1648,10 @@ function updateV2LocalizedPeople(code) {
       <div class="card" style="margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div>
-            <h2 style="margin:0 0 4px;font-size:20px;font-weight:900;color:#0f172a">📱 Mobile-Variante (iPhone &amp; Android)</h2>
+            <h2 style="margin:0 0 4px;font-size:20px;font-weight:900;color:#0f172a">Mobile-Variante (iPhone &amp; Android)</h2>
             <p style="margin:0;font-size:13px;color:#475569"><b>Kauf gültig für Nutzung Mobile und PC.</b> Im Interview liegt das Handy einfach unter der Laptop-Kamera (Zweitgerät-Modus – für Teams/Zoom technisch 100 % unsichtbar).</p>
           </div>
-          <span style="background:#fff7ed;color:#c2410c;border:1.5px solid #fdba74;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800">iOS · Android · PWA</span>
+          <span style="background:#f8fafc;color:#0f172a;border:1.5px solid #ea580c;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800">iOS · Android · PWA</span>
         </div>
       </div>
 
@@ -1689,7 +1694,7 @@ function updateV2LocalizedPeople(code) {
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:auto">
                   <div style="background:#eff6ff;color:#1d4ed8;border-radius:8px;padding:6px 4px;text-align:center;font-size:9.5px;font-weight:800">🏦 Bank</div>
                   <div style="background:#f0fdf4;color:#15803d;border-radius:8px;padding:6px 4px;text-align:center;font-size:9.5px;font-weight:800">🔧 Handwerk</div>
-                  <div style="background:#fff7ed;color:#c2410c;border-radius:8px;padding:6px 4px;text-align:center;font-size:9.5px;font-weight:800">🚗 Autohaus</div>
+                  <div style="background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:6px 4px;text-align:center;font-size:9.5px;font-weight:800">🚗 Autohaus</div>
                 </div>
               </div>
             </div>
@@ -1734,37 +1739,56 @@ function updateV2LocalizedPeople(code) {
         </div>
 
         <div class="mob-col">
-          <div class="mob-cap">3. Live-Interview (Zweitgerät unter Kamera)</div>
-          <div class="mob-sub">Hört Frage mit &amp; zeigt Antwort gross – 100 % unsichtbar</div>
+          <div class="mob-cap">3. Live-Interview (kompakter Split-Screen)</div>
+          <div class="mob-sub">Kompaktes Video oben (Selbstansicht ausblendbar) · voller Platz für Frage &amp; Antwort</div>
           <div class="phone-frame">
             <div class="phone-screen">
               <div class="phone-notch"><div class="phone-pill"></div></div>
-              <div class="phone-body">
-                <div style="display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:6px 9px">
-                  <span style="font-size:10.5px;font-weight:900;color:#15803d">● LIVE · Mikrofon hört mit</span>
-                  <span style="font-size:10px;font-weight:800;color:#ea580c">★ Checkliste #5</span>
+              <div class="phone-body" style="gap:7px;padding:7px 11px 11px">
+                <div style="position:relative;height:124px;border-radius:12px;overflow:hidden;background:#0f172a">
+                  <img id="mob-teams-hr" alt="Interviewer Video" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block">
+                  <div style="position:absolute;top:0;left:0;right:0;padding:4px 8px;background:linear-gradient(180deg,rgba(15,23,42,.78),transparent);display:flex;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:800;color:#fff">
+                    <span>Teams · Live-Video</span>
+                    <span style="color:#4ade80">● 14:22</span>
+                  </div>
+                  <div style="position:absolute;bottom:6px;left:7px;background:rgba(15,23,42,.74);color:#fff;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:6px">
+                    HR-Leitung
+                  </div>
+                  <div id="mob-self-pip" onclick="this.style.opacity = this.style.opacity==='0.15' ? '1' : '0.15'" title="Tippen zum Aus-/Einblenden" style="position:absolute;bottom:6px;right:6px;width:44px;height:54px;border-radius:7px;overflow:hidden;border:1.5px solid #ffffff;box-shadow:0 3px 10px rgba(0,0,0,.4);background:#1e293b;cursor:pointer;transition:opacity .2s">
+                    <img id="mob-teams-me" alt="Eigene Kamera" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block">
+                    <span style="position:absolute;bottom:1px;left:2px;background:rgba(15,23,42,.78);color:#fff;font-size:7.5px;font-weight:800;padding:1px 3px;border-radius:3px">Du</span>
+                  </div>
                 </div>
-                <div style="background:#f1f5f9;border-radius:9px;padding:7px 9px;font-size:11px;color:#334155">
-                  <b>Interviewer fragt:</b><br>«Wo sehen Sie sich in 10 Jahren?»
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:9.5px;font-weight:800;color:#15803d;padding:2px 2px">
+                  <span>● LIVE · JOB INTERVIEW OPTIMIZER</span>
+                  <span style="color:#64748b;font-weight:700">Lokal</span>
                 </div>
-                <div class="mob-live-ans" id="mob-live-box">
-                  <div style="font-size:10px;font-weight:900;color:#ea580c;margin-bottom:4px">✓ DEINE VORBEREITETE ANTWORT</div>
-                  «In den nächsten Jahren möchte ich hier zuerst im Alltag voll überzeugen und Verantwortung übernehmen. Langfristig sehe ich mich als verlässliche Schlüsselperson im Team, die Abläufe mitgestaltet.»
+                <div id="mob-live-box" style="flex:1;padding:6px 2px;font-size:12.5px;line-height:1.45;color:#0f172a">
+                  <div style="font-size:10.5px;font-weight:800;color:#64748b;margin-bottom:6px">Frage: «Wo sehen Sie sich in 10 Jahren?»</div>
+                  <div style="font-weight:600;color:#0f172a">
+                    • Zuerst im Alltag voll überzeugen und Verantwortung übernehmen.<br>
+                    • Fachlich weiterentwickeln und messbaren Mehrwert liefern.<br>
+                    • Langfristig als verlässliche Schlüsselperson im Team mitgestalten.
+                  </div>
                 </div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  <button onclick="setMobDemo('ziele')" style="flex:1;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;border-radius:8px;padding:5px;font-size:10px;font-weight:800;cursor:pointer">10 Jahre?</button>
-                  <button onclick="setMobDemo('firma')" style="flex:1;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;border-radius:8px;padding:5px;font-size:10px;font-weight:800;cursor:pointer">Über Firma?</button>
-                  <button onclick="setMobDemo('fragen')" style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:5px;font-size:10px;font-weight:800;cursor:pointer">Meine Fragen?</button>
-                </div>
-                <div class="mob-tabbar">
-                  <div class="mob-tabpill" onclick="setMobDemo('vorstellung')">👤 Vorstellung</div>
-                  <div class="mob-tabpill active" onclick="setMobDemo('ziele')">🎙 Live</div>
-                  <div class="mob-tabpill" onclick="setMobDemo('fragen')">? Fragen (4)</div>
+                <div class="mob-tabbar" style="padding-top:6px">
+                  <div class="mob-tabpill active" onclick="setMobDemo('ziele')">Live</div>
+                  <div class="mob-tabpill" onclick="setMobDemo('firma')">Dateien</div>
+                  <div class="mob-tabpill" onclick="setMobDemo('fragen')">Fragen</div>
                 </div>
                 <div class="mob-credit">Ein Service von <strong>DEXXUS&reg;</strong> &middot; Swiss Made</div>
               </div>
             </div>
           </div>
+          <script>
+          (function(){
+            const imgs = document.querySelectorAll('#v2-stories-grid .v2-photo img');
+            const hr = document.getElementById('mob-teams-hr');
+            const me = document.getElementById('mob-teams-me');
+            if (hr && imgs[0]) hr.src = imgs[0].src;
+            if (me && imgs[1]) me.src = imgs[1].src;
+          })();
+          </script>
         </div>
       </div>
     </div>
@@ -1777,63 +1801,60 @@ function updateV2LocalizedPeople(code) {
             <h2 style="margin:0 0 4px;font-size:20px;font-weight:900;color:#0f172a">Funktionen &amp; Vorteile im Überblick</h2>
             <p style="margin:0;font-size:13px;color:#475569">Alles Wichtige zu <b>JOB INTERVIEW OPTIMIZER</b> – kompakt erklärt für Mobile &amp; PC.</p>
           </div>
-          <span style="background:#fff7ed;color:#c2410c;border:1.5px solid #fdba74;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800">CHF 49.– Einmalkauf · inkl. MwSt.</span>
+          <span style="background:#f8fafc;color:#0f172a;border:1.5px solid #ea580c;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800">CHF 49.– Einmalkauf · inkl. MwSt.</span>
         </div>
 
         
         <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-          <div>
-            <b style="font-size:13.5px;color:#0f172a">🌐 Sprache &amp; Region manuell umstellen</b>
-            <div style="font-size:11.5px;color:#64748b">Standardmässig automatisch nach IP &amp; Geräte-Sprache (z. B. USA/New York → Englisch + NY-Beispiele).</div>
-          </div>
+          <b style="font-size:13.5px;color:#0f172a">Sprache wählen</b>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn-sec" style="font-size:11.5px;padding:6px 10px" onclick="setCulture('dach',null);showTab('t1')">🇨🇭🇩🇪 Deutsch (DACH)</button>
-            <button class="btn-sec" style="font-size:11.5px;padding:6px 10px" onclick="setCulture('us',null);showTab('t1')">🇺🇸 English (New York, USA)</button>
-            <button class="btn-sec" style="font-size:11.5px;padding:6px 10px" onclick="setCulture('fr',null);showTab('t1')">🇫🇷 Français (Paris)</button>
-            <button class="btn-sec" style="font-size:11.5px;padding:6px 10px" onclick="setCulture('it',null);showTab('t1')">🇮🇹 Italiano (Milano)</button>
-            <button class="btn-sec" style="font-size:11.5px;padding:6px 10px" onclick="setCulture('es',null);showTab('t1')">🇪🇸 Español (Madrid)</button>
+            <button class="btn-sec" style="font-size:12px;padding:6px 12px" onclick="setCulture('dach',null);showTab('t1')">Deutsch</button>
+            <button class="btn-sec" style="font-size:12px;padding:6px 12px" onclick="setCulture('us',null);showTab('t1')">English</button>
+            <button class="btn-sec" style="font-size:12px;padding:6px 12px" onclick="setCulture('fr',null);showTab('t1')">Français</button>
+            <button class="btn-sec" style="font-size:12px;padding:6px 12px" onclick="setCulture('it',null);showTab('t1')">Italiano</button>
+            <button class="btn-sec" style="font-size:12px;padding:6px 12px" onclick="setCulture('es',null);showTab('t1')">Español</button>
           </div>
         </div>
 
         <div class="feat-grid">
           <div class="feat-card">
-            <h4>🎙 Live-Audio- &amp; Chat-Erkennung</h4>
+            <h4>Live-Audio- &amp; Chat-Erkennung</h4>
             <p>Erkennt Fragen des Interviewers automatisch aus Teams, Zoom, Meet, Browser oder über das Handy-Mikrofon – ohne Plugin.</p>
           </div>
           <div class="feat-card">
-            <h4>🎯 Antwort direkt unter der Kamera</h4>
+            <h4>Antwort direkt unter der Kamera</h4>
             <p>Die passende Antwort erscheint in unter 1 Sekunde gross in Kamera-Blicklinie – dein Blick bleibt ruhig und souverän.</p>
           </div>
           <div class="feat-card">
-            <h4>🧭 8-Schritte Vorbereitungs-Wegweiser</h4>
+            <h4>8-Schritte Vorbereitungs-Wegweiser</h4>
             <p>Führt dich vorab durch Lebenslauf, Firma, 60-Sek.-Vorstellung, Stärken, Schwächen, 5–10-Jahres-Ziele &amp; Lohn.</p>
           </div>
           <div class="feat-card">
-            <h4>❓ Fragenkatalog an den Interviewer</h4>
+            <h4>Fragenkatalog an den Interviewer</h4>
             <p>Fertige Profi-Rückfragen plus eigene Fragen – erscheinen automatisch bei «Haben Sie noch Fragen?» zum Abhaken.</p>
           </div>
           <div class="feat-card">
-            <h4>📄 Persönliche Dokumente &amp; Lebenslauf</h4>
+            <h4>Persönliche Dokumente &amp; Lebenslauf</h4>
             <p>Lebenslauf, Arbeitszeugnisse und Notizen hochladen – jede Antwort stützt sich direkt auf deine echte Erfahrung.</p>
           </div>
           <div class="feat-card">
-            <h4>🛡 100 % Diskret auf Mobile &amp; PC</h4>
+            <h4>100 % Diskret auf Mobile &amp; PC</h4>
             <p>Unsichtbar beim Bildschirm-Teilen auf dem PC – oder als komplett separates Zweitgerät auf iPhone &amp; Android unter der Kamera.</p>
           </div>
         </div>
 
         <h3 style="margin:0 0 9px;font-size:15px;font-weight:900;color:#0f172a">Deine Vorteile auf einen Blick</h3>
         <div class="vorteil-bar">
-          <div class="vorteil-pill">✓ Einmalkauf CHF 49.–<br><span style="font-weight:600;color:#166534">Kein Abo · inkl. MwSt.</span></div>
-          <div class="vorteil-pill">✓ Mobile &amp; PC inklusive<br><span style="font-weight:600;color:#166534">Windows, macOS, iOS, Android</span></div>
-          <div class="vorteil-pill">✓ Gratis-Vorschau<br><span style="font-weight:600;color:#166534">Erst testen, dann aktivieren</span></div>
-          <div class="vorteil-pill">✓ Sofort startklar<br><span style="font-weight:600;color:#166534">Null Technik-Stress</span></div>
-          <div class="vorteil-pill">✓ Swiss Made<br><span style="font-weight:600;color:#166534">Datenschutz nach CH-DSG</span></div>
+          <div class="vorteil-pill">Einmalkauf CHF 49.–<br><span style="font-weight:600;color:#166534">Kein Abo · inkl. MwSt.</span></div>
+          <div class="vorteil-pill">Mobile &amp; PC inklusive<br><span style="font-weight:600;color:#166534">Windows, macOS, iOS, Android</span></div>
+          <div class="vorteil-pill">Gratis-Vorschau<br><span style="font-weight:600;color:#166534">Erst testen, dann aktivieren</span></div>
+          <div class="vorteil-pill">Sofort startklar<br><span style="font-weight:600;color:#166534">Null Technik-Stress</span></div>
+          <div class="vorteil-pill">Swiss Made<br><span style="font-weight:600;color:#166534">Datenschutz nach CH-DSG</span></div>
         </div>
 
 
         <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px 16px;margin-bottom:16px">
-          <h3 style="margin:0 0 8px;font-size:14.5px;font-weight:900;color:#0f172a">💻 Unterstützte Betriebssysteme &amp; Versionen</h3>
+          <h3 style="margin:0 0 8px;font-size:14.5px;font-weight:900;color:#0f172a">Unterstützte Betriebssysteme &amp; Versionen</h3>
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:11.5px;color:#334155">
             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 9px"><b style="color:#0f172a;display:block">Windows</b>Win 10 (64-Bit, ab 20H2) &amp; Win 11</div>
             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 9px"><b style="color:#0f172a;display:block">Apple Mac</b>macOS 13 (Ventura), 14, 15+</div>
@@ -1845,7 +1866,7 @@ function updateV2LocalizedPeople(code) {
 
         <div class="legal-grid">
           <div class="legal-box" style="background:#f8fafc">
-            <h3>🏢 Anbieter &amp; Info (Impressum)</h3>
+            <h3>Anbieter &amp; Info (Impressum)</h3>
             <p style="margin:0 0 8px;font-size:12.5px;color:#334155;line-height:1.5">
               <b>avotec AG</b><br>
               Abteilung <b>xxyxx</b> <i>(Platzhalter Abteilungsname)</i><br>
@@ -1861,7 +1882,7 @@ function updateV2LocalizedPeople(code) {
           </div>
 
           <div class="legal-box" id="jio-agb">
-            <h3>⚖ Allgemeine Geschäftsbedingungen (AGB – Kurzfassung)</h3>
+            <h3>Allgemeine Geschäftsbedingungen (AGB – Kurzfassung)</h3>
             <div class="agb-list">
               <div><b>1. Geltungsbereich &amp; Produkt:</b> Diese AGB gelten für den Kauf und die Nutzung der Software <i>JOB INTERVIEW OPTIMIZER</i> (avotec AG, Abteilung xxyxx).</div>
               <div><b>2. Gratis-Download &amp; Einmalkauf:</b> Download und Vorschau-Modus sind kostenlos. Die Freischaltung aller Funktionen erfolgt per Einmalzahlung (CHF 49.00 inkl. MwSt., kein automatisches Abo) und gilt gemeinsam für Mobile und PC (unbegrenzte Nutzung – lokale Dokumente/Checkliste + blitzschnelle Anbindung an Online-KI nach Wahl des Nutzers).</div>
@@ -1984,7 +2005,7 @@ async function activateWebLicense() {
       body: JSON.stringify({
         licenseKey: key,
         deviceId: getWebDeviceId(),
-        deviceType: 'pc',
+        deviceType: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'pc',
         lang: (typeof CURRENT_CULTURE !== 'undefined' ? CURRENT_CULTURE : 'dach'),
         appVersion: 'web-1.0.1'
       })
@@ -2036,11 +2057,17 @@ function setAppActivated(state) {
 }
 
 function startFreeDownload(platformLabel) {
+  if (/iOS|Android/i.test(String(platformLabel || ''))) {
+    const langMap = { dach: 'de', us: 'en', fr: 'fr', it: 'it', es: 'es' };
+    const l = (typeof CURRENT_CULTURE !== 'undefined' && langMap[CURRENT_CULTURE]) ? langMap[CURRENT_CULTURE] : 'de';
+    window.location.href = './app-interview/?lang=' + l;
+    return;
+  }
   setAppActivated(false);
   showTab('t6');
   const txt = document.getElementById('preview-bar-txt');
   if (txt) {
-    txt.textContent = '✓ Gratis-Download gestartet (' + platformLabel + ') · Du siehst jetzt die App im 🔒 Vorschau-Modus (Eingaben gesperrt) – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
+    txt.textContent = 'Gratis-Vorschau gestartet (' + platformLabel + ') · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
   }
 }
 
@@ -2079,6 +2106,19 @@ function openPayModal(label, isDownload) {
 function closePayModal() {
   document.getElementById('pay-modal-bg').classList.remove('open');
 }
+function checkCheckoutHash() {
+  const params = new URLSearchParams(window.location.search || '');
+  const langParam = (params.get('lang') || '').toLowerCase();
+  const cultureMap = { de: 'dach', en: 'us', fr: 'fr', it: 'it', es: 'es' };
+  if (cultureMap[langParam] && typeof setCulture === 'function') {
+    setCulture(cultureMap[langParam], null);
+  }
+  if (window.location.hash === '#checkout') {
+    openPayModal('Vollversion (1 PC + 1 Mobile)', false);
+  }
+}
+window.addEventListener('DOMContentLoaded', checkCheckoutHash);
+window.addEventListener('hashchange', checkCheckoutHash);
 </script>
 
 </body>
