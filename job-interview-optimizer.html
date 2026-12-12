@@ -60,9 +60,9 @@
   .btn-gold { background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 900; font-size: 13.5px; cursor: pointer; }
   .btn-vio { background: #6d28d9; color: #fff; border: none; padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
   .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-  .btn-sec { background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit; transition: .15s; }
-  .btn-sec:hover { border-color: #ea580c; color: #ea580c; background: #f8fafc; }
-  .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-sec { background: #f1f5f9; color: #0f172a; border: none; padding: 9px 15px; border-radius: 999px; font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit; transition: .15s; }
+  .btn-sec:hover { background: #e2e8f0; color: #ea580c; }
+  .btn-red { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; }
 
   /* Culture table */
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #dbe3ef; }
@@ -1739,48 +1739,42 @@ function updateV2LocalizedPeople(code) {
         </div>
 
         <div class="mob-col">
-          <div class="mob-cap">3. Live-Interview (Split-Screen auf dem Mobile)</div>
-          <div class="mob-sub">Oben Teams-Video (Gegenseite + eigene Kamera) · unten Antworten</div>
+          <div class="mob-cap">3. Live-Interview (kompakter Split-Screen)</div>
+          <div class="mob-sub">Kompaktes Video oben (Selbstansicht ausblendbar) · voller Platz für Frage &amp; Antwort</div>
           <div class="phone-frame">
             <div class="phone-screen">
               <div class="phone-notch"><div class="phone-pill"></div></div>
-              <div class="phone-body" style="gap:6px;padding:7px 10px 10px">
-                <div style="position:relative;height:166px;border-radius:12px;overflow:hidden;background:#0f172a;border:1px solid #334155">
+              <div class="phone-body" style="gap:7px;padding:7px 11px 11px">
+                <div style="position:relative;height:124px;border-radius:12px;overflow:hidden;background:#0f172a">
                   <img id="mob-teams-hr" alt="Interviewer Video" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block">
-                  <div style="position:absolute;top:0;left:0;right:0;padding:5px 8px;background:linear-gradient(180deg,rgba(15,23,42,.78),transparent);display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:800;color:#fff">
-                    <span>Microsoft Teams · Live-Video</span>
+                  <div style="position:absolute;top:0;left:0;right:0;padding:4px 8px;background:linear-gradient(180deg,rgba(15,23,42,.78),transparent);display:flex;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:800;color:#fff">
+                    <span>Teams · Live-Video</span>
                     <span style="color:#4ade80">● 14:22</span>
                   </div>
-                  <div style="position:absolute;bottom:7px;left:7px;background:rgba(15,23,42,.76);color:#fff;font-size:9px;font-weight:800;padding:3px 7px;border-radius:6px">
-                    HR-Leitung spricht
+                  <div style="position:absolute;bottom:6px;left:7px;background:rgba(15,23,42,.74);color:#fff;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:6px">
+                    HR-Leitung
                   </div>
-                  <div style="position:absolute;bottom:7px;right:7px;width:54px;height:68px;border-radius:8px;overflow:hidden;border:2px solid #ffffff;box-shadow:0 4px 12px rgba(0,0,0,.45);background:#1e293b">
+                  <div id="mob-self-pip" onclick="this.style.opacity = this.style.opacity==='0.15' ? '1' : '0.15'" title="Tippen zum Aus-/Einblenden" style="position:absolute;bottom:6px;right:6px;width:44px;height:54px;border-radius:7px;overflow:hidden;border:1.5px solid #ffffff;box-shadow:0 3px 10px rgba(0,0,0,.4);background:#1e293b;cursor:pointer;transition:opacity .2s">
                     <img id="mob-teams-me" alt="Eigene Kamera" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block">
-                    <span style="position:absolute;bottom:2px;left:3px;background:rgba(15,23,42,.78);color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:4px">Du</span>
+                    <span style="position:absolute;bottom:1px;left:2px;background:rgba(15,23,42,.78);color:#fff;font-size:7.5px;font-weight:800;padding:1px 3px;border-radius:3px">Du</span>
                   </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:7px;margin:0">
-                  <div style="flex:1;height:2px;background:#cbd5e1;border-radius:2px"></div>
-                  <span style="font-size:8.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px">Split-Screen</span>
-                  <div style="flex:1;height:2px;background:#cbd5e1;border-radius:2px"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:9.5px;font-weight:800;color:#15803d;padding:2px 2px">
+                  <span>● LIVE · JOB INTERVIEW OPTIMIZER</span>
+                  <span style="color:#64748b;font-weight:700">Lokal</span>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:4px 8px">
-                  <span style="font-size:9.5px;font-weight:900;color:#15803d">● LIVE · JOB INTERVIEW OPTIMIZER</span>
-                  <span style="font-size:9px;font-weight:800;color:#ea580c">Wegweiser #6</span>
+                <div id="mob-live-box" style="flex:1;padding:6px 2px;font-size:12.5px;line-height:1.45;color:#0f172a">
+                  <div style="font-size:10.5px;font-weight:800;color:#64748b;margin-bottom:6px">Frage: «Wo sehen Sie sich in 10 Jahren?»</div>
+                  <div style="font-weight:600;color:#0f172a">
+                    • Zuerst im Alltag voll überzeugen und Verantwortung übernehmen.<br>
+                    • Fachlich weiterentwickeln und messbaren Mehrwert liefern.<br>
+                    • Langfristig als verlässliche Schlüsselperson im Team mitgestalten.
+                  </div>
                 </div>
-                <div class="mob-live-ans" id="mob-live-box" style="padding:8px 9px;font-size:11.5px;line-height:1.35">
-                  <div style="font-size:9px;font-weight:900;color:#ea580c;margin-bottom:3px">FRAGE: «WO SEHEN SIE SICH IN 10 JAHREN?»</div>
-                  «Zuerst im Alltag voll überzeugen und Verantwortung übernehmen. Langfristig als verlässliche Schlüsselperson im Team mitgestalten.»
-                </div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  <button onclick="setMobDemo('ziele')" style="flex:1;background:#f8fafc;border:1px solid #ea580c;color:#ea580c;border-radius:8px;padding:4px;font-size:9.5px;font-weight:800;cursor:pointer">10 Jahre?</button>
-                  <button onclick="setMobDemo('firma')" style="flex:1;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;border-radius:8px;padding:4px;font-size:9.5px;font-weight:800;cursor:pointer">Über Firma?</button>
-                  <button onclick="setMobDemo('fragen')" style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:4px;font-size:9.5px;font-weight:800;cursor:pointer">Meine Fragen?</button>
-                </div>
-                <div class="mob-tabbar" style="padding-top:5px">
-                  <div class="mob-tabpill" onclick="setMobDemo('vorstellung')">Vorstellung</div>
+                <div class="mob-tabbar" style="padding-top:6px">
                   <div class="mob-tabpill active" onclick="setMobDemo('ziele')">Live</div>
-                  <div class="mob-tabpill" onclick="setMobDemo('fragen')">Fragen (4)</div>
+                  <div class="mob-tabpill" onclick="setMobDemo('firma')">Dateien</div>
+                  <div class="mob-tabpill" onclick="setMobDemo('fragen')">Fragen</div>
                 </div>
                 <div class="mob-credit">Ein Service von <strong>DEXXUS&reg;</strong> &middot; Swiss Made</div>
               </div>
@@ -2110,6 +2104,13 @@ function openPayModal(label, isDownload) {
 function closePayModal() {
   document.getElementById('pay-modal-bg').classList.remove('open');
 }
+function checkCheckoutHash() {
+  if (window.location.hash === '#checkout') {
+    openPayModal('Vollversion (1 PC + 1 Mobile)', false);
+  }
+}
+window.addEventListener('DOMContentLoaded', checkCheckoutHash);
+window.addEventListener('hashchange', checkCheckoutHash);
 </script>
 
 </body>
