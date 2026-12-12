@@ -80,10 +80,16 @@
             <span id="live-status-txt" style="color:#15803d">● LIVE</span>
             <span id="live-source-tag" style="color:#64748b">Lokal</span>
           </div>
-          <div class="lbl" style="margin:0">Frage der Gegenseite (Audio → Text)</div>
-          <div id="heard-box" class="heard-line"></div>
-          <div class="lbl" style="margin:2px 0 0">Deine KI-Antwort (zum Ablesen)</div>
-          <div id="ans-text" class="ans-text"></div>
+          <div class="chat-thread">
+            <div class="bubble bubble-partner">
+              <span class="bubble-who">Gegenseite (Audio → Text)</span>
+              <div id="heard-box"></div>
+            </div>
+            <div class="bubble bubble-me">
+              <span class="bubble-who">Du · KI-Antwort (zum Ablesen)</span>
+              <div id="ans-text"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Collapsible Fragen drawer with Up/Down arrows -->

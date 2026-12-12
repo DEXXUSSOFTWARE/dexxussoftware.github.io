@@ -368,14 +368,28 @@
   function renderRapport() {
     const st = document.getElementById("rap-status");
     const body = document.getElementById("rap-body");
+    body.innerHTML = "";
     if (state.rapport.length) {
       st.textContent = state.recordingAllowed
         ? "Text-Rapport (Aufzeichnung läuft)"
         : "Text-Rapport (Gespräch beendet · neue Einwilligung für nächstes Gespräch nötig)";
-      body.textContent = state.rapport.join("\n\n");
+      state.rapport.forEach((line) => {
+        const isPartner = line.includes("] Gesprächspartner:");
+        const div = document.createElement("div");
+        div.className = "bubble " + (isPartner ? "bubble-partner" : "bubble-me");
+        div.style.fontSize = "12.5px";
+        const who = document.createElement("span");
+        who.className = "bubble-who";
+        who.textContent = isPartner ? "Gegenseite" : "Du · KI-Antwort";
+        const txt = document.createElement("div");
+        txt.textContent = line.replace(/^\[[^\]]+\]\s*(Gesprächspartner|KI-Antwort):\s*/, "");
+        div.appendChild(who);
+        div.appendChild(txt);
+        body.appendChild(div);
+      });
     } else if (state.recordingAllowed) {
       st.textContent = "Rapport aktiv – noch keine Dialog-Einträge.";
-      body.textContent = "Sobald Fragen erkannt werden, erscheint hier der gesamte Dialog bis zum Verbindungsende.";
+      body.textContent = "Sobald Fragen erkannt werden, erscheint hier der gesamte Dialog im Chat-Format.";
     } else {
       st.textContent = "Keine Aufzeichnung gespeichert (nur Live-KI aktiv).";
       body.textContent = "Die Gegenseite hat der Text-Aufzeichnung nicht zugestimmt oder es wurde kein Rapport gestartet.";
@@ -674,12 +688,12 @@
     document.getElementById("ai-send-cv").addEventListener("change", (e) => { state.allowAiCv = Boolean(e.target.checked); saveState(); });
 
     document.getElementById("btn-copy-rap").addEventListener("click", (e) => {
-      const txt = document.getElementById("rap-body").textContent;
+      const txt = state.rapport.length ? state.rapport.join("\n\n") : document.getElementById("rap-body").textContent;
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
       e.target.textContent = "✓ Kopiert";
     });
     document.getElementById("btn-dl-rap").addEventListener("click", () => {
-      const txt = document.getElementById("rap-body").textContent;
+      const txt = state.rapport.length ? state.rapport.join("\n\n") : document.getElementById("rap-body").textContent;
       const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
