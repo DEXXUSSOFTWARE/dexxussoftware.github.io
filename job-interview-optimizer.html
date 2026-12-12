@@ -1917,16 +1917,26 @@ function openJioAgb(e) {
   const el = document.getElementById('jio-agb');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+const JIO_PAYREXX_PRICING = {
+  dach: { amount: "49.00", currency: "1", country: "204" },
+  us:   { amount: "59.00", currency: "3", country: "226" },
+  fr:   { amount: "54.00", currency: "2", country: "" },
+  it:   { amount: "54.00", currency: "2", country: "" },
+  es:   { amount: "54.00", currency: "2", country: "" }
+};
 function goToPayrexx() {
   const agb = document.getElementById('pm-agb');
   if (agb && !agb.checked) return;
-  const q = new URLSearchParams({
-    invoice_amount: "49.00",
-    invoice_currency: "1",
+  const key = (typeof CURRENT_CULTURE !== 'undefined' && JIO_PAYREXX_PRICING[CURRENT_CULTURE]) ? CURRENT_CULTURE : 'dach';
+  const cfg = JIO_PAYREXX_PRICING[key];
+  const params = {
+    invoice_amount: cfg.amount,
+    invoice_currency: cfg.currency,
     invoice_number: "JOB INTERVIEW OPTIMIZER, unbefristet",
-    contact_country: "204",
     referenceId: "WEB|JOB INTERVIEW OPTIMIZER|0"
-  });
+  };
+  if (cfg.country) params.contact_country = cfg.country;
+  const q = new URLSearchParams(params);
   window.location.href = JIO_PAYREXX_URL + "&" + q.toString();
 }
 let APP_ACTIVATED = false;
@@ -1974,13 +1984,14 @@ function openPayModal(label, isDownload) {
     toast.style.display = isDownload ? 'flex' : 'none';
     toast.textContent = '✓ Download gestartet: ' + label;
   }
+  const c = (typeof CULTURES !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && CULTURES[CURRENT_CULTURE]) ? CULTURES[CURRENT_CULTURE] : null;
   const cOld = document.getElementById('c-oldprice');
   const cNow = document.getElementById('c-nowprice');
   const cSave = document.getElementById('c-save');
   const cDl = document.getElementById('c-deadline');
-  if (cOld) document.getElementById('pm-old').textContent = cOld.textContent;
-  if (cNow) document.getElementById('pm-now').textContent = cNow.textContent;
-  if (cSave) document.getElementById('pm-save').textContent = cSave.textContent;
+  document.getElementById('pm-old').textContent = (c && c.oldprice) || (cOld ? cOld.textContent : 'CHF 69.00');
+  document.getElementById('pm-now').textContent = (c && c.nowprice) || (cNow ? cNow.textContent : 'CHF 49.00');
+  document.getElementById('pm-save').textContent = (c && c.save) || (cSave ? cSave.textContent : '-29 %');
   if (cDl) document.getElementById('pm-deadline').textContent = cDl.textContent;
   const agb = document.getElementById('pm-agb');
   const payBtn = document.getElementById('pm-pay-btn');
