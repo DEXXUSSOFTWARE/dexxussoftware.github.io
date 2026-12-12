@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>JOB INTERVIEW OPTIMIZER – Mobile App</title>
-  <meta name="description" content="JOB INTERVIEW OPTIMIZER Mobile App (iPhone & Android PWA) – Live-Antworten im Split-Screen mit Teams/Zoom oder als Zweitgerät. Swiss Made by DEXXUS®.">
+  <meta name="description" content="JOB INTERVIEW OPTIMIZER Mobile App (iPhone & Android PWA) – ruhige Live-Antworten im Split-Screen mit Teams/Zoom. Swiss Made by DEXXUS®.">
   <meta name="theme-color" content="#EA580C">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,11 +21,11 @@
         <img src="icon-192.png" alt="JOB INTERVIEW OPTIMIZER" class="brand-logo">
         <div>
           <div class="brand-name">JOB INTERVIEW OPTIMIZER</div>
-          <div class="brand-sub">Mobile App · DEXXUS&reg; · Swiss Made</div>
+          <div class="brand-sub">DEXXUS&reg; · Swiss Made</div>
         </div>
       </div>
       <div class="top-actions">
-        <button id="btn-split" class="mode-chip" type="button" title="Kompakt-Modus für Split-Screen unter Teams/Zoom">Split-Screen</button>
+        <button id="btn-split" class="mode-chip" type="button">Kompakt</button>
         <select id="lang-sel" class="lang-sel" aria-label="Sprache wählen">
           <option value="de">DE</option>
           <option value="en">EN</option>
@@ -50,68 +50,56 @@
     </div>
 
     <main class="main">
-      <!-- LIVE VIEW (Primary Split-Screen View) -->
+      <!-- LIVE VIEW: Minimalist, maximum space for Question + Direct Text Answer -->
       <section id="view-live" class="view active">
-        <div class="live-strip">
-          <span id="live-status-txt">● LIVE · JOB INTERVIEW OPTIMIZER</span>
-          <span id="live-source-tag" style="color:#ea580c">Lokal</span>
-        </div>
-
         <div class="mic-row">
           <button id="btn-mic" class="mic-btn" type="button">Mikrofon starten</button>
           <button id="btn-clear-live" class="btn btn-sec" type="button">Neu</button>
         </div>
 
-        <div id="heard-box" class="heard-box">
-          Tippe unten auf eine Frage oder starte das Mikrofon – Sofort-Antwort erscheint hier.
+        <div class="live-canvas">
+          <div class="live-meta">
+            <span id="live-status-txt" style="color:#15803d">● LIVE</span>
+            <span id="live-source-tag" style="color:#64748b">Lokal</span>
+          </div>
+          <div id="heard-box" class="heard-line"></div>
+          <div id="ans-text" class="ans-text"></div>
         </div>
 
-        <div class="ans-box">
-          <div id="ans-label" class="ans-label">SOFORT-ANTWORT</div>
-          <ul id="ans-list" class="ans-list"></ul>
-        </div>
-
-        <div id="quick-chips" class="chips"></div>
-
-        <div class="input-row split-hide">
+        <div class="input-row">
           <input id="ask-input" class="input" type="text" placeholder="Frage eintippen oder einfügen…">
           <button id="btn-ask" class="btn btn-navy" type="button">Antwort</button>
         </div>
+      </section>
 
-        <div class="card split-hide">
-          <div class="card-title" id="ai-card-title">KI-Quelle (optional, 100 % lokal)</div>
+      <!-- FILES / CV VIEW (File upload active + optional AI settings) -->
+      <section id="view-cv" class="view">
+        <div class="card">
+          <h2 id="cv-title" class="card-title">Dateien &amp; Lebenslauf (100 % lokal)</h2>
+          <p id="cv-sub" class="card-sub">Dein Lebenslauf und Stelleninserat bleiben lokal auf deinem Gerät gespeichert.</p>
+          <div style="margin-bottom:10px">
+            <input id="cv-file" type="file" accept=".txt,.md,.csv,.json" class="input">
+          </div>
+          <textarea id="cv-text" class="textarea" style="min-height:150px" placeholder="Lebenslauf, Erfahrungen oder Stelleninserat hier einfügen…"></textarea>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <span id="cv-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
+            <button id="btn-save-cv" class="btn btn-primary" type="button">Speichern</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" id="ai-card-title">Optionale Online-KI (eigener Key)</div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <select id="ai-provider" class="select">
-              <option value="local">Nur lokal (Wegweiser &amp; Lebenslauf)</option>
+              <option value="local">Nur lokal (kein Datenversand)</option>
               <option value="openai">ChatGPT (eigener API-Key)</option>
               <option value="gemini">Google Gemini (eigener API-Key)</option>
             </select>
-            <input id="ai-key" class="input" type="password" placeholder="Optional eigener API-Key (bleibt lokal auf deinem Gerät)">
-          </div>
-        </div>
-      </section>
-
-      <!-- 8-STEP WEGWEISER -->
-      <section id="view-weg" class="view">
-        <div class="card">
-          <h2 id="weg-title" class="card-title">Vorbereitungs-Wegweiser (8 Schritte)</h2>
-          <p id="weg-sub" class="card-sub"></p>
-          <div id="weg-list"></div>
-        </div>
-      </section>
-
-      <!-- LOCAL CV & PERSONAL DATA -->
-      <section id="view-cv" class="view">
-        <div class="card">
-          <h2 id="cv-title" class="card-title">Lebenslauf &amp; persönliche Daten (100 % lokal)</h2>
-          <p id="cv-sub" class="card-sub">Alle Angaben bleiben ausschliesslich lokal auf deinem Mobile gespeichert.</p>
-          <div style="margin-bottom:8px">
-            <input id="cv-file" type="file" accept=".txt,.md,.csv,.json" class="input">
-          </div>
-          <textarea id="cv-text" class="textarea" style="min-height:170px" placeholder="Lebenslauf, Erfahrungen, Kennzahlen oder Stelleninserat hier einfügen…"></textarea>
-          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-            <span id="cv-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
-            <button id="btn-save-cv" class="btn btn-primary" type="button">Lokal speichern</button>
+            <input id="ai-key" class="input" type="password" placeholder="Optional eigener API-Key">
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#475569;cursor:pointer">
+              <input id="ai-send-cv" type="checkbox" style="margin-top:2px">
+              <span id="ai-send-cv-lbl">Ich bin einverstanden, bei Online-KI-Nutzung einen kurzen Auszug meines Lebenslaufs an meinen gewählten KI-Anbieter (OpenAI / Google) zu senden. Ohne Häkchen bleibt der Lebenslauf zu 100 % lokal.</span>
+            </label>
           </div>
         </div>
       </section>
@@ -120,11 +108,11 @@
       <section id="view-questions" class="view">
         <div class="card">
           <h2 id="q-title" class="card-title">Meine Fragen an die Firma</h2>
-          <p id="q-sub" class="card-sub">Eigene Rückfragen für das Ende des Interviews – 1-Klick-Abruf im Live-Gespräch.</p>
-          <textarea id="my-questions" class="textarea" style="min-height:170px" placeholder="Eine Frage pro Zeile…"></textarea>
+          <p id="q-sub" class="card-sub">Eigene Rückfragen für das Ende des Gesprächs (eine Frage pro Zeile).</p>
+          <textarea id="my-questions" class="textarea" style="min-height:190px" placeholder="Eine Frage pro Zeile…"></textarea>
           <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
             <span id="q-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
-            <button id="btn-save-q" class="btn btn-primary" type="button">Lokal speichern</button>
+            <button id="btn-save-q" class="btn btn-primary" type="button">Speichern</button>
           </div>
         </div>
       </section>
@@ -135,8 +123,7 @@
     <nav class="bottom-nav" aria-label="Navigation">
       <div class="bottom-nav-inner">
         <button class="bnav-btn active" data-view="live" type="button" id="nav-live">Live</button>
-        <button class="bnav-btn" data-view="weg" type="button" id="nav-weg">Wegweiser</button>
-        <button class="bnav-btn" data-view="cv" type="button" id="nav-cv">Lebenslauf</button>
+        <button class="bnav-btn" data-view="cv" type="button" id="nav-cv">Dateien</button>
         <button class="bnav-btn" data-view="questions" type="button" id="nav-q">Fragen</button>
       </div>
     </nav>
@@ -160,10 +147,10 @@
   <!-- TEAMS / SPLIT-SCREEN GUIDE MODAL -->
   <div id="guide-modal" class="modal-bg" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h3 class="card-title">Teams / Zoom + JOB INTERVIEW OPTIMIZER auf dem Mobile</h3>
+      <h3 class="card-title">Teams / Zoom + Mobile App</h3>
       <div style="font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:8px">
-        <div><strong>Android (echter Split-Screen):</strong><br>1. Teams/Zoom starten.<br>2. Übersichtstaste antippen → App-Symbol oben → <em>Geteilter Bildschirm</em>.<br>3. Unten <strong>JOB INTERVIEW OPTIMIZER</strong> wählen und oben rechts <strong>Split-Screen</strong> aktivieren.</div>
-        <div><strong>iPhone (iOS):</strong><br>1. In Safari <em>Teilen → Zum Home-Bildschirm</em> wählen.<br>2. Im Video-Call Teams/Zoom als schwebendes Video (Bild-in-Bild) oder das iPhone als Zweitgerät direkt unter der Laptop-Kamera nutzen.</div>
+        <div><strong>Android (Split-Screen):</strong><br>1. Teams/Zoom starten.<br>2. Übersichtstaste antippen → App-Symbol → <em>Geteilter Bildschirm</em>.<br>3. Unten <strong>JOB INTERVIEW OPTIMIZER</strong> öffnen und oben <strong>Kompakt</strong> aktivieren.</div>
+        <div><strong>iPhone (iOS):</strong><br>1. In Safari <em>Teilen → Zum Home-Bildschirm</em> wählen.<br>2. Im Video-Call Teams/Zoom als schwebendes Video (Bild-in-Bild) oder das iPhone unter der Laptop-Kamera nutzen.</div>
       </div>
       <button id="btn-close-guide" class="btn btn-primary btn-full" type="button">Verstanden</button>
     </div>
