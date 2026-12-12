@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>JOB INTERVIEW OPTIMIZER – Mobile App</title>
-  <meta name="description" content="JOB INTERVIEW OPTIMIZER Mobile App (iPhone & Android PWA) – ruhige Live-Antworten im Split-Screen mit Teams/Zoom. Swiss Made by DEXXUS®.">
+  <meta name="description" content="JOB INTERVIEW OPTIMIZER Mobile App (iPhone & Android PWA) – ruhige Live-Antworten für Teams/Zoom, Telefon & WhatsApp. Swiss Made by DEXXUS®.">
   <meta name="theme-color" content="#EA580C">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -25,7 +25,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button id="btn-split" class="mode-chip" type="button">Kompakt</button>
+        <button id="btn-audio-mode" class="mode-chip" type="button">Nur Audio</button>
         <select id="lang-sel" class="lang-sel" aria-label="Sprache wählen">
           <option value="de">DE</option>
           <option value="en">EN</option>
@@ -39,7 +39,7 @@
     <div class="status-bar">
       <span id="status-pill" class="status-pill">Vorschau-Modus</span>
       <div style="display:flex;align-items:center;gap:8px">
-        <button id="btn-guide" class="text-link" type="button">Teams-Hilfe</button>
+        <span id="rec-badge" class="rec-badge off">Bereit</span>
         <button id="btn-open-pay" class="btn btn-primary btn-sm" type="button">Aktivieren</button>
       </div>
     </div>
@@ -50,11 +50,29 @@
     </div>
 
     <main class="main">
-      <!-- LIVE VIEW: Minimalist, maximum space for Question + Direct Text Answer -->
+      <!-- 1. START / CONSENT GATE (Shown before call starts or on new call) -->
+      <section id="view-start" class="view">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div class="lbl">Gesprächsart</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button id="mode-video" class="btn btn-navy btn-sm" type="button">Videoanwendung</button>
+            <button id="mode-audio" class="btn btn-sec btn-sm" type="button">Audioanwendung</button>
+          </div>
+          <div class="lbl" style="margin-top:4px">Einwilligung für Text-Rapport</div>
+          <div class="consent-box" id="consent-text">
+            «Guten Tag, ist es für Sie in Ordnung, wenn ich unser Gespräch kurz als Text für meinen persönlichen Rückblick notiere?»
+          </div>
+          <button id="btn-copy-consent" class="btn btn-sec btn-full" type="button">Text für Chat kopieren</button>
+          <button id="btn-consent-yes" class="btn btn-primary btn-full" type="button">Gegenseite sagt JA · KI + Rapport starten</button>
+          <button id="btn-consent-no" class="btn btn-navy btn-full" type="button">Abgelehnt / nur Live-KI (kein Rapport)</button>
+        </div>
+      </section>
+
+      <!-- 2. LIVE VIEW: Clean Question (Audio->Text) + KI Answer + Single "Fragen" Button -->
       <section id="view-live" class="view active">
         <div class="mic-row">
           <button id="btn-mic" class="mic-btn" type="button">Mikrofon starten</button>
-          <button id="btn-clear-live" class="btn btn-sec" type="button">Neu</button>
+          <button id="btn-end-call" class="btn btn-sec" type="button">Beenden</button>
         </div>
 
         <div class="live-canvas">
@@ -62,6 +80,7 @@
             <span id="live-status-txt" style="color:#15803d">● LIVE</span>
             <span id="live-source-tag" style="color:#64748b">Lokal</span>
           </div>
+          <div class="lbl" style="margin:0">Frage des Gesprächspartners (Audio → Text)</div>
           <div id="heard-box" class="heard-line"></div>
           <div id="ans-text" class="ans-text"></div>
         </div>
@@ -70,25 +89,48 @@
           <input id="ask-input" class="input" type="text" placeholder="Frage eintippen oder einfügen…">
           <button id="btn-ask" class="btn btn-navy" type="button">Antwort</button>
         </div>
+
+        <!-- Collapsible Fragen drawer with Up/Down arrows -->
+        <div id="q-drawer" class="q-drawer">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="lbl" style="margin:0">Meine Frage <span id="q-pos">1 / 3</span></span>
+            <button id="btn-close-drawer" class="text-link" type="button">Schliessen</button>
+          </div>
+          <div class="q-drawer-row">
+            <div id="q-drawer-txt" class="q-drawer-txt"></div>
+            <div class="arrow-col">
+              <button id="btn-q-up" class="arr-btn" type="button" title="Vorherige Frage">▲</button>
+              <button id="btn-q-down" class="arr-btn" type="button" title="Nächste Frage">▼</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-open-fragen" class="btn btn-navy btn-full" type="button">Fragen</button>
       </section>
 
-      <!-- FILES / CV VIEW (File upload active + optional AI settings) -->
+      <!-- 3. DOCUMENTS & FREE TEXT -->
       <section id="view-cv" class="view">
-        <div class="card">
-          <h2 id="cv-title" class="card-title">Dateien &amp; Lebenslauf (100 % lokal)</h2>
-          <p id="cv-sub" class="card-sub">Dein Lebenslauf und Stelleninserat bleiben lokal auf deinem Gerät gespeichert.</p>
-          <div style="margin-bottom:10px">
-            <input id="cv-file" type="file" accept=".txt,.md,.csv,.json" class="input">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 id="cv-title" class="card-title" style="margin:0">Dokumente (100 % lokal)</h2>
+            <span id="doc-count" style="font-size:11.5px;font-weight:800;color:#15803d">0 aktiv</span>
           </div>
-          <textarea id="cv-text" class="textarea" style="min-height:150px" placeholder="Lebenslauf, Erfahrungen oder Stelleninserat hier einfügen…"></textarea>
-          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+          <input id="cv-file" type="file" multiple accept=".pdf,.txt,.md,.csv,.doc,.docx" style="display:none">
+          <button id="btn-upload-doc" class="btn btn-navy btn-full" type="button">Datei hochladen</button>
+          <div id="doc-list" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Freier Text für die KI</h2>
+          <textarea id="cv-text" class="textarea" style="min-height:130px" placeholder="Lebenslauf, Erfahrungen oder Stelleninserat hier eingeben…"></textarea>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
             <span id="cv-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
-            <button id="btn-save-cv" class="btn btn-primary" type="button">Speichern</button>
+            <button id="btn-save-cv" class="btn btn-primary btn-sm" type="button">Speichern</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title" id="ai-card-title">Optionale Online-KI (eigener Key)</div>
+          <div class="card-title">Optionale Online-KI (eigener Key)</div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <select id="ai-provider" class="select">
               <option value="local">Nur lokal (kein Datenversand)</option>
@@ -98,21 +140,37 @@
             <input id="ai-key" class="input" type="password" placeholder="Optional eigener API-Key">
             <label style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#475569;cursor:pointer">
               <input id="ai-send-cv" type="checkbox" style="margin-top:2px">
-              <span id="ai-send-cv-lbl">Ich bin einverstanden, bei Online-KI-Nutzung einen kurzen Auszug meines Lebenslaufs an meinen gewählten KI-Anbieter (OpenAI / Google) zu senden. Ohne Häkchen bleibt der Lebenslauf zu 100 % lokal.</span>
+              <span>Bei Online-KI kurzen Text-Auszug an meinen gewählten Anbieter (OpenAI / Google) senden. Ohne Häkchen bleibt alles zu 100 % lokal.</span>
             </label>
           </div>
         </div>
       </section>
 
-      <!-- MY QUESTIONS TO INTERVIEWER -->
+      <!-- 4. MY QUESTIONS -->
       <section id="view-questions" class="view">
-        <div class="card">
-          <h2 id="q-title" class="card-title">Meine Fragen an die Firma</h2>
-          <p id="q-sub" class="card-sub">Eigene Rückfragen für das Ende des Gesprächs (eine Frage pro Zeile).</p>
-          <textarea id="my-questions" class="textarea" style="min-height:190px" placeholder="Eine Frage pro Zeile…"></textarea>
-          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-            <span id="q-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
-            <button id="btn-save-q" class="btn btn-primary" type="button">Speichern</button>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px">
+          <h2 id="q-title" class="card-title" style="margin:0">Meine Fragen an die Firma</h2>
+          <p class="card-sub" style="margin:0">Erscheinen im Live-Gespräch über den Button «Fragen» mit ▲ / ▼.</p>
+          <div class="input-row" style="padding:4px">
+            <input id="new-q-input" class="input" type="text" placeholder="Neue Frage eintippen…">
+            <button id="btn-add-q" class="btn btn-primary btn-sm" type="button">Hinzufügen</button>
+          </div>
+          <div id="q-list" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </section>
+
+      <!-- 5. TEXT RAPPORT -->
+      <section id="view-rapport" class="view">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 class="card-title" style="margin:0">Text-Rapport</h2>
+            <button id="btn-new-call" class="text-link" type="button">Neues Gespräch</button>
+          </div>
+          <div id="rap-status" class="card-sub" style="margin:0"></div>
+          <div id="rap-body" class="rap-body"></div>
+          <div style="display:flex;gap:8px">
+            <button id="btn-copy-rap" class="btn btn-navy btn-full" type="button">Rapport kopieren</button>
+            <button id="btn-dl-rap" class="btn btn-sec btn-full" type="button">Als TXT speichern</button>
           </div>
         </div>
       </section>
@@ -122,9 +180,11 @@
 
     <nav class="bottom-nav" aria-label="Navigation">
       <div class="bottom-nav-inner">
+        <button class="bnav-btn" data-view="start" type="button" id="nav-start">Start</button>
         <button class="bnav-btn active" data-view="live" type="button" id="nav-live">Live</button>
         <button class="bnav-btn" data-view="cv" type="button" id="nav-cv">Dateien</button>
         <button class="bnav-btn" data-view="questions" type="button" id="nav-q">Fragen</button>
+        <button class="bnav-btn" data-view="rapport" type="button" id="nav-rap">Rapport</button>
       </div>
     </nav>
   </div>
@@ -141,18 +201,6 @@
       <button id="btn-activate-key" class="btn btn-navy btn-full" type="button">Mobile aktivieren</button>
       <button id="btn-deactivate-key" class="btn btn-sec btn-full" type="button" style="display:none">Dieses Mobile abmelden (Gerät wechseln)</button>
       <button id="btn-close-pay" class="btn btn-sec btn-full" type="button">Schliessen</button>
-    </div>
-  </div>
-
-  <!-- TEAMS / SPLIT-SCREEN GUIDE MODAL -->
-  <div id="guide-modal" class="modal-bg" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3 class="card-title">Teams / Zoom + Mobile App</h3>
-      <div style="font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:8px">
-        <div><strong>Android (Split-Screen):</strong><br>1. Teams/Zoom starten.<br>2. Übersichtstaste antippen → App-Symbol → <em>Geteilter Bildschirm</em>.<br>3. Unten <strong>JOB INTERVIEW OPTIMIZER</strong> öffnen und oben <strong>Kompakt</strong> aktivieren.</div>
-        <div><strong>iPhone (iOS):</strong><br>1. In Safari <em>Teilen → Zum Home-Bildschirm</em> wählen.<br>2. Im Video-Call Teams/Zoom als schwebendes Video (Bild-in-Bild) oder das iPhone unter der Laptop-Kamera nutzen.</div>
-      </div>
-      <button id="btn-close-guide" class="btn btn-primary btn-full" type="button">Verstanden</button>
     </div>
   </div>
 

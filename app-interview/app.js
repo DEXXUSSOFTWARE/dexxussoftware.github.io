@@ -12,8 +12,7 @@
       weakness: "• Manchmal sehr genau mit hohem Qualitätsanspruch.\n• Setze mir klare Prioritäten und Zeitfenster für Tempo und Qualität.\n• Hole mir aktiv kurzes Feedback für kontinuierliche Verbesserung.",
       salary: "• Richte mich nach dem marktüblichen Rahmen für diese Verantwortung.\n• Nenne eine faire Bandbreite statt einer starren Einzelzahl.\n• Betone, dass Aufgabe, Team und langfristige Perspektive zählen.",
       company: "• Kernleistung und Kundenfokus der Firma kurz hervorheben.\n• Eine konkrete Stärke nennen, die mich überzeugt hat.\n• Direkte Brücke zu meiner eigenen Erfahrung schlagen.",
-      questions: "• Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?\n• Welches ist aktuell die wichtigste Priorität im Team?\n• Wie laufen die nächsten Schritte im Bewerbungsprozess ab?",
-      ready: "Bereit – starte das Mikrofon oder tippe eine Frage ein."
+      questions: "• Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?\n• Welches ist aktuell die wichtigste Priorität im Team?\n• Wie laufen die nächsten Schritte im Bewerbungsprozess ab?"
     },
     en: {
       defaultQ: "«Where do you see yourself in 5–10 years?»",
@@ -23,8 +22,7 @@
       weakness: "• High attention to detail that can occasionally take extra time.\n• Use clear priorities and time-boxing to balance speed and quality.\n• Actively ask for brief feedback to stay efficient.",
       salary: "• Aligned with the market range for this role and scope.\n• Share a fair range rather than one rigid figure.\n• Emphasize team fit, impact, and long-term perspective.",
       company: "• Briefly mention the company's core product and customer value.\n• Highlight one concrete strength that stands out.\n• Connect it directly to your own experience.",
-      questions: "• What does success look like in the first 90 days?\n• What is the team's top priority over the next quarter?\n• What are the next steps in the hiring process?",
-      ready: "Ready – start the microphone or type a question below."
+      questions: "• What does success look like in the first 90 days?\n• What is the team's top priority over the next quarter?\n• What are the next steps in the hiring process?"
     },
     fr: {
       defaultQ: "«Où vous voyez-vous dans 5 à 10 ans ?»",
@@ -34,8 +32,7 @@
       weakness: "• Très attentif(ve) aux détails avec une forte exigence de qualité.\n• Je fixe des priorités claires pour allier qualité et rapidité.\n• Je demande un retour rapide pour rester efficace.",
       salary: "• Aligné(e) sur la fourchette du marché pour ce poste.\n• Donner une fourchette juste plutôt qu'un chiffre rigide.\n• Souligner l'importance du poste, de l'équipe et des perspectives.",
       company: "• Résumer l'activité principale et la valeur client de l'entreprise.\n• Mettre en avant un point fort qui m'a convaincu(e).\n• Faire le lien direct avec mon expérience.",
-      questions: "• À quoi ressemble une intégration réussie sur les 90 premiers jours ?\n• Quelle est la priorité principale de l'équipe actuellement ?\n• Quelles sont les prochaines étapes du processus ?",
-      ready: "Prêt – lance le micro ou saisis une question ci-dessous."
+      questions: "• À quoi ressemble une intégration réussie sur les 90 premiers jours ?\n• Quelle est la priorité principale de l'équipe actuellement ?\n• Quelles sont les prochaines étapes du processus ?"
     },
     it: {
       defaultQ: "«Dove si vede tra 5–10 anni?»",
@@ -45,8 +42,7 @@
       weakness: "• A volte molto preciso/a con standard elevati di qualità.\n• Definisco priorità chiare per bilanciare qualità e rapidità.\n• Chiedo feedback brevi per migliorare continuamente.",
       salary: "• In linea con la fascia di mercato per questo ruolo.\n• Indicare una fascia equa invece di una cifra rigida.\n• Sottolineare il valore del ruolo, del team e delle prospettive.",
       company: "• Citare in breve l'attività principale e il valore per i clienti.\n• Evidenziare un punto di forza che mi ha colpito.\n• Collegarlo direttamente alla mia esperienza.",
-      questions: "• Come si presenta un inserimento riuscito nei primi 90 giorni?\n• Qual è la priorità principale del team nei prossimi mesi?\n• Quali sono i prossimi passi della selezione?",
-      ready: "Pronto – avvia il microfono o scrivi una domanda qui sotto."
+      questions: "• Come si presenta un inserimento riuscito nei primi 90 giorni?\n• Qual è la priorità principale del team nei prossimi mesi?\n• Quali sono i prossimi passi della selezione?"
     },
     es: {
       defaultQ: "«¿Dónde se ve en 5–10 años?»",
@@ -56,8 +52,7 @@
       weakness: "• A veces muy detallista por mi alto nivel de exigencia.\n• Marco prioridades claras para equilibrar calidad y ritmo.\n• Pido feedback breve para trabajar con mayor eficiencia.",
       salary: "• Alineado/a con la banda de mercado para esta responsabilidad.\n• Dar una horquilla justa en lugar de una cifra rígida.\n• Destacar el encaje con el equipo, el puesto y el crecimiento.",
       company: "• Resumir el servicio principal y el valor para el cliente.\n• Destacar una fortaleza concreta de la empresa.\n• Conectar directamente con mi experiencia.",
-      questions: "• ¿Cómo sería una incorporación exitosa en los primeros 90 días?\n• ¿Cuál es la prioridad principal del equipo este trimestre?\n• ¿Cuáles son los próximos pasos del proceso?",
-      ready: "Listo – inicia el micrófono o escribe una pregunta abajo."
+      questions: "• ¿Cómo sería una incorporación exitosa en los primeros 90 días?\n• ¿Cuál es la prioridad principal del equipo este trimestre?\n• ¿Cuáles son los próximos pasos del proceso?"
     }
   };
 
@@ -67,19 +62,25 @@
     licenseKey: "",
     licenseToken: "",
     deviceId: "",
-    splitCompact: false,
+    audioOnly: false,
+    recordingAllowed: false,
     aiProvider: "local",
     apiKey: "",
     allowAiCv: false,
     cvText: "",
-    myQuestions: ""
+    docs: [],
+    questions: [
+      "Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?",
+      "Welches ist aktuell die wichtigste Priorität für das Team?",
+      "Wie laufen die nächsten Schritte im Bewerbungsprozess ab?"
+    ],
+    rapport: []
   };
 
   let recognition = null;
   let listening = false;
   let deferredPrompt = null;
-  let currentQuestion = "";
-  let currentAnswer = "";
+  let qIdx = 0;
 
   function detectLang() {
     const raw = (navigator.language || "de").slice(0, 2).toLowerCase();
@@ -119,12 +120,18 @@
     if (!hasSaved) {
       try {
         const urlLang = new URLSearchParams(window.location.search || "").get("lang");
-        if (urlLang && LOCAL_ANSWERS[urlLang.toLowerCase()]) {
-          state.lang = urlLang.toLowerCase();
-        }
+        if (urlLang && LOCAL_ANSWERS[urlLang.toLowerCase()]) state.lang = urlLang.toLowerCase();
       } catch (_) {}
     }
-    // Never trust unlocked=true without key + signed token proof
+    if (!Array.isArray(state.docs)) state.docs = [];
+    if (!Array.isArray(state.questions) || !state.questions.length) {
+      state.questions = [
+        "Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?",
+        "Welches ist aktuell die wichtigste Priorität für das Team?",
+        "Wie laufen die nächsten Schritte im Bewerbungsprozess ab?"
+      ];
+    }
+    if (!Array.isArray(state.rapport)) state.rapport = [];
     if (!hasValidLicenseProof()) {
       state.unlocked = false;
       state.licenseToken = "";
@@ -146,11 +153,25 @@
     renderMicBtn();
   }
 
-  function showDirectAnswer(question, answerText) {
-    currentQuestion = question;
-    currentAnswer = answerText;
+  function timeStamp() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function showDirectAnswer(question, answerText, recordToRapport) {
     document.getElementById("heard-box").textContent = question;
     document.getElementById("ans-text").textContent = answerText;
+    if (recordToRapport && state.recordingAllowed && hasValidLicenseProof()) {
+      const ts = timeStamp();
+      state.rapport.push("[" + ts + "] Gesprächspartner: " + question);
+      state.rapport.push("[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " "));
+      saveState();
+    }
+  }
+
+  function combinedKnowledgeText() {
+    const docText = state.docs.map((d) => d.text || "").join("\n");
+    return (state.cvText + "\n" + docText).trim();
   }
 
   function buildLocalAnswer(question) {
@@ -158,16 +179,15 @@
     const loc = L();
 
     if (hasValidLicenseProof()) {
-      if (/fragen|question|domand|pregunta/.test(q) && state.myQuestions.trim().length > 5) {
-        return state.myQuestions.trim().split(/\r?\n/).filter(Boolean).slice(0, 4).map((l) => "• " + l.trim()).join("\n");
+      if (/fragen|question|domand|pregunta/.test(q) && state.questions.length) {
+        return state.questions.slice(0, 4).map((l) => "• " + l).join("\n");
       }
-      if (state.cvText.trim().length > 20) {
+      const corpus = combinedKnowledgeText();
+      if (corpus.length > 20) {
         const words = q.split(/\W+/).filter((w) => w.length > 3);
-        const cvLines = state.cvText.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 8);
-        const hits = cvLines.filter((l) => words.some((w) => l.toLowerCase().includes(w))).slice(0, 3);
-        if (hits.length) {
-          return hits.map((h) => "• " + h).join("\n");
-        }
+        const lines = corpus.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 8);
+        const hits = lines.filter((l) => words.some((w) => l.toLowerCase().includes(w))).slice(0, 3);
+        if (hits.length) return hits.map((h) => "• " + h).join("\n");
       }
     }
 
@@ -182,12 +202,11 @@
 
   async function askAI(question) {
     const localAns = buildLocalAnswer(question);
-    showDirectAnswer("«" + question + "»", localAns);
+    showDirectAnswer("«" + question + "»", localAns, true);
     if (!hasValidLicenseProof() || state.aiProvider === "local" || !state.apiKey.trim()) return;
 
-    const cvSnippet = (state.allowAiCv && state.cvText.trim())
-      ? "\nKontext aus Lebenslauf:\n" + state.cvText.slice(0, 1500)
-      : "";
+    const corpus = combinedKnowledgeText();
+    const cvSnippet = (state.allowAiCv && corpus) ? "\nKontext aus Dokumenten:\n" + corpus.slice(0, 1500) : "";
     const prompt = "Antworte in Sprache '" + state.lang + "' mit genau 3 sehr kurzen, sprechbaren Stichpunkten (mit •) auf diese Interview-Frage.\nFrage: " + question + cvSnippet;
 
     try {
@@ -200,7 +219,7 @@
         });
         const d = await r.json();
         const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-        if (txt) showDirectAnswer("«" + question + "»", txt.trim());
+        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false);
       } else if (state.aiProvider === "gemini") {
         const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(state.apiKey.trim());
         const r = await fetch(url, {
@@ -210,25 +229,18 @@
         });
         const d = await r.json();
         const txt = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
-        if (txt) showDirectAnswer("«" + question + "»", txt.trim());
+        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false);
       }
     } catch (_) {
-      // Keep instant local answer
+      // Keep local answer
     } finally {
       document.getElementById("live-source-tag").textContent = state.aiProvider === "local" ? "Lokal" : state.aiProvider.toUpperCase();
     }
   }
 
   function toggleMic() {
-    // Always allow stopping an active recording even if license state changed
-    if (listening) {
-      stopMic();
-      return;
-    }
-    if (!hasValidLicenseProof()) {
-      openPayModal();
-      return;
-    }
+    if (listening) { stopMic(); return; }
+    if (!hasValidLicenseProof()) { openPayModal(); return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       document.getElementById("heard-box").textContent = "Spracherkennung in diesem Browser nicht verfügbar – Frage unten eintippen.";
@@ -251,11 +263,7 @@
       }
     };
     recognition.onerror = () => stopMic();
-    recognition.onend = () => {
-      if (listening && hasValidLicenseProof()) {
-        try { recognition.start(); } catch (_) { stopMic(); }
-      }
-    };
+    recognition.onend = () => { if (listening && hasValidLicenseProof()) { try { recognition.start(); } catch (_) { stopMic(); } } };
     listening = true;
     recognition.start();
     renderMicBtn();
@@ -268,18 +276,106 @@
     btn.textContent = listening ? t.micStop : t.micStart;
   }
 
+  function renderDocs() {
+    const box = document.getElementById("doc-list");
+    const cnt = document.getElementById("doc-count");
+    cnt.textContent = state.docs.length + " aktiv";
+    box.innerHTML = "";
+    if (!state.docs.length) {
+      box.innerHTML = "<div style='font-size:12px;color:#64748b'>Noch keine Dateien hochgeladen.</div>";
+      return;
+    }
+    state.docs.forEach((d, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;padding:9px 11px;border-radius:12px";
+      const info = document.createElement("div");
+      info.style.cssText = "min-width:0;flex:1";
+      const nm = document.createElement("div");
+      nm.style.cssText = "font-size:12.5px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+      nm.textContent = d.name;
+      const meta = document.createElement("div");
+      meta.style.cssText = "font-size:10.5px;color:#64748b";
+      meta.innerHTML = d.size + " · <span style='color:#15803d;font-weight:700'>Aktiv für KI</span>";
+      info.appendChild(nm);
+      info.appendChild(meta);
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.style.cssText = "border:none;background:#fee2e2;color:#b91c1c;border-radius:999px;width:26px;height:26px;font-weight:900;cursor:pointer;flex-shrink:0";
+      del.addEventListener("click", () => { state.docs.splice(i, 1); saveState(); renderDocs(); });
+      row.appendChild(info);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  function renderQuestions() {
+    const box = document.getElementById("q-list");
+    box.innerHTML = "";
+    state.questions.forEach((q, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;padding:9px 11px;border-radius:12px;font-size:12.5px;font-weight:600";
+      const span = document.createElement("span");
+      span.textContent = (i + 1) + ". " + q;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.style.cssText = "border:none;background:#fee2e2;color:#b91c1c;border-radius:999px;width:26px;height:26px;font-weight:900;cursor:pointer;flex-shrink:0";
+      del.addEventListener("click", () => { state.questions.splice(i, 1); saveState(); renderQuestions(); renderDrawerQ(); });
+      row.appendChild(span);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+    renderDrawerQ();
+  }
+
+  function renderDrawerQ() {
+    const pos = document.getElementById("q-pos");
+    const txt = document.getElementById("q-drawer-txt");
+    if (!state.questions.length) {
+      pos.textContent = "0 / 0";
+      txt.textContent = "Noch keine Fragen hinterlegt (im Tab «Fragen» erfassen).";
+      return;
+    }
+    qIdx = (qIdx + state.questions.length) % state.questions.length;
+    pos.textContent = (qIdx + 1) + " / " + state.questions.length;
+    txt.textContent = state.questions[qIdx];
+  }
+
+  function renderRapport() {
+    const st = document.getElementById("rap-status");
+    const body = document.getElementById("rap-body");
+    if (!state.recordingAllowed) {
+      st.textContent = "Keine Aufzeichnung gespeichert (nur Live-KI aktiv).";
+      body.textContent = "Die Gegenseite hat der Text-Aufzeichnung nicht zugestimmt oder es wurde kein Rapport gestartet.";
+    } else if (!state.rapport.length) {
+      st.textContent = "Rapport aktiv – noch keine Dialog-Einträge.";
+      body.textContent = "Sobald Fragen erkannt werden, erscheint hier der gesamte Dialog bis zum Verbindungsende.";
+    } else {
+      st.textContent = "Text-Rapport (mit Einwilligung aufgezeichnet)";
+      body.textContent = state.rapport.join("\n\n");
+    }
+  }
+
   function renderAll(syncInputs) {
     const t = T();
     const loc = L();
     const active = hasValidLicenseProof();
 
     document.getElementById("lang-sel").value = state.lang;
-    document.body.classList.toggle("split-compact", Boolean(state.splitCompact));
-    document.getElementById("btn-split").classList.toggle("active", Boolean(state.splitCompact));
+    document.body.classList.toggle("audio-only", Boolean(state.audioOnly));
+    document.getElementById("btn-audio-mode").classList.toggle("active", Boolean(state.audioOnly));
+    document.getElementById("mode-video").className = "btn btn-sm " + (state.audioOnly ? "btn-sec" : "btn-navy");
+    document.getElementById("mode-audio").className = "btn btn-sm " + (state.audioOnly ? "btn-navy" : "btn-sec");
 
     const pill = document.getElementById("status-pill");
     pill.textContent = active ? t.modeActive : t.modePreview;
     pill.classList.toggle("active", active);
+
+    const rec = document.getElementById("rec-badge");
+    rec.className = "rec-badge " + (state.recordingAllowed ? "on" : "off");
+    rec.textContent = state.recordingAllowed ? "● Rapport aktiv" : "Nur Live-KI";
+
     document.getElementById("btn-open-pay").textContent = active ? "Lizenz" : "Aktivieren";
     const buyLink = document.getElementById("btn-buy-payrexx");
     if (buyLink) buyLink.href = "../job-interview-optimizer.html?lang=" + encodeURIComponent(state.lang) + "#checkout";
@@ -292,15 +388,14 @@
 
     if (syncInputs) {
       document.getElementById("cv-text").value = state.cvText;
-      document.getElementById("my-questions").value = state.myQuestions;
     }
-    // Keep file upload & text fields usable or gated consistently with preview mode
     document.getElementById("cv-text").disabled = !active;
-    document.getElementById("cv-file").disabled = !active;
-    document.getElementById("my-questions").disabled = !active;
 
     renderMicBtn();
-    showDirectAnswer(loc.defaultQ, loc.intro);
+    renderDocs();
+    renderQuestions();
+    renderRapport();
+    showDirectAnswer(loc.defaultQ, loc.intro, false);
   }
 
   async function verifyLicenseOnline() {
@@ -329,10 +424,7 @@
     const err = document.getElementById("key-err");
     const key = String(input.value || "").trim().toUpperCase();
     err.textContent = "";
-    if (!KEY_REGEX.test(key)) {
-      err.textContent = T().keyInvalid;
-      return;
-    }
+    if (!KEY_REGEX.test(key)) { err.textContent = T().keyInvalid; return; }
     try {
       const res = await fetch(LICENSE_API + "/api/activate", {
         method: "POST",
@@ -341,7 +433,7 @@
           licenseKey: key,
           deviceId: state.deviceId,
           deviceType: "mobile",
-          appVersion: "1.0.1-pwa",
+          appVersion: "1.0.2-pwa",
           lang: state.lang
         })
       });
@@ -402,6 +494,7 @@
     const el = document.getElementById("view-" + id);
     if (el) el.classList.add("active");
     document.querySelectorAll(".bnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === id));
+    if (id === "rapport") renderRapport();
   }
 
   function initPWAInstall() {
@@ -411,13 +504,11 @@
     const banner = document.getElementById("install-banner");
     const btn = document.getElementById("btn-install");
     const txt = document.getElementById("install-text");
-
     if (isIOS) {
       txt.textContent = "iPhone: Unten auf «Teilen» tippen → «Zum Home-Bildschirm».";
       btn.style.display = "none";
       banner.classList.add("show");
     }
-
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -425,7 +516,6 @@
       btn.style.display = "inline-flex";
       banner.classList.add("show");
     });
-
     btn.addEventListener("click", async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -441,18 +531,37 @@
       saveState();
       try {
         const u = new URL(window.location.href);
-        if (u.searchParams.has("lang")) {
-          u.searchParams.set("lang", state.lang);
-          history.replaceState(null, "", u.toString());
-        }
+        if (u.searchParams.has("lang")) { u.searchParams.set("lang", state.lang); history.replaceState(null, "", u.toString()); }
       } catch (_) {}
       renderAll(false);
     });
 
-    document.getElementById("btn-split").addEventListener("click", () => {
-      state.splitCompact = !state.splitCompact;
+    document.getElementById("btn-audio-mode").addEventListener("click", () => {
+      state.audioOnly = !state.audioOnly;
       saveState();
       renderAll(false);
+    });
+    document.getElementById("mode-video").addEventListener("click", () => { state.audioOnly = false; saveState(); renderAll(false); });
+    document.getElementById("mode-audio").addEventListener("click", () => { state.audioOnly = true; saveState(); renderAll(false); });
+
+    document.getElementById("btn-copy-consent").addEventListener("click", (e) => {
+      const txt = document.getElementById("consent-text").textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      e.target.textContent = "✓ Kopiert – in Chat einfügen";
+    });
+    document.getElementById("btn-consent-yes").addEventListener("click", () => {
+      state.recordingAllowed = true;
+      state.rapport = [];
+      saveState();
+      renderAll(false);
+      showView("live");
+    });
+    document.getElementById("btn-consent-no").addEventListener("click", () => {
+      state.recordingAllowed = false;
+      state.rapport = [];
+      saveState();
+      renderAll(false);
+      showView("live");
     });
 
     document.querySelectorAll(".bnav-btn").forEach((btn) => {
@@ -460,58 +569,56 @@
     });
 
     document.getElementById("btn-mic").addEventListener("click", toggleMic);
-    document.getElementById("btn-clear-live").addEventListener("click", () => {
-      document.getElementById("ask-input").value = "";
-      showDirectAnswer(L().ready, "");
+    document.getElementById("btn-end-call").addEventListener("click", () => {
+      stopMic();
+      showView("rapport");
     });
+    document.getElementById("btn-new-call").addEventListener("click", () => showView("start"));
+
+    document.getElementById("btn-open-fragen").addEventListener("click", () => {
+      document.getElementById("q-drawer").classList.toggle("open");
+      renderDrawerQ();
+    });
+    document.getElementById("btn-close-drawer").addEventListener("click", () => {
+      document.getElementById("q-drawer").classList.remove("open");
+    });
+    document.getElementById("btn-q-up").addEventListener("click", () => { qIdx -= 1; renderDrawerQ(); });
+    document.getElementById("btn-q-down").addEventListener("click", () => { qIdx += 1; renderDrawerQ(); });
 
     document.getElementById("btn-ask").addEventListener("click", () => {
       const q = document.getElementById("ask-input").value.trim();
       if (q) askAI(q);
     });
     document.getElementById("ask-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        const q = e.target.value.trim();
-        if (q) askAI(q);
-      }
+      if (e.key === "Enter") { const q = e.target.value.trim(); if (q) askAI(q); }
     });
 
-    document.getElementById("ai-provider").addEventListener("change", (e) => {
-      state.aiProvider = e.target.value;
-      saveState();
-      renderAll(false);
+    document.getElementById("btn-upload-doc").addEventListener("click", () => {
+      if (!hasValidLicenseProof()) return openPayModal();
+      document.getElementById("cv-file").click();
     });
-    document.getElementById("ai-key").addEventListener("input", (e) => {
-      state.apiKey = e.target.value;
-      saveState();
-    });
-    document.getElementById("ai-send-cv").addEventListener("change", (e) => {
-      state.allowAiCv = Boolean(e.target.checked);
-      saveState();
-    });
-
-    document.getElementById("cv-text").addEventListener("input", (e) => {
-      state.cvText = e.target.value;
-      saveState();
-    });
-    document.getElementById("my-questions").addEventListener("input", (e) => {
-      state.myQuestions = e.target.value;
-      saveState();
-    });
-
     document.getElementById("cv-file").addEventListener("change", (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.cvText = String(reader.result || "");
-        document.getElementById("cv-text").value = state.cvText;
-        saveState();
-        document.getElementById("cv-saved").textContent = "Lokal geladen & gespeichert";
-      };
-      reader.readAsText(f);
+      const files = Array.from(e.target.files || []);
+      files.forEach((f) => {
+        const kb = Math.max(1, Math.round(f.size / 1024)) + " KB";
+        if (/\.(txt|md|csv)$/i.test(f.name)) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.docs.unshift({ name: f.name, size: kb, text: String(reader.result || "").slice(0, 6000) });
+            saveState();
+            renderDocs();
+          };
+          reader.readAsText(f);
+        } else {
+          state.docs.unshift({ name: f.name, size: kb, text: "" });
+          saveState();
+          renderDocs();
+        }
+      });
+      e.target.value = "";
     });
 
+    document.getElementById("cv-text").addEventListener("input", (e) => { state.cvText = e.target.value; saveState(); });
     document.getElementById("btn-save-cv").addEventListener("click", () => {
       if (!hasValidLicenseProof()) return openPayModal();
       state.cvText = document.getElementById("cv-text").value;
@@ -519,20 +626,39 @@
       document.getElementById("cv-saved").textContent = T().saveBtn;
     });
 
-    document.getElementById("btn-save-q").addEventListener("click", () => {
+    document.getElementById("btn-add-q").addEventListener("click", () => {
       if (!hasValidLicenseProof()) return openPayModal();
-      state.myQuestions = document.getElementById("my-questions").value;
+      const inp = document.getElementById("new-q-input");
+      const v = inp.value.trim();
+      if (!v) return;
+      state.questions.push(v);
+      inp.value = "";
       saveState();
-      document.getElementById("q-saved").textContent = T().saveBtn;
+      renderQuestions();
+    });
+
+    document.getElementById("ai-provider").addEventListener("change", (e) => { state.aiProvider = e.target.value; saveState(); renderAll(false); });
+    document.getElementById("ai-key").addEventListener("input", (e) => { state.apiKey = e.target.value; saveState(); });
+    document.getElementById("ai-send-cv").addEventListener("change", (e) => { state.allowAiCv = Boolean(e.target.checked); saveState(); });
+
+    document.getElementById("btn-copy-rap").addEventListener("click", (e) => {
+      const txt = document.getElementById("rap-body").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      e.target.textContent = "✓ Kopiert";
+    });
+    document.getElementById("btn-dl-rap").addEventListener("click", () => {
+      const txt = document.getElementById("rap-body").textContent;
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "JOB_INTERVIEW_OPTIMIZER_Rapport.txt";
+      a.click();
     });
 
     document.getElementById("btn-open-pay").addEventListener("click", openPayModal);
     document.getElementById("btn-close-pay").addEventListener("click", closePayModal);
     document.getElementById("btn-activate-key").addEventListener("click", activateLicense);
     document.getElementById("btn-deactivate-key").addEventListener("click", deactivateLicense);
-
-    document.getElementById("btn-guide").addEventListener("click", () => document.getElementById("guide-modal").classList.add("open"));
-    document.getElementById("btn-close-guide").addEventListener("click", () => document.getElementById("guide-modal").classList.remove("open"));
   }
 
   if ("serviceWorker" in navigator) {
