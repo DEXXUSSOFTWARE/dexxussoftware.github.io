@@ -100,15 +100,20 @@
   }
 
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    try {
+      const persisted = Object.assign({}, state, { recordingAllowed: false });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+    } catch (_) {}
   }
 
   function loadState() {
     let hasSaved = false;
+    let hasSavedQuestions = false;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
+        hasSavedQuestions = Array.isArray(parsed && parsed.questions);
         Object.assign(state, parsed);
         hasSaved = Boolean(parsed && parsed.lang);
       } else {
@@ -117,6 +122,8 @@
     } catch (_) {
       state.lang = detectLang();
     }
+    // Consent is strictly per-call; never carry recording permission across reloads
+    state.recordingAllowed = false;
     if (!hasSaved) {
       try {
         const urlLang = new URLSearchParams(window.location.search || "").get("lang");
@@ -124,7 +131,7 @@
       } catch (_) {}
     }
     if (!Array.isArray(state.docs)) state.docs = [];
-    if (!Array.isArray(state.questions) || !state.questions.length) {
+    if (!hasSavedQuestions) {
       state.questions = [
         "Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?",
         "Welches ist aktuell die wichtigste Priorität für das Team?",
@@ -158,9 +165,15 @@
     return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
 
-  function showDirectAnswer(question, answerText, recordToRapport) {
+  function showDirectAnswer(question, answerText, recordToRapport, replaceLastAnswer) {
     document.getElementById("heard-box").textContent = question;
     document.getElementById("ans-text").textContent = answerText;
+    if (replaceLastAnswer && state.recordingAllowed && hasValidLicenseProof() && state.rapport.length) {
+      const ts = timeStamp();
+      state.rapport[state.rapport.length - 1] = "[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " ");
+      saveState();
+      return;
+    }
     if (recordToRapport && state.recordingAllowed && hasValidLicenseProof()) {
       const ts = timeStamp();
       state.rapport.push("[" + ts + "] Gesprächspartner: " + question);
@@ -219,7 +232,7 @@
         });
         const d = await r.json();
         const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false);
+        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false, true);
       } else if (state.aiProvider === "gemini") {
         const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(state.apiKey.trim());
         const r = await fetch(url, {
@@ -229,7 +242,7 @@
         });
         const d = await r.json();
         const txt = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
-        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false);
+        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false, true);
       }
     } catch (_) {
       // Keep local answer
@@ -279,13 +292,15 @@
   function renderDocs() {
     const box = document.getElementById("doc-list");
     const cnt = document.getElementById("doc-count");
-    cnt.textContent = state.docs.length + " aktiv";
+    const activeCount = state.docs.filter((d) => Boolean(d.text && d.text.trim())).length;
+    cnt.textContent = activeCount + " aktiv";
     box.innerHTML = "";
     if (!state.docs.length) {
       box.innerHTML = "<div style='font-size:12px;color:#64748b'>Noch keine Dateien hochgeladen.</div>";
       return;
     }
     state.docs.forEach((d, i) => {
+      const hasText = Boolean(d.text && d.text.trim());
       const row = document.createElement("div");
       row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;padding:9px 11px;border-radius:12px";
       const info = document.createElement("div");
@@ -295,7 +310,9 @@
       nm.textContent = d.name;
       const meta = document.createElement("div");
       meta.style.cssText = "font-size:10.5px;color:#64748b";
-      meta.innerHTML = d.size + " · <span style='color:#15803d;font-weight:700'>Aktiv für KI</span>";
+      meta.innerHTML = d.size + " · " + (hasText
+        ? "<span style='color:#15803d;font-weight:700'>Aktiv für KI</span>"
+        : "<span style='color:#ea580c;font-weight:700'>Text bitte unten einfügen (nur TXT/MD/CSV direkt lesbar)</span>");
       info.appendChild(nm);
       info.appendChild(meta);
       const del = document.createElement("button");
@@ -345,15 +362,17 @@
   function renderRapport() {
     const st = document.getElementById("rap-status");
     const body = document.getElementById("rap-body");
-    if (!state.recordingAllowed) {
-      st.textContent = "Keine Aufzeichnung gespeichert (nur Live-KI aktiv).";
-      body.textContent = "Die Gegenseite hat der Text-Aufzeichnung nicht zugestimmt oder es wurde kein Rapport gestartet.";
-    } else if (!state.rapport.length) {
+    if (state.rapport.length) {
+      st.textContent = state.recordingAllowed
+        ? "Text-Rapport (Aufzeichnung läuft)"
+        : "Text-Rapport (Gespräch beendet · neue Einwilligung für nächstes Gespräch nötig)";
+      body.textContent = state.rapport.join("\n\n");
+    } else if (state.recordingAllowed) {
       st.textContent = "Rapport aktiv – noch keine Dialog-Einträge.";
       body.textContent = "Sobald Fragen erkannt werden, erscheint hier der gesamte Dialog bis zum Verbindungsende.";
     } else {
-      st.textContent = "Text-Rapport (mit Einwilligung aufgezeichnet)";
-      body.textContent = state.rapport.join("\n\n");
+      st.textContent = "Keine Aufzeichnung gespeichert (nur Live-KI aktiv).";
+      body.textContent = "Die Gegenseite hat der Text-Aufzeichnung nicht zugestimmt oder es wurde kein Rapport gestartet.";
     }
   }
 
@@ -571,9 +590,23 @@
     document.getElementById("btn-mic").addEventListener("click", toggleMic);
     document.getElementById("btn-end-call").addEventListener("click", () => {
       stopMic();
+      const hadConsent = state.recordingAllowed;
+      state.recordingAllowed = false;
+      saveState();
+      renderAll(false);
       showView("rapport");
+      if (hadConsent && state.rapport.length) {
+        document.getElementById("rap-status").textContent = "Text-Rapport (Gespräch beendet · neue Einwilligung für nächstes Gespräch nötig)";
+        document.getElementById("rap-body").textContent = state.rapport.join("\n\n");
+      }
     });
-    document.getElementById("btn-new-call").addEventListener("click", () => showView("start"));
+    document.getElementById("btn-new-call").addEventListener("click", () => {
+      state.recordingAllowed = false;
+      state.rapport = [];
+      saveState();
+      renderAll(false);
+      showView("start");
+    });
 
     document.getElementById("btn-open-fragen").addEventListener("click", () => {
       document.getElementById("q-drawer").classList.toggle("open");
@@ -584,14 +617,6 @@
     });
     document.getElementById("btn-q-up").addEventListener("click", () => { qIdx -= 1; renderDrawerQ(); });
     document.getElementById("btn-q-down").addEventListener("click", () => { qIdx += 1; renderDrawerQ(); });
-
-    document.getElementById("btn-ask").addEventListener("click", () => {
-      const q = document.getElementById("ask-input").value.trim();
-      if (q) askAI(q);
-    });
-    document.getElementById("ask-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { const q = e.target.value.trim(); if (q) askAI(q); }
-    });
 
     document.getElementById("btn-upload-doc").addEventListener("click", () => {
       if (!hasValidLicenseProof()) return openPayModal();

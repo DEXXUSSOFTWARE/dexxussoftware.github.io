@@ -80,20 +80,16 @@
             <span id="live-status-txt" style="color:#15803d">● LIVE</span>
             <span id="live-source-tag" style="color:#64748b">Lokal</span>
           </div>
-          <div class="lbl" style="margin:0">Frage des Gesprächspartners (Audio → Text)</div>
+          <div class="lbl" style="margin:0">Frage der Gegenseite (Audio → Text)</div>
           <div id="heard-box" class="heard-line"></div>
+          <div class="lbl" style="margin:2px 0 0">Deine KI-Antwort (zum Ablesen)</div>
           <div id="ans-text" class="ans-text"></div>
-        </div>
-
-        <div class="input-row">
-          <input id="ask-input" class="input" type="text" placeholder="Frage eintippen oder einfügen…">
-          <button id="btn-ask" class="btn btn-navy" type="button">Antwort</button>
         </div>
 
         <!-- Collapsible Fragen drawer with Up/Down arrows -->
         <div id="q-drawer" class="q-drawer">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="lbl" style="margin:0">Meine Frage <span id="q-pos">1 / 3</span></span>
+            <span class="lbl" style="margin:0">Meine Frage an die Firma (<span id="q-pos">1 / 3</span>)</span>
             <button id="btn-close-drawer" class="text-link" type="button">Schliessen</button>
           </div>
           <div class="q-drawer-row">
@@ -105,7 +101,7 @@
           </div>
         </div>
 
-        <button id="btn-open-fragen" class="btn btn-navy btn-full" type="button">Fragen</button>
+        <button id="btn-open-fragen" class="btn btn-navy btn-full" type="button">Meine Fragen (an die Firma)</button>
       </section>
 
       <!-- 3. DOCUMENTS & FREE TEXT -->
