@@ -53,12 +53,12 @@
       <!-- 1. START / CONSENT GATE (Shown before call starts or on new call) -->
       <section id="view-start" class="view">
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
-          <div class="lbl">Gesprächsart</div>
+          <div id="lbl-call-type" class="lbl">Gesprächsart</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
             <button id="mode-video" class="btn btn-navy btn-sm" type="button">Videoanwendung</button>
             <button id="mode-audio" class="btn btn-sec btn-sm" type="button">Audioanwendung</button>
           </div>
-          <div class="lbl" style="margin-top:4px">Einwilligung für Text-Rapport (editierbar)</div>
+          <div id="lbl-consent" class="lbl" style="margin-top:4px">Einwilligung für Text-Rapport (editierbar)</div>
           <textarea id="consent-text" class="textarea" style="min-height:76px;font-size:12.5px">Sind Sie einverstanden, dass ich unser Gespräch als Text für meine persönliche Nachbereitung aufzeichne?</textarea>
           <button id="btn-copy-consent" class="btn btn-sec btn-full" type="button">Text für Chat kopieren</button>
           <button id="btn-consent-yes" class="btn btn-primary btn-full" type="button">Gegenseite sagt JA · KI + Rapport starten</button>
@@ -93,7 +93,7 @@
         <!-- Collapsible Fragen drawer with Up/Down arrows -->
         <div id="q-drawer" class="q-drawer">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="lbl" style="margin:0">Meine Frage an die Firma (<span id="q-pos">1 / 3</span>)</span>
+            <span class="lbl" style="margin:0"><span id="q-drawer-lbl">Meine Frage an die Firma</span> (<span id="q-pos">1 / 3</span>)</span>
             <button id="btn-close-drawer" class="text-link" type="button">Schliessen</button>
           </div>
           <div class="q-drawer-row">
@@ -123,7 +123,7 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">Freier Text für die KI</h2>
+          <h2 id="lbl-free-text" class="card-title">Freier Text für die KI</h2>
           <textarea id="cv-text" class="textarea" style="min-height:130px" placeholder="Lebenslauf, Erfahrungen oder Stelleninserat hier eingeben…"></textarea>
           <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
             <span id="cv-saved" style="font-size:12px;color:#15803d;font-weight:700"></span>
@@ -132,17 +132,17 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Optionale Online-KI (eigener Key)</div>
+          <div id="lbl-online-ai" class="card-title">Optionale Online-KI (eigener Key)</div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <select id="ai-provider" class="select">
-              <option value="local">Nur lokal (kein Datenversand)</option>
-              <option value="openai">ChatGPT (eigener API-Key)</option>
-              <option value="gemini">Google Gemini (eigener API-Key)</option>
+              <option id="opt-ai-local" value="local">Nur lokal (kein Datenversand)</option>
+              <option id="opt-ai-openai" value="openai">ChatGPT (eigener API-Key)</option>
+              <option id="opt-ai-gemini" value="gemini">Google Gemini (eigener API-Key)</option>
             </select>
             <input id="ai-key" class="input" type="password" placeholder="Optional eigener API-Key">
             <label style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#475569;cursor:pointer">
               <input id="ai-send-cv" type="checkbox" style="margin-top:2px">
-              <span>Bei Online-KI kurzen Text-Auszug an meinen gewählten Anbieter (OpenAI / Google) senden. Ohne Häkchen bleibt alles zu 100 % lokal.</span>
+              <span id="lbl-ai-send-cv">Bei Online-KI kurzen Text-Auszug an meinen gewählten Anbieter (OpenAI / Google) senden. Ohne Häkchen bleibt alles zu 100 % lokal.</span>
             </label>
           </div>
         </div>
@@ -152,7 +152,7 @@
       <section id="view-questions" class="view">
         <div class="card" style="display:flex;flex-direction:column;gap:9px">
           <h2 id="q-title" class="card-title" style="margin:0">Meine Fragen an die Firma</h2>
-          <p class="card-sub" style="margin:0">Erscheinen im Live-Gespräch über den Button «Fragen» mit ▲ / ▼.</p>
+          <p id="q-sub" class="card-sub" style="margin:0">Erscheinen im Live-Gespräch über den Button «Fragen» mit ▲ / ▼.</p>
           <div class="input-row" style="padding:4px">
             <input id="new-q-input" class="input" type="text" placeholder="Neue Frage eintippen…">
             <button id="btn-add-q" class="btn btn-primary btn-sm" type="button">Hinzufügen</button>
@@ -165,7 +165,7 @@
       <section id="view-rapport" class="view">
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <h2 class="card-title" style="margin:0">Text-Rapport</h2>
+            <h2 id="rap-title" class="card-title" style="margin:0">Text-Rapport</h2>
             <button id="btn-new-call" class="text-link" type="button">Neues Gespräch</button>
           </div>
           <div id="rap-status" class="card-sub" style="margin:0"></div>
@@ -177,7 +177,7 @@
         </div>
       </section>
 
-      <div class="credit">Ein Service von <strong>DEXXUS&reg;</strong> · Swiss Made · 1 PC + 1 Mobile</div>
+      <div class="credit">Ein Service von <strong>DEXXUS&reg;</strong> · Swiss Made · <a href="https://www.dexxus.ch" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:none">www.dexxus.ch</a> · v1.0.2</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Navigation">
