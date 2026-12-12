@@ -81,6 +81,8 @@
   let listening = false;
   let deferredPrompt = null;
   let qIdx = 0;
+  let callSessionId = 0;
+  let lastInterimTranscript = "";
 
   function detectLang() {
     const raw = (navigator.language || "de").slice(0, 2).toLowerCase();
@@ -165,21 +167,23 @@
     return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
 
-  function showDirectAnswer(question, answerText, recordToRapport, replaceLastAnswer) {
+  function showDirectAnswer(question, answerText, recordToRapport, targetIndex, sessionId) {
     document.getElementById("heard-box").textContent = question;
     document.getElementById("ans-text").textContent = answerText;
-    if (replaceLastAnswer && state.recordingAllowed && hasValidLicenseProof() && state.rapport.length) {
+    if (typeof targetIndex === "number" && targetIndex >= 0 && sessionId === callSessionId && state.rapport[targetIndex]) {
       const ts = timeStamp();
-      state.rapport[state.rapport.length - 1] = "[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " ");
+      state.rapport[targetIndex] = "[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " ");
       saveState();
-      return;
+      return targetIndex;
     }
     if (recordToRapport && state.recordingAllowed && hasValidLicenseProof()) {
       const ts = timeStamp();
       state.rapport.push("[" + ts + "] Gesprächspartner: " + question);
       state.rapport.push("[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " "));
       saveState();
+      return state.rapport.length - 1;
     }
+    return -1;
   }
 
   function combinedKnowledgeText() {
@@ -214,8 +218,9 @@
   }
 
   async function askAI(question) {
+    const reqSession = callSessionId;
     const localAns = buildLocalAnswer(question);
-    showDirectAnswer("«" + question + "»", localAns, true);
+    const ansIdx = showDirectAnswer("«" + question + "»", localAns, true);
     if (!hasValidLicenseProof() || state.aiProvider === "local" || !state.apiKey.trim()) return;
 
     const corpus = combinedKnowledgeText();
@@ -232,7 +237,7 @@
         });
         const d = await r.json();
         const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false, true);
+        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false, ansIdx, reqSession);
       } else if (state.aiProvider === "gemini") {
         const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(state.apiKey.trim());
         const r = await fetch(url, {
@@ -242,7 +247,7 @@
         });
         const d = await r.json();
         const txt = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
-        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false, true);
+        if (txt) showDirectAnswer("«" + question + "»", txt.trim(), false, ansIdx, reqSession);
       }
     } catch (_) {
       // Keep local answer
@@ -256,7 +261,7 @@
     if (!hasValidLicenseProof()) { openPayModal(); return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      document.getElementById("heard-box").textContent = "Spracherkennung in diesem Browser nicht verfügbar – Frage unten eintippen.";
+      document.getElementById("heard-box").textContent = "Spracherkennung in diesem Browser nicht verfügbar – bitte Chrome, Edge oder Safari nutzen.";
       return;
     }
     recognition = new SR();
@@ -271,6 +276,7 @@
         if (ev.results[i].isFinal) isFinal = true;
       }
       if (transcript.trim()) {
+        lastInterimTranscript = isFinal ? "" : transcript.trim();
         document.getElementById("heard-box").textContent = "«" + transcript.trim() + "»";
         if (isFinal) askAI(transcript.trim());
       }
@@ -569,6 +575,7 @@
       e.target.textContent = "✓ Kopiert – in Chat einfügen";
     });
     document.getElementById("btn-consent-yes").addEventListener("click", () => {
+      callSessionId += 1;
       state.recordingAllowed = true;
       state.rapport = [];
       saveState();
@@ -576,6 +583,7 @@
       showView("live");
     });
     document.getElementById("btn-consent-no").addEventListener("click", () => {
+      callSessionId += 1;
       state.recordingAllowed = false;
       state.rapport = [];
       saveState();
@@ -589,20 +597,19 @@
 
     document.getElementById("btn-mic").addEventListener("click", toggleMic);
     document.getElementById("btn-end-call").addEventListener("click", () => {
+      if (lastInterimTranscript) {
+        const pending = lastInterimTranscript;
+        lastInterimTranscript = "";
+        askAI(pending);
+      }
       stopMic();
-      const hadConsent = state.recordingAllowed;
       state.recordingAllowed = false;
       saveState();
       renderAll(false);
       showView("rapport");
-      if (hadConsent && state.rapport.length) {
-        document.getElementById("rap-status").textContent = "Text-Rapport (Gespräch beendet · neue Einwilligung für nächstes Gespräch nötig)";
-        document.getElementById("rap-body").textContent = state.rapport.join("\n\n");
-      }
     });
     document.getElementById("btn-new-call").addEventListener("click", () => {
       state.recordingAllowed = false;
-      state.rapport = [];
       saveState();
       renderAll(false);
       showView("start");
