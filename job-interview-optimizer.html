@@ -1894,15 +1894,34 @@ function updateV2LocalizedPeople(code) {
       <div class="pay-methods">
         <span class="pay-chip">TWINT</span>
         <span class="pay-chip">Visa / Mastercard</span>
+        <span class="pay-chip">PostFinance</span>
         <span class="pay-chip">Apple Pay</span>
         <span class="pay-chip">PayPal</span>
         <span class="pay-chip">Einmalkauf · kein Abo</span>
       </div>
-      <button class="btn-orange-pay" style="width:100%;font-size:16.5px;padding:14px 20px" onclick="setAppActivated(true);closePayModal();showTab('t6')">Jetzt bezahlen &amp; sofort starten →</button>
+      <label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;line-height:1.4;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:10px 0 12px;cursor:pointer">
+        <input type="checkbox" id="pm-agb" onchange="document.getElementById('pm-pay-btn').disabled=!this.checked" style="margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#ea580c">
+        <span>Ich habe die Gratis-Vorschau getestet, akzeptiere die <a href="rechtliches.html" target="_blank" style="color:#ea580c;font-weight:700">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
+      </label>
+      <button id="pm-pay-btn" class="btn-orange-pay" disabled style="width:100%;font-size:16.5px;padding:14px 20px" onclick="goToPayrexx()">Jetzt sicher über Payrexx bezahlen →</button>
+      <div style="font-size:11px;color:#64748b;margin-top:7px">Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail</div>
       <div style="margin-top:10px"><button class="btn-sec" style="font-size:12px;padding:6px 14px" onclick="closePayModal()">Schliessen</button></div>
     </div>
   </div>
 <script>
+const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
+function goToPayrexx() {
+  const agb = document.getElementById('pm-agb');
+  if (agb && !agb.checked) return;
+  const q = new URLSearchParams({
+    invoice_amount: "49.00",
+    invoice_currency: "1",
+    invoice_number: "JOB INTERVIEW OPTIMIZER, unbefristet",
+    contact_country: "204",
+    referenceId: "WEB|JOB INTERVIEW OPTIMIZER|0"
+  });
+  window.location.href = JIO_PAYREXX_URL + "&" + q.toString();
+}
 let APP_ACTIVATED = false;
 
 function setAppActivated(state) {
@@ -1956,6 +1975,10 @@ function openPayModal(label, isDownload) {
   if (cNow) document.getElementById('pm-now').textContent = cNow.textContent;
   if (cSave) document.getElementById('pm-save').textContent = cSave.textContent;
   if (cDl) document.getElementById('pm-deadline').textContent = cDl.textContent;
+  const agb = document.getElementById('pm-agb');
+  const payBtn = document.getElementById('pm-pay-btn');
+  if (agb) agb.checked = false;
+  if (payBtn) payBtn.disabled = true;
   document.getElementById('pay-modal-bg').classList.add('open');
 }
 function closePayModal() {
