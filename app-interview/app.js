@@ -147,6 +147,8 @@
       } catch (_) {}
     }
     if (!Array.isArray(state.docs)) state.docs = [];
+    // Deselect persisted docs whose in-memory File handles were lost across reload
+    state.docs.forEach((d) => { d.selected = false; });
     if (!hasSavedQuestions) {
       state.questions = [
         "Wie sieht eine erfolgreiche Einarbeitung in den ersten 90 Tagen aus?",
@@ -187,9 +189,9 @@
     return dd + "." + mm + "." + yyyy + " " + hh + ":" + mi + ":" + ss;
   }
 
-  function logTransmission(names) {
-    if (!names || !names.length) return;
-    state.rapport.push("[" + timeStamp() + "] Übermittelt (Dokumente): " + names.join(", "));
+  function logTransmission(names, label) {
+    if (!names || !names.length || !state.recordingAllowed) return;
+    state.rapport.push("[" + timeStamp() + "] " + (label || "Übermittelt (Dokumente)") + ": " + names.join(", "));
     saveState();
   }
 
@@ -362,6 +364,7 @@
       const chk = document.createElement("input");
       chk.type = "checkbox";
       chk.checked = Boolean(d.selected);
+      chk.setAttribute("aria-label", d.name);
       chk.style.cssText = "width:18px;height:18px;accent-color:#ea580c;flex-shrink:0;cursor:pointer";
       chk.addEventListener("change", () => { d.selected = chk.checked; saveState(); updateShareSelectedBtn(); });
       const info = document.createElement("div");
@@ -413,7 +416,7 @@
       const names = selected.map((d) => d.name);
       if (navigator.canShare && navigator.canShare({ files })) {
         await navigator.share({ title: "Bewerbungsunterlagen", files });
-        logTransmission(names);
+        logTransmission(names, "Übermittelt (Dokumente)");
         return;
       }
       files.forEach((file) => {
@@ -422,8 +425,8 @@
         a.download = file.name;
         a.click();
       });
-      logTransmission(names);
-      btn.textContent = "✓ " + files.length + " Datei(en) dokumentiert & bereit";
+      logTransmission(names, "Lokal gespeichert (Bereit zum Versand)");
+      btn.textContent = "✓ " + files.length + " Datei(en) lokal gespeichert";
       setTimeout(updateShareSelectedBtn, 1800);
     } catch (_) {}
   }
@@ -472,7 +475,7 @@
       state.rapport.forEach((line) => {
         const isPartner = line.includes("] Gegenseite") || line.includes("] Gesprächspartner:");
         const isMyQuestion = line.includes("] Du · Frage:");
-        const isSystem = line.includes("] Übermittelt") || line.includes("] Einwilligung");
+        const isSystem = line.includes("] Übermittelt") || line.includes("] Lokal gespeichert") || line.includes("] Einwilligung");
         const div = document.createElement("div");
         div.className = "bubble " + (isSystem ? "bubble-partner" : (isPartner ? "bubble-partner" : (isMyQuestion ? "bubble-me-q" : "bubble-me")));
         div.style.fontSize = "12.5px";
@@ -793,6 +796,7 @@
         const kb = Math.max(1, Math.round(f.size / 1024)) + " KB";
         const id = "doc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
         sessionFiles.set(id, f);
+        state.docs = state.docs.filter((existing) => existing.name !== f.name);
         if (/\.(txt|md|csv)$/i.test(f.name)) {
           const reader = new FileReader();
           reader.onload = () => {
