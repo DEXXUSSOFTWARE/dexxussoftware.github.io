@@ -103,23 +103,27 @@
   }
 
   function loadState() {
+    let hasSaved = false;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         Object.assign(state, parsed);
+        hasSaved = Boolean(parsed && parsed.lang);
       } else {
         state.lang = detectLang();
       }
     } catch (_) {
       state.lang = detectLang();
     }
-    try {
-      const urlLang = new URLSearchParams(window.location.search || "").get("lang");
-      if (urlLang && LOCAL_ANSWERS[urlLang.toLowerCase()]) {
-        state.lang = urlLang.toLowerCase();
-      }
-    } catch (_) {}
+    if (!hasSaved) {
+      try {
+        const urlLang = new URLSearchParams(window.location.search || "").get("lang");
+        if (urlLang && LOCAL_ANSWERS[urlLang.toLowerCase()]) {
+          state.lang = urlLang.toLowerCase();
+        }
+      } catch (_) {}
+    }
     // Never trust unlocked=true without key + signed token proof
     if (!hasValidLicenseProof()) {
       state.unlocked = false;
@@ -435,6 +439,13 @@
     document.getElementById("lang-sel").addEventListener("change", (e) => {
       state.lang = e.target.value;
       saveState();
+      try {
+        const u = new URL(window.location.href);
+        if (u.searchParams.has("lang")) {
+          u.searchParams.set("lang", state.lang);
+          history.replaceState(null, "", u.toString());
+        }
+      } catch (_) {}
       renderAll(false);
     });
 
