@@ -1170,8 +1170,10 @@ function setCulture(key, btn) {
 function showTab(id) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + id).classList.add('active');
-  document.getElementById('btn-' + id).classList.add('active');
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  const btn = document.getElementById('btn-' + id);
+  if (btn) btn.classList.add('active');
   const lb = document.getElementById('lang-bar-wrap');
   if (lb) lb.style.display = (id === 't1') ? 'none' : 'flex';
   const cr = document.getElementById('app-credit');
