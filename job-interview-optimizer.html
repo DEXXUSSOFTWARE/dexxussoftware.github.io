@@ -1164,6 +1164,10 @@ function setCulture(key, btn) {
   setTxt('c-buyline', c.buyline);
   setTxt('c-validnote', c.validnote);
   setTxt('c-cta-main', c.cta);
+  const navCta = document.querySelector('.cust-nav-cta');
+  if (navCta && c.cta) navCta.textContent = c.cta;
+  const langSel = document.getElementById('v5-lang');
+  if (langSel && langSel.value !== key) langSel.value = key;
   if (typeof updateV2LocalizedPeople === 'function') updateV2LocalizedPeople(key);
   document.querySelectorAll('.job-badge').forEach(el => el.textContent = c.badge);
 }
@@ -1181,7 +1185,7 @@ function showTab(id) {
   if (cr) cr.classList.toggle('visible', id !== 't1');
   const pb = document.getElementById('preview-bar');
   if (pb) pb.classList.toggle('visible', id !== 't1');
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 const SIDE_NOTES = [
