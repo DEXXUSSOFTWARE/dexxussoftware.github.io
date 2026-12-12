@@ -716,9 +716,9 @@
         <a onclick="showTab('t8')">Funktionen</a>
         <a onclick="showTab('t7')">Mobile-App</a>
         <a onclick="showTab('t6')">Wegweiser</a>
-        <a onclick="showTab('t8')">AGB &amp; Info</a>
+        <a onclick="openJioAgb(event)">AGB &amp; Info</a>
         <a class="cust-nav-cta" onclick="openPayModal('Sofort-Aktivierung (Mobile &amp; PC)', false)">Jetzt nur CHF 49.–</a>
-        <select id="v5-lang" class="v5-lang-sel" aria-label="Sprache wählen" onchange="setCulture(this.value);updatePromoDeadline(this.value)"><option value="dach" selected>DE</option><option value="us">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
+        <select id="v5-lang" class="v5-lang-sel" aria-label="Sprache wählen" onchange="setCulture(this.value)"><option value="dach" selected>DE</option><option value="us">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
       </nav>
     </div>
   </header>
@@ -1133,7 +1133,8 @@ function updateDeadline() {
 
 function applyTodTitle() {
   const map = TOD_TITLES[CURRENT_CULTURE] || TOD_TITLES.dach;
-  document.getElementById('c-h1').textContent = map[CURRENT_TOD];
+  const h1 = document.getElementById('c-h1') || document.getElementById('c-title');
+  if (h1) h1.textContent = map[CURRENT_TOD];
   ['morning','afternoon','evening'].forEach(s => {
     const b = document.getElementById('tod-' + s);
     if (b) b.classList.toggle('active', s === CURRENT_TOD);
@@ -1180,6 +1181,7 @@ function showTab(id) {
   if (cr) cr.classList.toggle('visible', id !== 't1');
   const pb = document.getElementById('preview-bar');
   if (pb) pb.classList.toggle('visible', id !== 't1');
+  window.scrollTo(0, 0);
 }
 
 const SIDE_NOTES = [
@@ -1517,7 +1519,7 @@ const V2_LOC_STORIES = {
     revs: [
       { name: 'Sandra B.', loc: '🇨🇭 Zürich · Schweiz', date: 'Vor 2 Tagen', txt: '«Absolut genial! Bei Vorstellungsgesprächen war ich sonst immer blockiert – diesmal lief es super und ich habe die Zusage bekommen.»' },
       { name: 'James W.', loc: '🇺🇸 New York · USA', date: 'Vor 4 Tagen', txt: '«Fair one-time payment instead of expensive monthly subscriptions. Helped me stay calm and nail every tough interview question.»' },
-      { name: 'Camille D.', loc: '🇫🇷 Lyon · Frankreich', date: 'Vor 5 Tagen', txt: '«Très clair et efficace. Mes propres questions à la fin de l'entretien ont vraiment fait la différence pour décrocher le poste.»' },
+      { name: 'Camille D.', loc: '🇫🇷 Lyon · Frankreich', date: 'Vor 5 Tagen', txt: '«Très clair et efficace. Mes propres questions à la fin de l’entretien ont vraiment fait la différence pour décrocher le poste.»' },
       { name: 'Thomas M.', loc: '🇩🇪 München · Deutschland', date: 'Vor 1 Woche', txt: '«Endlich eine Hilfe, die auch für Handwerk und Industrie passt. Ich fühlte mich bestens vorbereitet und habe die Stelle bekommen.»' },
       { name: 'Elena C.', loc: '🇮🇹 Milano · Italien', date: 'Vor 1 Woche', txt: '«Fantastico! Mi sono sentita sicura su ogni domanda difficile e ho ottenuto il lavoro al primo colloquio. Consigliatissimo!»' },
       { name: 'Carlos G.', loc: '🇪🇸 Madrid · Spanien', date: 'Vor 2 Wochen', txt: '«Un solo pago sin suscripción. Me ayudó muchísimo con las preguntas difíciles sobre debilidades y salario.»' },
@@ -1876,7 +1878,7 @@ function updateV2LocalizedPeople(code) {
       <div>
         <a onclick="showTab('t8')">Funktionen &amp; Vorteile</a>
         <a onclick="showTab('t7')">Mobile (iOS &amp; Android)</a>
-        <a onclick="showTab('t8')">Impressum &amp; AGB</a>
+        <a onclick="openJioAgb(event)">Impressum &amp; AGB</a>
       </div>
     </footer>
 
