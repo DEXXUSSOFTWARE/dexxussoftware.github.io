@@ -83,6 +83,7 @@
   let qIdx = 0;
   let callSessionId = 0;
   let lastInterimTranscript = "";
+  let awaitingPartnerAnswer = false;
 
   function detectLang() {
     const raw = (navigator.language || "de").slice(0, 2).toLowerCase();
@@ -168,22 +169,35 @@
   }
 
   function showDirectAnswer(question, answerText, recordToRapport, targetIndex, sessionId) {
+    document.getElementById("heard-who").textContent = "Gegenseite · Frage";
     document.getElementById("heard-box").textContent = question;
+    const ansBubble = document.getElementById("ans-bubble");
+    ansBubble.className = "bubble bubble-me";
+    document.getElementById("ans-who").textContent = "Du · KI-Antwort";
     document.getElementById("ans-text").textContent = answerText;
     if (typeof targetIndex === "number" && targetIndex >= 0 && sessionId === callSessionId && state.rapport[targetIndex]) {
       const ts = timeStamp();
-      state.rapport[targetIndex] = "[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " ");
+      state.rapport[targetIndex] = "[" + ts + "] Du · KI-Antwort: " + answerText.replace(/\n/g, " ");
       saveState();
       return targetIndex;
     }
     if (recordToRapport && state.recordingAllowed && hasValidLicenseProof()) {
       const ts = timeStamp();
-      state.rapport.push("[" + ts + "] Gesprächspartner: " + question);
-      state.rapport.push("[" + ts + "] KI-Antwort: " + answerText.replace(/\n/g, " "));
+      state.rapport.push("[" + ts + "] Gegenseite · Frage: " + question);
+      state.rapport.push("[" + ts + "] Du · KI-Antwort: " + answerText.replace(/\n/g, " "));
       saveState();
       return state.rapport.length - 1;
     }
     return -1;
+  }
+
+  function showPartnerAnswer(answerText) {
+    document.getElementById("heard-who").textContent = "Gegenseite · Antwort";
+    document.getElementById("heard-box").textContent = "«" + answerText + "»";
+    if (state.recordingAllowed && hasValidLicenseProof()) {
+      state.rapport.push("[" + timeStamp() + "] Gegenseite · Antwort: «" + answerText + "»");
+      saveState();
+    }
   }
 
   function combinedKnowledgeText() {
@@ -278,7 +292,14 @@
       if (transcript.trim()) {
         lastInterimTranscript = isFinal ? "" : transcript.trim();
         document.getElementById("heard-box").textContent = "«" + transcript.trim() + "»";
-        if (isFinal) askAI(transcript.trim());
+        if (isFinal) {
+          if (awaitingPartnerAnswer) {
+            awaitingPartnerAnswer = false;
+            showPartnerAnswer(transcript.trim());
+          } else {
+            askAI(transcript.trim());
+          }
+        }
       }
     };
     recognition.onerror = () => stopMic();
@@ -374,15 +395,17 @@
         ? "Text-Rapport (Aufzeichnung läuft)"
         : "Text-Rapport (Gespräch beendet · neue Einwilligung für nächstes Gespräch nötig)";
       state.rapport.forEach((line) => {
-        const isPartner = line.includes("] Gesprächspartner:");
+        const isPartner = line.includes("] Gegenseite") || line.includes("] Gesprächspartner:");
+        const isMyQuestion = line.includes("] Du · Frage:");
         const div = document.createElement("div");
-        div.className = "bubble " + (isPartner ? "bubble-partner" : "bubble-me");
+        div.className = "bubble " + (isPartner ? "bubble-partner" : (isMyQuestion ? "bubble-me-q" : "bubble-me"));
         div.style.fontSize = "12.5px";
         const who = document.createElement("span");
         who.className = "bubble-who";
-        who.textContent = isPartner ? "Gegenseite" : "Du · KI-Antwort";
+        const m = line.match(/^\[[^\]]+\]\s*([^:]+):\s*([\s\S]*)$/);
+        who.textContent = m ? m[1] : (isPartner ? "Gegenseite" : "Du · KI-Antwort");
         const txt = document.createElement("div");
-        txt.textContent = line.replace(/^\[[^\]]+\]\s*(Gesprächspartner|KI-Antwort):\s*/, "");
+        txt.textContent = m ? m[2] : line;
         div.appendChild(who);
         div.appendChild(txt);
         body.appendChild(div);
@@ -638,6 +661,22 @@
     });
     document.getElementById("btn-q-up").addEventListener("click", () => { qIdx -= 1; renderDrawerQ(); });
     document.getElementById("btn-q-down").addEventListener("click", () => { qIdx += 1; renderDrawerQ(); });
+    document.getElementById("btn-ask-my-q").addEventListener("click", () => {
+      if (!state.questions.length) return;
+      const myQ = state.questions[qIdx];
+      awaitingPartnerAnswer = true;
+      const ansBubble = document.getElementById("ans-bubble");
+      ansBubble.className = "bubble bubble-me-q";
+      document.getElementById("ans-who").textContent = "Du · Frage an die Firma";
+      document.getElementById("ans-text").textContent = "«" + myQ + "»";
+      document.getElementById("heard-who").textContent = "Gegenseite · Antwort (wartet…)";
+      document.getElementById("heard-box").textContent = "Hört Antwort der Gegenseite zu…";
+      if (state.recordingAllowed && hasValidLicenseProof()) {
+        state.rapport.push("[" + timeStamp() + "] Du · Frage: «" + myQ + "»");
+        saveState();
+      }
+      document.getElementById("q-drawer").classList.remove("open");
+    });
 
     document.getElementById("btn-upload-doc").addEventListener("click", () => {
       if (!hasValidLicenseProof()) return openPayModal();

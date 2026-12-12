@@ -82,11 +82,11 @@
           </div>
           <div class="chat-thread">
             <div class="bubble bubble-partner">
-              <span class="bubble-who">Gegenseite (Audio → Text)</span>
+              <span id="heard-who" class="bubble-who">Gegenseite · Frage</span>
               <div id="heard-box"></div>
             </div>
-            <div class="bubble bubble-me">
-              <span class="bubble-who">Du · KI-Antwort (zum Ablesen)</span>
+            <div id="ans-bubble" class="bubble bubble-me">
+              <span id="ans-who" class="bubble-who">Du · KI-Antwort</span>
               <div id="ans-text"></div>
             </div>
           </div>
@@ -105,6 +105,7 @@
               <button id="btn-q-down" class="arr-btn" type="button" title="Nächste Frage">▼</button>
             </div>
           </div>
+          <button id="btn-ask-my-q" class="btn btn-primary btn-sm" type="button">Diese Frage jetzt stellen (im Chat als «Du · Frage»)</button>
         </div>
 
         <button id="btn-open-fragen" class="btn btn-navy btn-full" type="button">Meine Fragen (an die Firma)</button>
