@@ -1,11 +1,12 @@
 (function () {
   const LICENSE_API = "https://license.dexxus.ch";
-  const STORAGE_KEY = "jio_mobile_state_v2";
+  const STORAGE_KEY = "jio_mobile_state_v1";
   const KEY_REGEX = /^JIO-[A-Z]{2}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 
   const LOCAL_ANSWERS = {
     de: {
       defaultQ: "«Wo sehen Sie sich in 10 Jahren?»",
+      selfIntro: "• Kurz meinen bisherigen Werdegang und meine wichtigsten Stationen nennen.\n• Konkreten Nutzen und Stärken für genau diese Stelle hervorheben.\n• Klar zeigen, warum mich Aufgabe und Team motivieren.",
       intro: "• Zuerst hier im Alltag voll überzeugen und Verantwortung übernehmen.\n• Fachlich gezielt weiterentwickeln und messbaren Mehrwert liefern.\n• Langfristig als verlässliche Schlüsselperson im Team mitgestalten.",
       strengths: "• Zuverlässig, strukturiert und schnell in neue Abläufe eingearbeitet.\n• Ruhig, freundlich und lösungsorientiert – auch bei hohem Druck.\n• Konkretes Erfolgsbeispiel aus meinem bisherigen Alltag nennen.",
       weakness: "• Manchmal sehr genau mit hohem Qualitätsanspruch.\n• Setze mir klare Prioritäten und Zeitfenster für Tempo und Qualität.\n• Hole mir aktiv kurzes Feedback für kontinuierliche Verbesserung.",
@@ -16,6 +17,7 @@
     },
     en: {
       defaultQ: "«Where do you see yourself in 5–10 years?»",
+      selfIntro: "• Summarize key background and relevant experience in 60 seconds.\n• Connect your strengths directly to this role.\n• Share why this team and mission excite you.",
       intro: "• Deliver strong results quickly and earn full trust in the role.\n• Deepen skills and take on broader responsibility step by step.\n• Grow into a dependable key contributor on the team.",
       strengths: "• Reliable, structured, and fast to ramp up on new processes.\n• Calm and solution-focused under pressure.\n• Back it up with one concrete result from previous work.",
       weakness: "• High attention to detail that can occasionally take extra time.\n• Use clear priorities and time-boxing to balance speed and quality.\n• Actively ask for brief feedback to stay efficient.",
@@ -26,6 +28,7 @@
     },
     fr: {
       defaultQ: "«Où vous voyez-vous dans 5 à 10 ans ?»",
+      selfIntro: "• Résumer mon parcours et mes expériences clés en 60 secondes.\n• Relier directement mes points forts à ce poste.\n• Expliquer ce qui me motive dans cette équipe et cette mission.",
       intro: "• D'abord convaincre au quotidien et prendre des responsabilités.\n• Développer mes compétences et apporter une valeur concrète.\n• Devenir à long terme une personne clé et fiable dans l'équipe.",
       strengths: "• Fiable, organisé(e) et rapidement opérationnel(le).\n• Calme et orienté(e) solutions même sous pression.\n• Illustrer avec un exemple concret de mon parcours.",
       weakness: "• Très attentif(ve) aux détails avec une forte exigence de qualité.\n• Je fixe des priorités claires pour allier qualité et rapidité.\n• Je demande un retour rapide pour rester efficace.",
@@ -36,6 +39,7 @@
     },
     it: {
       defaultQ: "«Dove si vede tra 5–10 anni?»",
+      selfIntro: "• Riassumere il mio percorso e le esperienze chiave in 60 secondi.\n• Collegare i miei punti di forza direttamente a questo ruolo.\n• Spiegare perché questo team e questa posizione mi motivano.",
       intro: "• Prima convincere nel lavoro quotidiano e assumere responsabilità.\n• Crescere professionalmente portando valore concreto al team.\n• Diventare nel tempo un punto di riferimento affidabile.",
       strengths: "• Affidabile, organizzato/a e veloce nell'apprendere nuovi processi.\n• Calmo/a e orientato/a alle soluzioni anche sotto pressione.\n• Portare un esempio concreto dal proprio percorso.",
       weakness: "• A volte molto preciso/a con standard elevati di qualità.\n• Definisco priorità chiare per bilanciare qualità e rapidità.\n• Chiedo feedback brevi per migliorare continuamente.",
@@ -46,6 +50,7 @@
     },
     es: {
       defaultQ: "«¿Dónde se ve en 5–10 años?»",
+      selfIntro: "• Resumir mi trayectoria y experiencia clave en 60 segundos.\n• Conectar mis fortalezas directamente con este puesto.\n• Explicar por qué me motivan este equipo y esta función.",
       intro: "• Primero convencer en el día a día y asumir responsabilidades.\n• Crecer profesionalmente y aportar valor medible.\n• Consolidarme a largo plazo como persona clave y fiable en el equipo.",
       strengths: "• Fiable, organizado/a y rápido/a para dominar nuevos procesos.\n• Tranquilo/a y orientado/a a soluciones incluso bajo presión.\n• Respaldarlo con un ejemplo concreto de experiencia previa.",
       weakness: "• A veces muy detallista por mi alto nivel de exigencia.\n• Marco prioridades claras para equilibrar calidad y ritmo.\n• Pido feedback breve para trabajar con mayor eficiencia.",
@@ -109,6 +114,12 @@
     } catch (_) {
       state.lang = detectLang();
     }
+    try {
+      const urlLang = new URLSearchParams(window.location.search || "").get("lang");
+      if (urlLang && LOCAL_ANSWERS[urlLang.toLowerCase()]) {
+        state.lang = urlLang.toLowerCase();
+      }
+    } catch (_) {}
     // Never trust unlocked=true without key + signed token proof
     if (!hasValidLicenseProof()) {
       state.unlocked = false;
@@ -156,11 +167,12 @@
       }
     }
 
-    if (/lohn|gehalt|salary|salaire|stipendio|salario/.test(q)) return loc.salary;
+    if (/lohn|gehalt|vergütung|salär|salary|compensation|pay|salaire|rémunération|stipendio|retribuzione|salario|remuneración/.test(q)) return loc.salary;
     if (/schwäch|weakness|faiblesse|debolezza|debilidad/.test(q)) return loc.weakness;
     if (/stärk|strength|force|punto di forza|fortaleza/.test(q)) return loc.strengths;
     if (/firma|unternehmen|company|entreprise|azienda|empresa/.test(q)) return loc.company;
     if (/fragen|question|domand|pregunta/.test(q)) return loc.questions;
+    if (/über sich|vorstell|erzählen sie|about yourself|tell me about|présent|parlez-moi|parlami di te|háblame/.test(q)) return loc.selfIntro;
     return loc.intro;
   }
 
@@ -265,6 +277,8 @@
     pill.textContent = active ? t.modeActive : t.modePreview;
     pill.classList.toggle("active", active);
     document.getElementById("btn-open-pay").textContent = active ? "Lizenz" : "Aktivieren";
+    const buyLink = document.getElementById("btn-buy-payrexx");
+    if (buyLink) buyLink.href = "../job-interview-optimizer.html?lang=" + encodeURIComponent(state.lang) + "#checkout";
     document.getElementById("btn-deactivate-key").style.display = active ? "inline-flex" : "none";
 
     document.getElementById("ai-provider").value = state.aiProvider;
