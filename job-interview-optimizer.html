@@ -1147,21 +1147,23 @@ function setTimeSlot(slot) {
 
 function setCulture(key, btn) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn && btn.classList) btn.classList.add('active');
   const c = CULTURES[key];
-  document.getElementById('c-pill').textContent = c.pill;
+  if (!c) return;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt('c-pill', c.pill);
   CURRENT_CULTURE = key;
   applyTodTitle();
   updateDeadline();
-  document.getElementById('c-sub').textContent = c.sub;
-  document.getElementById('c-urgency').textContent = c.urgency;
-  document.getElementById('c-oldprice').textContent = c.oldprice;
-  document.getElementById('c-nowprice').textContent = c.nowprice;
-  document.getElementById('c-save').textContent = c.save;
-  document.getElementById('c-buyline').textContent = c.buyline;
-  document.getElementById('c-validnote').textContent = c.validnote;
-  document.getElementById('c-cta-main').textContent = c.cta;
-  if (typeof updateV2LocalizedPeople === 'function') updateV2LocalizedPeople(code);
+  setTxt('c-sub', c.sub);
+  setTxt('c-urgency', c.urgency);
+  setTxt('c-oldprice', c.oldprice);
+  setTxt('c-nowprice', c.nowprice);
+  setTxt('c-save', c.save);
+  setTxt('c-buyline', c.buyline);
+  setTxt('c-validnote', c.validnote);
+  setTxt('c-cta-main', c.cta);
+  if (typeof updateV2LocalizedPeople === 'function') updateV2LocalizedPeople(key);
   document.querySelectorAll('.job-badge').forEach(el => el.textContent = c.badge);
 }
 
