@@ -1905,7 +1905,15 @@ function updateV2LocalizedPeople(code) {
       </label>
       <button id="pm-pay-btn" class="btn-orange-pay" disabled style="width:100%;font-size:16.5px;padding:14px 20px" onclick="goToPayrexx()">Jetzt sicher über Payrexx bezahlen →</button>
       <div style="font-size:11px;color:#64748b;margin-top:7px">Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail</div>
-      <div style="margin-top:10px"><button class="btn-sec" style="font-size:12px;padding:6px 14px" onclick="closePayModal()">Schliessen</button></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0;text-align:left">
+        <div style="font-size:11.5px;font-weight:800;color:#0f172a;margin-bottom:6px">Lizenzschlüssel schon erhalten? Hier freischalten:</div>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="pm-lic-key" placeholder="JIO-CH-XXXX-XXXX-XXXX" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;font-family:monospace">
+          <button type="button" id="pm-lic-btn" onclick="activateWebLicense()" style="background:#0f172a;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer">Aktivieren</button>
+        </div>
+        <div id="pm-lic-msg" style="font-size:11.5px;margin-top:5px;min-height:16px"></div>
+      </div>
+      <div style="margin-top:8px"><button class="btn-sec" style="font-size:12px;padding:6px 14px" onclick="closePayModal()">Schliessen</button></div>
     </div>
   </div>
 <script>
@@ -1939,6 +1947,67 @@ function goToPayrexx() {
   const q = new URLSearchParams(params);
   window.location.href = JIO_PAYREXX_URL + "&" + q.toString();
 }
+const JIO_LICENSE_API = "https://license.dexxus.ch";
+function getWebDeviceId() {
+  let id = localStorage.getItem('jio_web_device_id');
+  if (!id) {
+    id = (window.crypto && crypto.randomUUID)
+      ? 'web-' + crypto.randomUUID()
+      : 'web-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem('jio_web_device_id', id);
+  }
+  return id;
+}
+async function activateWebLicense() {
+  const inp = document.getElementById('pm-lic-key');
+  const msg = document.getElementById('pm-lic-msg');
+  const btn = document.getElementById('pm-lic-btn');
+  const key = (inp ? inp.value : '').trim().toUpperCase();
+  if (!/^JIO-[A-Z]{2}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+    if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Bitte gültigen Schlüssel im Format JIO-CH-XXXX-XXXX-XXXX eingeben.'; }
+    return;
+  }
+  if (btn) btn.disabled = true;
+  if (msg) { msg.style.color = '#475569'; msg.textContent = 'Prüfe Lizenzschlüssel...'; }
+  try {
+    const res = await fetch(JIO_LICENSE_API + '/api/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        licenseKey: key,
+        deviceId: getWebDeviceId(),
+        deviceType: 'pc',
+        lang: (typeof CURRENT_CULTURE !== 'undefined' ? CURRENT_CULTURE : 'dach'),
+        appVersion: 'web-1.0.1'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      localStorage.setItem('jio_web_license_key', key);
+      if (msg) { msg.style.color = '#15803d'; msg.textContent = '✓ Lizenz aktiviert – Vollversion wird freigeschaltet!'; }
+      setTimeout(() => { setAppActivated(true); closePayModal(); if (typeof showTab === 'function') showTab('t6'); }, 500);
+    } else {
+      if (msg) { msg.style.color = '#dc2626'; msg.textContent = data.message || 'Lizenzschlüssel ungültig oder bereits auf maximaler Geräteanzahl aktiv.'; }
+    }
+  } catch (_) {
+    if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Lizenz-Server momentan nicht erreichbar. Bitte erneut versuchen.'; }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+window.addEventListener('DOMContentLoaded', async function restoreWebLicense() {
+  const key = localStorage.getItem('jio_web_license_key');
+  if (!key) return;
+  try {
+    const res = await fetch(JIO_LICENSE_API + '/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ licenseKey: key, deviceId: getWebDeviceId() })
+    });
+    if (res.ok) setAppActivated(true);
+    else if (res.status === 403 || res.status === 404) localStorage.removeItem('jio_web_license_key');
+  } catch (_) {}
+});
 let APP_ACTIVATED = false;
 
 function setAppActivated(state) {
