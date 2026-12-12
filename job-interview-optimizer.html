@@ -1170,8 +1170,10 @@ function setCulture(key, btn) {
 function showTab(id) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + id).classList.add('active');
-  document.getElementById('btn-' + id).classList.add('active');
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  const btn = document.getElementById('btn-' + id);
+  if (btn) btn.classList.add('active');
   const lb = document.getElementById('lang-bar-wrap');
   if (lb) lb.style.display = (id === 't1') ? 'none' : 'flex';
   const cr = document.getElementById('app-credit');
@@ -1852,7 +1854,7 @@ function updateV2LocalizedPeople(code) {
             </div>
           </div>
 
-          <div class="legal-box">
+          <div class="legal-box" id="jio-agb">
             <h3>⚖ Allgemeine Geschäftsbedingungen (AGB – Kurzfassung)</h3>
             <div class="agb-list">
               <div><b>1. Geltungsbereich &amp; Produkt:</b> Diese AGB gelten für den Kauf und die Nutzung der Software <i>JOB INTERVIEW OPTIMIZER</i> (avotec AG, Abteilung xxyxx).</div>
@@ -1894,15 +1896,120 @@ function updateV2LocalizedPeople(code) {
       <div class="pay-methods">
         <span class="pay-chip">TWINT</span>
         <span class="pay-chip">Visa / Mastercard</span>
+        <span class="pay-chip">PostFinance</span>
         <span class="pay-chip">Apple Pay</span>
         <span class="pay-chip">PayPal</span>
         <span class="pay-chip">Einmalkauf · kein Abo</span>
       </div>
-      <button class="btn-orange-pay" style="width:100%;font-size:16.5px;padding:14px 20px" onclick="setAppActivated(true);closePayModal();showTab('t6')">Jetzt bezahlen &amp; sofort starten →</button>
-      <div style="margin-top:10px"><button class="btn-sec" style="font-size:12px;padding:6px 14px" onclick="closePayModal()">Schliessen</button></div>
+      <label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;line-height:1.4;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:10px 0 12px;cursor:pointer">
+        <input type="checkbox" id="pm-agb" onchange="document.getElementById('pm-pay-btn').disabled=!this.checked" style="margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#ea580c">
+        <span>Ich habe die Gratis-Vorschau getestet, akzeptiere die <a href="#jio-agb" onclick="openJioAgb(event)" style="color:#ea580c;font-weight:700">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
+      </label>
+      <button id="pm-pay-btn" class="btn-orange-pay" disabled style="width:100%;font-size:16.5px;padding:14px 20px" onclick="goToPayrexx()">Jetzt sicher über Payrexx bezahlen →</button>
+      <div style="font-size:11px;color:#64748b;margin-top:7px">Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail</div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0;text-align:left">
+        <div style="font-size:11.5px;font-weight:800;color:#0f172a;margin-bottom:6px">Lizenzschlüssel schon erhalten? Hier freischalten:</div>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="pm-lic-key" placeholder="JIO-CH-XXXX-XXXX-XXXX" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;font-family:monospace">
+          <button type="button" id="pm-lic-btn" onclick="activateWebLicense()" style="background:#0f172a;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer">Aktivieren</button>
+        </div>
+        <div id="pm-lic-msg" style="font-size:11.5px;margin-top:5px;min-height:16px"></div>
+      </div>
+      <div style="margin-top:8px"><button class="btn-sec" style="font-size:12px;padding:6px 14px" onclick="closePayModal()">Schliessen</button></div>
     </div>
   </div>
 <script>
+const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
+function openJioAgb(e) {
+  if (e) e.preventDefault();
+  closePayModal();
+  if (typeof showTab === 'function') showTab('t8');
+  const el = document.getElementById('jio-agb');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+const JIO_PAYREXX_PRICING = {
+  dach: { amount: "49.00", currency: "1", country: "204" },
+  us:   { amount: "59.00", currency: "3", country: "226" },
+  fr:   { amount: "54.00", currency: "2", country: "" },
+  it:   { amount: "54.00", currency: "2", country: "" },
+  es:   { amount: "54.00", currency: "2", country: "" }
+};
+function goToPayrexx() {
+  const agb = document.getElementById('pm-agb');
+  if (agb && !agb.checked) return;
+  const key = (typeof CURRENT_CULTURE !== 'undefined' && JIO_PAYREXX_PRICING[CURRENT_CULTURE]) ? CURRENT_CULTURE : 'dach';
+  const cfg = JIO_PAYREXX_PRICING[key];
+  const params = {
+    invoice_amount: cfg.amount,
+    invoice_currency: cfg.currency,
+    invoice_number: "JOB INTERVIEW OPTIMIZER, unbefristet",
+    referenceId: "WEB|JOB INTERVIEW OPTIMIZER|0"
+  };
+  if (cfg.country) params.contact_country = cfg.country;
+  const q = new URLSearchParams(params);
+  window.location.href = JIO_PAYREXX_URL + "&" + q.toString();
+}
+const JIO_LICENSE_API = "https://license.dexxus.ch";
+function getWebDeviceId() {
+  let id = localStorage.getItem('jio_web_device_id');
+  if (!id) {
+    id = (window.crypto && crypto.randomUUID)
+      ? 'web-' + crypto.randomUUID()
+      : 'web-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem('jio_web_device_id', id);
+  }
+  return id;
+}
+async function activateWebLicense() {
+  const inp = document.getElementById('pm-lic-key');
+  const msg = document.getElementById('pm-lic-msg');
+  const btn = document.getElementById('pm-lic-btn');
+  const key = (inp ? inp.value : '').trim().toUpperCase();
+  if (!/^JIO-[A-Z]{2}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+    if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Bitte gültigen Schlüssel im Format JIO-CH-XXXX-XXXX-XXXX eingeben.'; }
+    return;
+  }
+  if (btn) btn.disabled = true;
+  if (msg) { msg.style.color = '#475569'; msg.textContent = 'Prüfe Lizenzschlüssel...'; }
+  try {
+    const res = await fetch(JIO_LICENSE_API + '/api/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        licenseKey: key,
+        deviceId: getWebDeviceId(),
+        deviceType: 'pc',
+        lang: (typeof CURRENT_CULTURE !== 'undefined' ? CURRENT_CULTURE : 'dach'),
+        appVersion: 'web-1.0.1'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      localStorage.setItem('jio_web_license_key', key);
+      if (msg) { msg.style.color = '#15803d'; msg.textContent = '✓ Lizenz aktiviert – Vollversion wird freigeschaltet!'; }
+      setTimeout(() => { setAppActivated(true); closePayModal(); if (typeof showTab === 'function') showTab('t6'); }, 500);
+    } else {
+      if (msg) { msg.style.color = '#dc2626'; msg.textContent = data.message || 'Lizenzschlüssel ungültig oder bereits auf maximaler Geräteanzahl aktiv.'; }
+    }
+  } catch (_) {
+    if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Lizenz-Server momentan nicht erreichbar. Bitte erneut versuchen.'; }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+window.addEventListener('DOMContentLoaded', async function restoreWebLicense() {
+  const key = localStorage.getItem('jio_web_license_key');
+  if (!key) return;
+  try {
+    const res = await fetch(JIO_LICENSE_API + '/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ licenseKey: key, deviceId: getWebDeviceId() })
+    });
+    if (res.ok) setAppActivated(true);
+    else if (res.status === 403 || res.status === 404) localStorage.removeItem('jio_web_license_key');
+  } catch (_) {}
+});
 let APP_ACTIVATED = false;
 
 function setAppActivated(state) {
@@ -1948,14 +2055,19 @@ function openPayModal(label, isDownload) {
     toast.style.display = isDownload ? 'flex' : 'none';
     toast.textContent = '✓ Download gestartet: ' + label;
   }
+  const c = (typeof CULTURES !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && CULTURES[CURRENT_CULTURE]) ? CULTURES[CURRENT_CULTURE] : null;
   const cOld = document.getElementById('c-oldprice');
   const cNow = document.getElementById('c-nowprice');
   const cSave = document.getElementById('c-save');
   const cDl = document.getElementById('c-deadline');
-  if (cOld) document.getElementById('pm-old').textContent = cOld.textContent;
-  if (cNow) document.getElementById('pm-now').textContent = cNow.textContent;
-  if (cSave) document.getElementById('pm-save').textContent = cSave.textContent;
+  document.getElementById('pm-old').textContent = (c && c.oldprice) || (cOld ? cOld.textContent : 'CHF 69.00');
+  document.getElementById('pm-now').textContent = (c && c.nowprice) || (cNow ? cNow.textContent : 'CHF 49.00');
+  document.getElementById('pm-save').textContent = (c && c.save) || (cSave ? cSave.textContent : '-29 %');
   if (cDl) document.getElementById('pm-deadline').textContent = cDl.textContent;
+  const agb = document.getElementById('pm-agb');
+  const payBtn = document.getElementById('pm-pay-btn');
+  if (agb) agb.checked = false;
+  if (payBtn) payBtn.disabled = true;
   document.getElementById('pay-modal-bg').classList.add('open');
 }
 function closePayModal() {

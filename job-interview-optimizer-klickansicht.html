@@ -533,14 +533,26 @@
       <strong>CHF 49.–</strong>
     </div>
     <div class="modal-actions">
-      <button class="btn-orange" style="padding:12px;font-size:14px" onclick="completeUnlock()">Jetzt bezahlen &amp; sofort freischalten</button>
+      <button class="btn-orange" style="padding:12px;font-size:14px" onclick="goToPayrexxCheckout()">Jetzt via Payrexx kaufen – CHF 49.–</button>
+      <button class="btn-ghost" onclick="completeUnlock()">Nur Klick-Vorschau lokal testen</button>
       <button class="btn-ghost" onclick="closePay()">Weiter in der Gratis-Vorschau</button>
     </div>
-    <div class="pay-methods">TWINT · Kreditkarte · Apple Pay · PayPal</div>
+    <div class="pay-methods">Payrexx · TWINT · Visa/Mastercard · PostFinance · Apple Pay · PayPal</div>
   </div>
 </div>
 
 <script>
+  const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
+  function goToPayrexxCheckout() {
+    const q = new URLSearchParams({
+      invoice_amount: "49.00",
+      invoice_currency: "1",
+      invoice_number: "JOB INTERVIEW OPTIMIZER, unbefristet",
+      contact_country: "204",
+      referenceId: "WEB|JOB INTERVIEW OPTIMIZER|0"
+    });
+    window.open(JIO_PAYREXX_URL + "&" + q.toString(), "_blank", "noopener");
+  }
   const DEMO_QS = [
     {
       q: '«Warum sollten wir genau Sie einstellen?»',
