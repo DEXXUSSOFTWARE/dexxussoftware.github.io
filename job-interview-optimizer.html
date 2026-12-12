@@ -2005,7 +2005,7 @@ async function activateWebLicense() {
       body: JSON.stringify({
         licenseKey: key,
         deviceId: getWebDeviceId(),
-        deviceType: 'pc',
+        deviceType: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'pc',
         lang: (typeof CURRENT_CULTURE !== 'undefined' ? CURRENT_CULTURE : 'dach'),
         appVersion: 'web-1.0.1'
       })
@@ -2058,7 +2058,9 @@ function setAppActivated(state) {
 
 function startFreeDownload(platformLabel) {
   if (/iOS|Android/i.test(String(platformLabel || ''))) {
-    window.location.href = './app-interview/';
+    const langMap = { dach: 'de', us: 'en', fr: 'fr', it: 'it', es: 'es' };
+    const l = (typeof CURRENT_CULTURE !== 'undefined' && langMap[CURRENT_CULTURE]) ? langMap[CURRENT_CULTURE] : 'de';
+    window.location.href = './app-interview/?lang=' + l;
     return;
   }
   setAppActivated(false);
@@ -2105,6 +2107,12 @@ function closePayModal() {
   document.getElementById('pay-modal-bg').classList.remove('open');
 }
 function checkCheckoutHash() {
+  const params = new URLSearchParams(window.location.search || '');
+  const langParam = (params.get('lang') || '').toLowerCase();
+  const cultureMap = { de: 'dach', en: 'us', fr: 'fr', it: 'it', es: 'es' };
+  if (cultureMap[langParam] && typeof setCulture === 'function') {
+    setCulture(cultureMap[langParam], null);
+  }
   if (window.location.hash === '#checkout') {
     openPayModal('Vollversion (1 PC + 1 Mobile)', false);
   }
