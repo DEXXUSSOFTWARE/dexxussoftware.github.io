@@ -386,6 +386,20 @@
     animation: ansPulse 0.35s ease-out;
   }
 
+  @media (max-width: 760px) {
+    body { padding: 8px; }
+    .app-bar { padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+    .app-body { grid-template-columns: 1fr; }
+    .side { border-right: none; border-bottom: 1px solid #e2e8f0; padding: 14px; }
+    .stage { padding: 16px 14px; }
+    .demo-q-btn { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+    .demo-next-row { justify-content: flex-start; }
+    .demo-next-btn { width: 100%; justify-content: center; }
+    .weg-grid { grid-template-columns: 1fr; }
+    .unlock-bar { flex-direction: column; align-items: stretch; }
+    .unlock-btn { width: 100%; text-align: center; }
+  }
+
 </style>
 </head>
 <body>
