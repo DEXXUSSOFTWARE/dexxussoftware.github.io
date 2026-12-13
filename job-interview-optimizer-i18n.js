@@ -1382,8 +1382,15 @@ window.applyFullI18n = function(key) {
     });
   }
   if (typeof FILES !== 'undefined') {
-    t.files.forEach((f, i) => {
-      if (FILES[i]) { FILES[i].name = f.name; FILES[i].meta = f.meta; }
+    const allPacks = Object.values(window.JIO_FULL_I18N);
+    FILES.forEach((file) => {
+      const slotIdx = t.files.findIndex((_, idx) =>
+        allPacks.some(p => p.files[idx] && p.files[idx].name === file.name && p.files[idx].meta === file.meta)
+      );
+      if (slotIdx !== -1 && t.files[slotIdx]) {
+        file.name = t.files[slotIdx].name;
+        file.meta = t.files[slotIdx].meta;
+      }
     });
   }
   if (typeof WEGWEISER !== 'undefined') {
