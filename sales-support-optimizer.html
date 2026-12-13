@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SALES &amp; SUPPORT OPTIMIZER – Ruhiges Layout (Vorschlag)</title>
+<title>SALES &amp; SUPPORT OPTIMIZER – Souverän im Kundengespräch und Support. | DEXXUS</title>
+<meta name="description" content="SALES &amp; SUPPORT OPTIMIZER – 100 % lokaler KI-Assistent für Kundengespräche &amp; Support. Einmalkauf ab CHF 180.– ohne Abo für PC &amp; Mobile.">
+<link rel="canonical" href="https://dexxus.ch/sales-support-optimizer.html">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -1245,6 +1247,7 @@ function applyLicenseState() {
 function renderAll() {
   const t = T();
   document.documentElement.lang = t.htmlLang;
+  document.title = 'SALES & SUPPORT OPTIMIZER – ' + t.hTitle + ' | DEXXUS';
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const html = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
   const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
