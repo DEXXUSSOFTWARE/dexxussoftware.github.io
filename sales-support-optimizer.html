@@ -1599,6 +1599,39 @@ const MOB_SEC_I18N = {
   }
 };
 
+
+let TEST_TZ_OVERRIDE = null;
+const REGIONAL_TM_NAMES = {
+  us_east:  ['Maya R. · New York', 'David K. · Boston', 'Liam M. · New Jersey'],
+  us_west:  ['Maya R. · San Francisco', 'David K. · Seattle', 'Liam M. · Austin'],
+  us_mid:   ['Maya R. · Chicago', 'David K. · Dallas', 'Liam M. · Denver'],
+  uk:       ['Maya R. · London', 'David K. · Manchester', 'Liam M. · Bristol'],
+  ch_de:    ['Miriam S. · Zürich', 'Daniel K. · Basel', 'Lukas M. · Bern'],
+  de_at:    ['Miriam S. · München', 'Daniel K. · Hamburg', 'Lukas M. · Wien'],
+  ch_fr:    ['Camille S. · Genève', 'Julien K. · Lausanne', 'Nicolas M. · Neuchâtel'],
+  fr:       ['Camille S. · Paris', 'Julien K. · Lyon', 'Nicolas M. · Bordeaux'],
+  ch_it:    ['Giulia S. · Lugano', 'Matteo K. · Locarno', 'Luca M. · Bellinzona'],
+  it:       ['Giulia S. · Milano', 'Matteo K. · Torino', 'Luca M. · Roma'],
+  es:       ['Lucía S. · Madrid', 'Diego K. · Barcelona', 'Javier M. · Valencia'],
+  es_latam: ['Lucía S. · Ciudad de México', 'Diego K. · Miami', 'Javier M. · Bogotá']
+};
+function getRegionalTmNames(langCode, forcedLocale) {
+  const nav = (forcedLocale || navigator.language || 'de-CH').toLowerCase();
+  let tz = TEST_TZ_OVERRIDE || '';
+  if (!tz) { try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} }
+  const isCH = /-ch$/.test(nav) || (!forcedLocale && tz === 'Europe/Zurich');
+  if (langCode === 'en') {
+    if (/en-gb|en-ie/.test(nav) || /^Europe\/(London|Dublin)/.test(tz)) return REGIONAL_TM_NAMES.uk;
+    if (/America\/(Los_Angeles|Vancouver|Phoenix|Denver|Anchorage|Pacific)/.test(tz)) return REGIONAL_TM_NAMES.us_west;
+    if (/America\/(Chicago|Winnipeg|Mexico_City)/.test(tz)) return REGIONAL_TM_NAMES.us_mid;
+    return REGIONAL_TM_NAMES.us_east;
+  }
+  if (langCode === 'fr') return isCH ? REGIONAL_TM_NAMES.ch_fr : REGIONAL_TM_NAMES.fr;
+  if (langCode === 'it') return isCH ? REGIONAL_TM_NAMES.ch_it : REGIONAL_TM_NAMES.it;
+  if (langCode === 'es') return /^America\//.test(tz) ? REGIONAL_TM_NAMES.es_latam : REGIONAL_TM_NAMES.es;
+  return isCH ? REGIONAL_TM_NAMES.ch_de : REGIONAL_TM_NAMES.de_at;
+}
+
 function renderAll() {
   const t = T();
   document.documentElement.lang = t.htmlLang;
@@ -1620,9 +1653,10 @@ function renderAll() {
   html('sp-a1', t.spA1); html('sp-a2', t.spA2); html('sp-a3', t.spA3);
   set('sp-q-lbl', t.spQLbl); set('sp-i1', t.spI1); set('sp-i2', t.spI2); set('sp-i3', t.spI3);
   set('sp-f1', t.spF1); set('sp-f2', t.spF2); set('preview-link', t.previewLink);
-  set('tm1-role', t.tm[0]); set('tm1-name', t.tm[1]); set('tm1-q', t.tm[2]);
-  set('tm2-role', t.tm[3]); set('tm2-name', t.tm[4]); set('tm2-q', t.tm[5]);
-  set('tm3-role', t.tm[6]); set('tm3-name', t.tm[7]); set('tm3-q', t.tm[8]);
+  const regNames = getRegionalTmNames(LANG, DETECTED_LOCALE);
+  set('tm1-role', t.tm[0]); set('tm1-name', regNames[0]); set('tm1-q', t.tm[2]);
+  set('tm2-role', t.tm[3]); set('tm2-name', regNames[1]); set('tm2-q', t.tm[5]);
+  set('tm3-role', t.tm[6]); set('tm3-name', regNames[2]); set('tm3-q', t.tm[8]);
   const upg = UPG_I18N[LANG] || UPG_I18N.de;
   set('upg-h', upg.h); set('upg-sub', upg.sub.replace('180.–', cInfo.label));
   const pMap = { '{P_PRO}': fmtPkgPrice('pro', cInfo), '{P_BIZ}': fmtPkgPrice('biz', cInfo), '{P_TEAM3}': fmtPkgPrice('team3', cInfo), '{P_TRANS}': fmtPkgPrice('trans', cInfo) };
