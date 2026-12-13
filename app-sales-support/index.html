@@ -324,7 +324,7 @@ function askCustom() {
   let bestDoc = null, bestSnippet = '', bestScore = 0;
   for (const d of STATE.docs) {
     if (!d.content) continue;
-    const chunks = d.content.split(/\r?\n+|(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+    const chunks = d.content.replace(/([.!?])\s+/g, '$1\n').split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
     for (const ch of chunks) {
       const lc = ch.toLowerCase();
       let score = 0;
