@@ -313,6 +313,29 @@
   .upg-title { font-size: 13px; font-weight: 900; color: #0f172a; }
   .upg-desc { font-size: 12px; color: #475569; line-height: 1.45; }
   .upg-price { font-size: 13px; font-weight: 900; color: #ea580c; }
+
+  .mob-sec {
+    background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 18px;
+    padding: 26px 28px; margin-top: 18px; box-shadow: 0 4px 14px rgba(15, 23, 42, .03);
+  }
+  .mob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 860px) { .mob-grid { grid-template-columns: 1fr; } }
+  .mob-phones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 540px) { .mob-phones { grid-template-columns: 1fr; } }
+  .phone-frame {
+    background: #0f172a; border-radius: 26px; padding: 8px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, .16);
+  }
+  .phone-screen {
+    background: #f8fafc; border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; min-height: 290px;
+  }
+  .phone-notch { background: #ffffff; padding: 6px 0 4px; display: flex; justify-content: center; border-bottom: 1px solid #e2e8f0; }
+  .phone-pill { width: 48px; height: 5px; border-radius: 99px; background: #cbd5e1; }
+  .phone-body { padding: 11px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .mob-steps { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; gap: 8px; }
+  .mob-steps li { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 9px 12px; font-size: 13px; color: #334155; }
+
   .pay-modal-bg {
     display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .55);
     z-index: 9999; align-items: center; justify-content: center; padding: 18px;
@@ -502,6 +525,55 @@
         <div class="upg-card" onclick="openPayModal('biz')"><div class="upg-title" id="u2-t">Team-Erweiterung</div><div class="upg-desc" id="u2-d">Weitere Arbeitsplätze für Vertrieb &amp; Support-Desk (5er-Pack = CHF 590.– gesamt).</div><div class="upg-price" id="u2-p">+ CHF 120.– / Platz · 5er +410.–</div></div>
         <div class="upg-card" onclick="openPayModal('team3')"><div class="upg-title" id="u3-t">Live-Übersetzer</div><div class="upg-desc" id="u3-d">Internationaler Einsatz: Fremdsprachige Kundenfragen direkt in Wunschsprache beantworten.</div><div class="upg-price" id="u3-p">+ CHF 79.– einmalig</div></div>
         <div class="upg-card" onclick="openPayModal('trans')"><div class="upg-title" id="u4-t">Update- &amp; KI-Pass</div><div class="upg-desc" id="u4-d">Freiwillig ab dem 2. Jahr für neueste lokale KI-Modelle &amp; Priority-Support.</div><div class="upg-price" id="u4-p">CHF 69.– / Jahr (optional)</div></div>
+      </div>
+    </div>
+    <div class="mob-sec" id="mobile-app">
+      <div class="mob-grid">
+        <div>
+          <span style="display:inline-block;font-size:11px;font-weight:900;color:#ea580c;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px" id="ms-ey">APPLE iOS &amp; ANDROID · INKLUSIVE</span>
+          <h2 style="font-size:22px;font-weight:900;margin:0 0 8px;color:#0f172a" id="ms-title">Mobile-App für iPhone, iPad &amp; Android</h2>
+          <p style="font-size:14px;color:#475569;margin:0;line-height:1.55" id="ms-desc">Jede Lizenz gilt für <b>1 PC + 1 Mobile</b> zusammen. Ideal im Split-Screen mit Teams/Zoom oder als zweites Gerät direkt neben dem Laptop – sofort installierbar ohne App-Store-Umweg.</p>
+          <ul class="mob-steps">
+            <li id="ms-s1"><b>Apple iPhone / iPad (iOS 14+):</b> Link in Safari öffnen → Teilen → <b>«Zum Home-Bildschirm»</b>.</li>
+            <li id="ms-s2"><b>Android (9+):</b> Link in Chrome/Edge öffnen → Menü → <b>«App installieren»</b>.</li>
+            <li id="ms-s3"><b>100 % lokal &amp; 5 Sprachen:</b> Automatische Sprachumschaltung, Unterlagen-Upload &amp; Fragen an Kunden.</li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <a class="btn-orange-pay" href="./app-sales-support/" style="padding:11px 22px !important;font-size:14.5px !important" id="ms-open-btn"><span class="btn-pay-main" id="ms-open-txt" style="font-size:15px !important">Mobile-App jetzt starten (iOS &amp; Android) →</span></a>
+            <button type="button" class="btn-sec" onclick="openPayModal('base')" id="ms-buy-btn">Lizenz aktivieren</button>
+          </div>
+        </div>
+        <div class="mob-phones">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"><div class="phone-pill"></div></div>
+              <div class="phone-body">
+                <div style="font-size:10px;font-weight:900;color:#ea580c;letter-spacing:.04em" id="mp1-lbl">1. LIVE-COCKPIT MOBILE</div>
+                <div style="background:#ffffff;border:1.5px solid #ea580c;border-radius:11px;padding:9px">
+                  <div style="font-size:9.5px;font-weight:900;color:#ea580c" id="mp1-albl">SOFORT-ANTWORT</div>
+                  <div style="font-size:12px;font-weight:800;color:#0f172a;margin-top:3px;line-height:1.35" id="mp1-atxt">Lieferung innert 5 Werktagen ab Lager inkl. Einführung.</div>
+                </div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                  <span style="background:#ffffff;border:1px solid #cbd5e1;border-radius:99px;padding:3px 7px;font-size:9.5px;font-weight:700" id="mp1-c1">Lieferzeit?</span>
+                  <span style="background:#ffffff;border:1px solid #cbd5e1;border-radius:99px;padding:3px 7px;font-size:9.5px;font-weight:700" id="mp1-c2">Support?</span>
+                </div>
+                <div style="margin-top:auto;text-align:center;font-size:9.5px;color:#64748b;font-weight:700">www.dexxus.ch</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"><div class="phone-pill"></div></div>
+              <div class="phone-body">
+                <div style="font-size:10px;font-weight:900;color:#ea580c;letter-spacing:.04em" id="mp2-lbl">2. UNTERLAGEN &amp; FRAGEN</div>
+                <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;font-size:10.5px;font-weight:800;color:#0f172a" id="mp2-d1">✓ Preisliste_2026.pdf</div>
+                <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;font-size:10.5px;font-weight:800;color:#0f172a" id="mp2-d2">✓ Support_FAQ.pdf</div>
+                <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;font-size:10.5px;font-weight:700;color:#334155" id="mp2-q1">☐ Bis wann möchten Sie starten?</div>
+                <div style="margin-top:auto;background:#ea580c;color:#ffffff;border-radius:8px;padding:6px;text-align:center;font-size:10.5px;font-weight:900" id="mp2-cta">1 PC + 1 Mobile · CHF 180.–</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1244,6 +1316,60 @@ function applyLicenseState() {
   if (navCta) { navCta.textContent = '✓ ' + (LANG === 'en' ? 'Active' : 'Aktiviert'); navCta.style.background = '#15803d'; }
 }
 
+
+const MOB_SEC_I18N = {
+  de: {
+    ey:'APPLE iOS & ANDROID · INKLUSIVE', title:'Mobile-App für iPhone, iPad & Android',
+    desc:'Jede Lizenz gilt für <b>1 PC + 1 Mobile</b> zusammen. Ideal im Split-Screen mit Teams/Zoom oder als zweites Gerät direkt neben dem Laptop – sofort installierbar ohne App-Store-Umweg.',
+    s1:'<b>Apple iPhone / iPad (iOS 14+):</b> Link in Safari öffnen → Teilen → <b>«Zum Home-Bildschirm»</b>.',
+    s2:'<b>Android (9+):</b> Link in Chrome/Edge öffnen → Menü → <b>«App installieren»</b>.',
+    s3:'<b>100 % lokal &amp; 5 Sprachen:</b> Automatische Sprachumschaltung, Unterlagen-Upload &amp; Fragen an Kunden.',
+    open:'Mobile-App jetzt starten (iOS & Android) →', buy:'Lizenz aktivieren',
+    p1l:'1. LIVE-COCKPIT MOBILE', p1a:'SOFORT-ANTWORT', p1t:'Lieferung innert 5 Werktagen ab Lager inkl. Einführung.', p1c1:'Lieferzeit?', p1c2:'Support?',
+    p2l:'2. UNTERLAGEN & FRAGEN', p2d1:'✓ Preisliste_2026.pdf', p2d2:'✓ Support_FAQ.pdf', p2q1:'☐ Bis wann möchten Sie starten?', p2cta:'1 PC + 1 Mobile · '
+  },
+  en: {
+    ey:'APPLE iOS & ANDROID · INCLUDED', title:'Mobile App for iPhone, iPad & Android',
+    desc:'Every license covers <b>1 PC + 1 Mobile</b> together. Ideal in split-screen with Teams/Zoom or as a companion device next to your laptop — installs directly without App Store delays.',
+    s1:'<b>Apple iPhone / iPad (iOS 14+):</b> Open link in Safari → Share → <b>“Add to Home Screen”</b>.',
+    s2:'<b>Android (9+):</b> Open link in Chrome/Edge → Menu → <b>“Install App”</b>.',
+    s3:'<b>100% local &amp; 5 languages:</b> Automatic language switching, materials upload &amp; client questions.',
+    open:'Launch Mobile App (iOS & Android) →', buy:'Activate License',
+    p1l:'1. MOBILE LIVE COCKPIT', p1a:'INSTANT ANSWER', p1t:'Standard delivery within 5 business days incl. onboarding.', p1c1:'Delivery?', p1c2:'Support?',
+    p2l:'2. MATERIALS & QUESTIONS', p2d1:'✓ Price_List_2026.pdf', p2d2:'✓ Support_FAQ.pdf', p2q1:'☐ Target start date?', p2cta:'1 PC + 1 Mobile · '
+  },
+  fr: {
+    ey:'APPLE iOS & ANDROID · INCLUS', title:'App Mobile pour iPhone, iPad & Android',
+    desc:'Chaque licence couvre <b>1 PC + 1 Mobile</b> ensemble. Idéal en écran partagé avec Teams/Zoom ou en second écran à côté du PC – installation directe sans délai d’App Store.',
+    s1:'<b>Apple iPhone / iPad (iOS 14+) :</b> Ouvrir dans Safari → Partager → <b>« Sur l’écran d’accueil »</b>.',
+    s2:'<b>Android (9+) :</b> Ouvrir dans Chrome/Edge → Menu → <b>« Installer l’application »</b>.',
+    s3:'<b>100 % local &amp; 5 langues :</b> Changement automatique de langue, documents &amp; questions client.',
+    open:'Lancer l’app Mobile (iOS & Android) →', buy:'Activer la licence',
+    p1l:'1. COCKPIT MOBILE LIVE', p1a:'RÉPONSE INSTANTANÉE', p1t:'Livraison sous 5 jours ouvrés avec prise en main incluse.', p1c1:'Délai ?', p1c2:'Support ?',
+    p2l:'2. DOCUMENTS & QUESTIONS', p2d1:'✓ Tarifs_2026.pdf', p2d2:'✓ Support_FAQ.pdf', p2q1:'☐ Date de démarrage ?', p2cta:'1 PC + 1 Mobile · '
+  },
+  it: {
+    ey:'APPLE iOS & ANDROID · INCLUSA', title:'App Mobile per iPhone, iPad e Android',
+    desc:'Ogni licenza vale per <b>1 PC + 1 Mobile</b> insieme. Ideale in split-screen con Teams/Zoom o come secondo schermo accanto al laptop – installazione diretta senza attese Store.',
+    s1:'<b>Apple iPhone / iPad (iOS 14+):</b> Apri in Safari → Condividi → <b>«Aggiungi alla schermata Home»</b>.',
+    s2:'<b>Android (9+):</b> Apri in Chrome/Edge → Menu → <b>«Installa app»</b>.',
+    s3:'<b>100 % locale &amp; 5 lingue:</b> Cambio lingua automatico, documenti e domande cliente.',
+    open:'Avvia App Mobile (iOS & Android) →', buy:'Attiva licenza',
+    p1l:'1. COCKPIT MOBILE LIVE', p1a:'RISPOSTA IMMEDIATA', p1t:'Consegna entro 5 giorni lavorativi con avvio incluso.', p1c1:'Consegna?', p1c2:'Supporto?',
+    p2l:'2. DOCUMENTI & DOMANDE', p2d1:'✓ Listino_2026.pdf', p2d2:'✓ Supporto_FAQ.pdf', p2q1:'☐ Data di avvio?', p2cta:'1 PC + 1 Mobile · '
+  },
+  es: {
+    ey:'APPLE iOS Y ANDROID · INCLUIDA', title:'App Móvil para iPhone, iPad y Android',
+    desc:'Cada licencia incluye <b>1 PC + 1 Móvil</b>. Ideal en pantalla dividida con Teams/Zoom o como segundo dispositivo junto al portátil – instalación directa sin esperas de tienda.',
+    s1:'<b>Apple iPhone / iPad (iOS 14+):</b> Abrir en Safari → Compartir → <b>«Añadir a pantalla de inicio»</b>.',
+    s2:'<b>Android (9+):</b> Abrir en Chrome/Edge → Menú → <b>«Instalar aplicación»</b>.',
+    s3:'<b>100 % local y 5 idiomas:</b> Cambio automático de idioma, documentos y preguntas al cliente.',
+    open:'Abrir App Móvil (iOS y Android) →', buy:'Activar licencia',
+    p1l:'1. CABINA MÓVIL LIVE', p1a:'RESPUESTA INSTANTÁNEA', p1t:'Entrega en 5 días laborables con sesión inicial incluida.', p1c1:'¿Entrega?', p1c2:'¿Soporte?',
+    p2l:'2. DOCUMENTOS Y PREGUNTAS', p2d1:'✓ Precios_2026.pdf', p2d2:'✓ Soporte_FAQ.pdf', p2q1:'☐ ¿Fecha de inicio?', p2cta:'1 PC + 1 Móvil · '
+  }
+};
+
 function renderAll() {
   const t = T();
   document.documentElement.lang = t.htmlLang;
@@ -1276,6 +1402,12 @@ function renderAll() {
     set('u'+(i+1)+'-p', pr);
   }
   updatePageMeter();
+  const ms = MOB_SEC_I18N[LANG] || MOB_SEC_I18N.de;
+  set('ms-ey', ms.ey); set('ms-title', ms.title); html('ms-desc', ms.desc);
+  html('ms-s1', ms.s1); html('ms-s2', ms.s2); html('ms-s3', ms.s3);
+  set('ms-open-txt', ms.open); set('ms-buy-btn', ms.buy);
+  set('mp1-lbl', ms.p1l); set('mp1-albl', ms.p1a); set('mp1-atxt', ms.p1t); set('mp1-c1', ms.p1c1); set('mp1-c2', ms.p1c2);
+  set('mp2-lbl', ms.p2l); set('mp2-d1', ms.p2d1); set('mp2-d2', ms.p2d2); set('mp2-q1', ms.p2q1); set('mp2-cta', ms.p2cta + cInfo.label);
   set('pm-title', upg.pmTitle); set('pm-desc', upg.pmDesc); set('pm-mob-btn', upg.pmMob);
   set('pm-key-lbl', upg.pmKeyLbl); set('pm-act-btn', upg.pmAct);
   renderPayModalTexts();
