@@ -592,9 +592,33 @@
   </div>
 </div>
 
+<div class="pay-modal-bg" id="pay-modal" onclick="if(event.target===this)closePayModal()">
+  <div class="pay-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 id="pm-title">SALES &amp; SUPPORT OPTIMIZER · Lizenz</h3>
+      <button class="btn-sec" style="padding:5px 10px" onclick="closePayModal()">✕</button>
+    </div>
+    <p id="pm-desc">Einmalkauf inkl. MwSt. für 1 PC (Windows/macOS, Chrome/Edge) + 1 Mobile (Apple iOS &amp; Android). Auf Wunsch mit Firmenrechnung via <b>info@avotec.ch</b>.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <a class="btn-orange-pay" id="pm-buy-btn" style="padding:11px 22px !important;font-size:15px !important" href="mailto:info@avotec.ch?subject=Bestellung%20SALES%20%26%20SUPPORT%20OPTIMIZER%20(Einmalkauf)" target="_blank">
+        <span class="btn-pay-main" id="pm-buy-main" style="font-size:16px !important">Jetzt nur CHF 180.–</span>
+      </a>
+      <a class="btn-sec" style="display:inline-flex;align-items:center;text-decoration:none" href="./app-sales-support/" id="pm-mob-btn">Mobile-App öffnen (iOS &amp; Android) →</a>
+    </div>
+    <div style="border-top:1px solid #e2e8f0;padding-top:12px">
+      <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:4px" id="pm-key-lbl">Bereits gekauft? Lizenzschlüssel aktivieren:</div>
+      <div class="pay-row">
+        <input id="pm-key-inp" placeholder="SSO-XXXX-XXXX-XXXX">
+        <button class="btn-orange-pay" style="padding:9px 16px !important;border-radius:10px !important" onclick="activateLicense()"><span style="font-size:13px;font-weight:900" id="pm-act-btn">Aktivieren</span></button>
+      </div>
+      <div class="pay-status" id="pm-status"></div>
+    </div>
+  </div>
+</div>
+
 <footer class="cust-footer">
   <span id="foot-left"><b>SALES &amp; SUPPORT OPTIMIZER</b> · Ein Service von <b>DEXXUS&reg;</b> · Swiss Made</span>
-  <span id="foot-right">Ruhiger Layout-Entwurf · 5 Sprachen (DE/EN/FR/IT/ES)</span>
+  <span id="foot-right">100 % lokal · 5 Sprachen (DE/EN/FR/IT/ES) · info@avotec.ch</span>
 </footer>
 
 <script>
