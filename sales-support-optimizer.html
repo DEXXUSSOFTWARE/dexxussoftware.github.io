@@ -998,9 +998,13 @@ function T() { return I18N[LANG] || I18N.de; }
 function currentPack() { return T(); }
 function loadData() {
   const p = T();
-  STATE.docs = p.docs.map(d => ({ ...d }));
-  STATE.notes = p.notes.map(n => ({ ...n }));
-  STATE.questions = p.questions.map(q => ({ text: q, asked: false }));
+  const userDocs = STATE.docs.filter(d => !d.isDemo);
+  const userNotes = STATE.notes.filter(n => !n.isDemo);
+  const demoAsked = STATE.questions.filter(q => q.isDemo).map(q => q.asked);
+  const userQs = STATE.questions.filter(q => !q.isDemo);
+  STATE.docs = [...userDocs, ...p.docs.map(d => ({ ...d, isDemo: true }))];
+  STATE.notes = [...userNotes, ...p.notes.map(n => ({ ...n, isDemo: true }))];
+  STATE.questions = [...p.questions.map((q, idx) => ({ text: q, asked: !!demoAsked[idx], isDemo: true })), ...userQs];
 }
 function showTab(id) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));

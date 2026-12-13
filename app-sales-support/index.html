@@ -296,8 +296,11 @@ let STATE = { docs: [], qs: [] };
 
 function loadState() {
   const t = M_I18N[LANG];
-  STATE.docs = t.docs.map(d => ({...d}));
-  STATE.qs = t.questions.map(q => ({text: q, done: false}));
+  const userDocs = STATE.docs.filter(d => !d.isDemo);
+  const demoDone = STATE.qs.filter(q => q.isDemo).map(q => q.done);
+  const userQs = STATE.qs.filter(q => !q.isDemo);
+  STATE.docs = [...userDocs, ...t.docs.map(d => ({...d, isDemo: true}))];
+  STATE.qs = [...t.questions.map((q, idx) => ({text: q, done: !!demoDone[idx], isDemo: true})), ...userQs];
 }
 function setLang(l) { LANG = M_I18N[l] ? l : 'de'; document.getElementById('lang-sel').value = LANG; loadState(); render(); }
 function showTab(id) {
