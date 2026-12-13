@@ -1587,7 +1587,7 @@ function simulateInterviewer(question) {
   let matchId = null;
   if (/10 jahr|5 jahr|zukunft|ziel|wo sehen sie sich|10 years|5 years|see yourself|10 ans|5 ans|10 anni|5 anni|10 años|5 años|donde te ves|dónde te ves|dove si vede|où vous voyez/.test(qLow)) matchId = 'ziele';
   else if (/firma|unternehmen|über uns|company|entreprise|azienda|empresa/.test(qLow)) matchId = 'firma';
-  else if (/von sich|vorstell|werdegang|about yourself|parlez-moi|parli.*di lei|háblame de ti|hablame de ti/.test(qLow)) matchId = 'vorstellung';
+  else if (/von sich|vorstell|werdegang|about yourself|parlez-moi|parli.*di lei|háblame.*de ti|hablame.*de ti/.test(qLow)) matchId = 'vorstellung';
   else if (/lohn|gehalt|salär|salary|salaire|stipendio|salario/.test(qLow)) matchId = 'lohn';
   else if (/stelle|aufgaben|role|responsibilit|poste|ruolo|puesto/.test(qLow)) matchId = 'stelle';
   else if (/schwäch|schwaech|fehler|weakness|points faibles|punti deboli|debilidad/.test(qLow)) matchId = 'schwaechen';
