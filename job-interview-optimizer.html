@@ -869,13 +869,13 @@
           <div class="q-cat-list" id="qcat-list"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input class="inp" id="new-q-inp" style="flex:1;min-width:220px" placeholder="Eigene Frage an die Firma eingeben (z. B. Wie läuft die Einarbeitung ab?)..." />
-            <button class="btn-sec" onclick="addCustomQuestion()">+ Frage hinzufügen</button>
+            <button class="btn-sec" data-requires-license="1" onclick="addCustomQuestion()">+ Frage hinzufügen</button>
           </div>
         </div>
 
         <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <span style="font-size:12.5px;color:#64748b">Tipp: Jeder ausgefüllte Punkt wird sofort mit grünem <b>✓</b> in der Live-Seitenleiste angezeigt und von der KI für deine Antworten mitgenutzt.</span>
-          <button class="btn-orange-pay" style="padding:12px 24px;font-size:15px" onclick="saveWegweiserAndGo()">In Seitenleiste übernehmen &amp; Live-Checkliste öffnen →</button>
+          <button class="btn-orange-pay" data-requires-license="1" style="padding:12px 24px;font-size:15px" onclick="saveWegweiserAndGo()">In Seitenleiste übernehmen &amp; Live-Checkliste öffnen →</button>
         </div>
       </div>
     </div>
@@ -938,7 +938,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <h3 style="margin:0;color:#4c1d95">Hochgeladene Dateien (Liste)</h3>
-            <button class="btn-vio" style="padding:8px 13px;font-size:12.5px" onclick="addDemoFile()">+ Neue Datei hochladen</button>
+            <button class="btn-vio" data-requires-license="1" style="padding:8px 13px;font-size:12.5px" onclick="addDemoFile()">+ Neue Datei hochladen</button>
           </div>
           <p style="font-size:12.5px;color:#64748b;margin-top:0">Lebenslauf, Stelleninserat, Arbeitszeugnisse oder eigene TXT-Dateien – jederzeit hinzufügen oder mit 1 Klick löschen:</p>
           <div id="file-list"></div>
@@ -952,7 +952,7 @@
           <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Ablese-Text:</label>
           <textarea id="new-text" rows="5" placeholder="Hier deinen Text direkt eintippen..."></textarea>
           <div style="margin-top:10px;display:flex;gap:10px">
-            <button class="btn-gold" onclick="saveDirectNote()">In Seitenleiste speichern &amp; ansehen</button>
+            <button class="btn-gold" data-requires-license="1" onclick="saveDirectNote()">In Seitenleiste speichern &amp; ansehen</button>
           </div>
         </div>
       </div>
@@ -1153,6 +1153,9 @@ const PAGE_I18N = {
   dach: {
     navFeat: 'Funktionen', navMob: 'Mobile-App', navGuide: 'Wegweiser', navAgb: 'AGB & Info',
     prevBar: 'Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.',
+    prevUnlocked: '✓ Vollversion aktiviert – alle Eingaben, Datei-Uploads & Live-Audio sind jetzt freigeschaltet!',
+    prevStarted: 'Gratis-Vorschau gestartet ({platform}) · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.',
+    relockBtn: 'Vorschau-Modus testen',
     actBtn: 'Jetzt aktivieren (CHF 49.00) →',
     guideTitle: 'Vorbereitungs-Wegweiser (Dein fixer 8-Schritte-Ablauf)',
     guideSub: 'Arbeite diese 8 Punkte vor dem Interview der Reihe nach ab – so hast du für jede klassische Frage sofort die perfekte Antwort bereit:',
@@ -1171,6 +1174,9 @@ const PAGE_I18N = {
   us: {
     navFeat: 'Features', navMob: 'Mobile App', navGuide: 'Prep Guide', navAgb: 'Terms & Info',
     prevBar: 'Preview Mode (Free Download) · Explore all features – editing unlocks upon activation.',
+    prevUnlocked: '✓ Full version activated – all inputs, file uploads & live audio are now unlocked!',
+    prevStarted: 'Free preview started ({platform}) · Explore all features – click «Activate now» on the right to unlock.',
+    relockBtn: 'Test preview mode',
     actBtn: 'Activate now ($59.00) →',
     guideTitle: 'Preparation Guide (Your 8-Step Interview Roadmap)',
     guideSub: 'Complete these 8 steps before your interview so every classic question has a clear, confident answer ready:',
@@ -1189,6 +1195,9 @@ const PAGE_I18N = {
   fr: {
     navFeat: 'Fonctions', navMob: 'App Mobile', navGuide: 'Guide', navAgb: 'CGV & Info',
     prevBar: 'Mode Aperçu (Téléchargement gratuit) · Découvrez toutes les fonctions – saisie débloquée après activation.',
+    prevUnlocked: '✓ Version complète activée – toutes les saisies, fichiers et audio en direct sont débloqués !',
+    prevStarted: 'Aperçu gratuit lancé ({platform}) · Découvrez toutes les fonctions – cliquez sur «Activer maintenant» pour débloquer.',
+    relockBtn: 'Tester le mode aperçu',
     actBtn: 'Activer maintenant (€ 54.00) →',
     guideTitle: 'Guide de préparation (Votre parcours en 8 étapes)',
     guideSub: 'Préparez ces 8 points avant l’entretien pour avoir une réponse claire et assurée à chaque question classique :',
@@ -1207,6 +1216,9 @@ const PAGE_I18N = {
   it: {
     navFeat: 'Funzioni', navMob: 'App Mobile', navGuide: 'Guida', navAgb: 'Termini & Info',
     prevBar: 'Modalità Anteprima (Download gratuito) · Esplora tutte le funzioni – modifica sbloccata dopo attivazione.',
+    prevUnlocked: '✓ Versione completa attivata – tutti gli inserimenti, file e audio live sono ora sbloccati!',
+    prevStarted: 'Anteprima gratuita avviata ({platform}) · Esplora tutte le funzioni – clicca su «Attiva ora» per sbloccare.',
+    relockBtn: 'Prova modalità anteprima',
     actBtn: 'Attiva ora (€ 54.00) →',
     guideTitle: 'Guida alla preparazione (Percorso fisso in 8 passi)',
     guideSub: 'Completa questi 8 punti prima del colloquio per avere sempre pronta una risposta sicura a ogni domanda:',
@@ -1225,6 +1237,9 @@ const PAGE_I18N = {
   es: {
     navFeat: 'Funciones', navMob: 'App Móvil', navGuide: 'Guía', navAgb: 'Términos e Info',
     prevBar: 'Modo Vista Previa (Descarga gratuita) · Explora todas las funciones – edición disponible tras activar.',
+    prevUnlocked: '✓ Versión completa activada – todas las entradas, archivos y audio en vivo ya están desbloqueados.',
+    prevStarted: 'Vista previa gratuita iniciada ({platform}) · Explora todas las funciones – haz clic en «Activar ahora» para desbloquear.',
+    relockBtn: 'Probar modo vista previa',
     actBtn: 'Activar ahora (€ 54.00) →',
     guideTitle: 'Guía de preparación (Tu ruta fija de 8 pasos)',
     guideSub: 'Completa estos 8 puntos antes de la entrevista para tener siempre lista una respuesta segura:',
@@ -1248,8 +1263,9 @@ function applyPageI18n(key) {
   setTxt('nav-mob', p.navMob);
   setTxt('nav-guide', p.navGuide);
   setTxt('nav-agb', p.navAgb);
-  setTxt('preview-bar-txt', p.prevBar);
+  setTxt('preview-bar-txt', (typeof APP_ACTIVATED !== 'undefined' && APP_ACTIVATED) ? p.prevUnlocked : p.prevBar);
   setTxt('btn-activate-now', p.actBtn);
+  setTxt('btn-relock', p.relockBtn);
   setTxt('guide-title', p.guideTitle);
   setTxt('guide-sub', p.guideSub);
   setTxt('guide-step1-btn', p.step1Btn);
@@ -2163,9 +2179,12 @@ function setAppActivated(state) {
   const btnRelock = document.getElementById('btn-relock');
   if (bar) bar.classList.toggle('unlocked', state);
   if (txt) {
+    const p = (typeof PAGE_I18N !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && PAGE_I18N[CURRENT_CULTURE])
+      ? PAGE_I18N[CURRENT_CULTURE]
+      : (typeof PAGE_I18N !== 'undefined' ? PAGE_I18N.dach : null);
     txt.textContent = state
-      ? '✓ Vollversion aktiviert – alle Eingaben, Datei-Uploads & Live-Audio sind jetzt freigeschaltet!'
-      : '🔒 Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.';
+      ? (p ? p.prevUnlocked : '✓ Vollversion aktiviert – alle Eingaben, Datei-Uploads & Live-Audio sind jetzt freigeschaltet!')
+      : (p ? p.prevBar : 'Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.');
   }
   if (btnAct) btnAct.style.display = state ? 'none' : 'inline-block';
   if (btnRelock) btnRelock.style.display = state ? 'inline-block' : 'none';
@@ -2182,7 +2201,12 @@ function startFreeDownload(platformLabel) {
   showTab('t6');
   const txt = document.getElementById('preview-bar-txt');
   if (txt) {
-    txt.textContent = 'Gratis-Vorschau gestartet (' + platformLabel + ') · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
+    const p = (typeof PAGE_I18N !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && PAGE_I18N[CURRENT_CULTURE])
+      ? PAGE_I18N[CURRENT_CULTURE]
+      : (typeof PAGE_I18N !== 'undefined' ? PAGE_I18N.dach : null);
+    txt.textContent = p && p.prevStarted
+      ? p.prevStarted.replace('{platform}', platformLabel)
+      : 'Gratis-Vorschau gestartet (' + platformLabel + ') · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
   }
 }
 
@@ -2191,7 +2215,8 @@ document.addEventListener('click', function(e) {
   if (APP_ACTIVATED) return;
   const panel = e.target.closest('.panel');
   if (!panel || panel.id === 'panel-t1') return;
-  if (e.target.matches('textarea, input, .inp') || e.target.closest('.btn-red') || (e.target.closest('button') && (e.target.textContent.includes('hochladen') || e.target.textContent.includes('speichern') || e.target.textContent.includes('hinzufügen') || e.target.textContent.includes('übernehmen')))) {
+  const btn = e.target.closest('button');
+  if (e.target.matches('textarea, input, .inp') || e.target.closest('.btn-red') || (btn && btn.hasAttribute('data-requires-license'))) {
     e.preventDefault();
     e.stopPropagation();
     openPayModal('Vollversion aktivieren – danach sind alle Eingaben sofort frei', false);
