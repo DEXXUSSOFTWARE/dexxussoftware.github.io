@@ -1,0 +1,96 @@
+========================================================================
+SALES & SUPPORT OPTIMIZER – STORE-UPLOAD-TEXTE (CHROME & EDGE · 5 SPRACHEN)
+========================================================================
+ZIP-Datei zum Hochladen:
+  SALES_SUPPORT_OPTIMIZER_PC_Extension_v1.0.1.zip
+
+Kategorie: Productivity (Produktivität)
+Website / Support: https://www.dexxus.ch/sales-support-optimizer.html
+Support-E-Mail: info@avotec.ch
+Datenschutz: https://www.dexxus.ch/datenschutz.html
+AGB: https://www.dexxus.ch/agb.html
+
+Berechtigungs-Begründung (Chrome Web Store / Edge Add-ons):
+- sidePanel: Opens the Sales & Support Optimizer side panel next to video calls (Teams, Zoom, Meet).
+- storage: Stores user-uploaded guides, cheat sheets, and client questions 100% locally in the browser.
+- host_permissions (https://license.dexxus.ch/*): Validates the user's one-time license key.
+- Single purpose: Local AI side-panel assistant for sales calls and customer support.
+
+------------------------------------------------------------------------
+1. DEUTSCH (de)
+------------------------------------------------------------------------
+Name: SALES & SUPPORT OPTIMIZER
+Kurzbeschreibung:
+Souverän im Kundengespräch und Support – 100 % lokaler KI-Assistent mit Unterlagen-Upload & Kundenfragen-Cockpit.
+Beschreibung:
+Laden Sie Leitfäden, Preislisten oder Support-Handbücher hoch. Im Live-Call zeigt Ihnen die lokale KI blitzschnell die passende Antwort – 100 % lokal auf Ihrem PC, ohne US-Cloud und als fairer Einmalkauf ohne Abo (Basis bis 50 Seiten: CHF 180.– / EUR 180.–; Pro 200 Seiten +95.–; Business 800 Seiten +198.–; Team-3-Paket für 3 User × je bis 2'500 Seiten: CHF 590.–).
+- Neutraler Unterlagen-Upload (PDF, DOCX, TXT) & sichtbarer Seitenzähler
+- Eigener Reiter «Fragen an Kunden» zum Abhaken im Gespräch
+- Hotkeys (Alt+P, Alt+Q, Alt+1–3, Esc) & Suchfeld-Reset
+- Bildschirmteilen-Schutz & 5 Sprachen (DE, EN, FR, IT, ES)
+
+System- & Hardware-Voraussetzungen (Version 1.x):
+- PC/Mac: Windows 10 oder Windows 11 (64-Bit), macOS 11 (Big Sur) bis macOS 15 (Sequoia, Apple Silicon & Intel) mit Google Chrome oder Microsoft Edge ab Version 114.
+- Mobile: Apple iOS 14+ (Safari) & Android 9+ (Chrome/Edge).
+- Hardware: Handelsüblicher Büro-PC/Mac ab 4 GB RAM, mind. 50 MB freier Speicher, keine Admin-Rechte erforderlich.
+- Hinweis: Einmalkauf gilt für die erworbene Hauptversion (v1.x) gemäss AGB auf www.dexxus.ch/agb.html. Website: www.dexxus.ch
+
+------------------------------------------------------------------------
+2. ENGLISH (en)
+------------------------------------------------------------------------
+Name: SALES & SUPPORT OPTIMIZER
+Short description:
+Confident in every client call and support session — 100% private on-device AI side panel with materials & client questions.
+Description:
+Upload your sales playbooks, price lists, or support manuals. During live calls, the on-device AI displays the exact answer instantly—100% private and local, with zero cloud uploads and a one-time purchase with no subscription (Starter up to 50 pages: USD 189; Pro 200 pages +99; Business 800 pages +209; Team-3 Pack for 3 users × 2,500 pages each: USD 620).
+
+System & Hardware Requirements (Version 1.x):
+- Desktop: Windows 10/11 (64-bit) or macOS 11–15 (Apple Silicon & Intel) with Google Chrome or Microsoft Edge v114+.
+- Mobile: Apple iOS 14+ (Safari) & Android 9+ (Chrome/Edge).
+- Hardware: Standard PC/Mac with 4 GB RAM minimum, 50 MB free disk space, no admin rights required.
+- Note: One-time license covers the purchased major version (v1.x) per terms at www.dexxus.ch/agb.html. Website: www.dexxus.ch
+
+------------------------------------------------------------------------
+3. FRANÇAIS (fr)
+------------------------------------------------------------------------
+Name: SALES & SUPPORT OPTIMIZER
+Description courte:
+Maîtrisez chaque entretien client et appel de support – assistant IA 100 % local avec documents & questions client.
+Description:
+Importez vos argumentaires, tarifs ou manuels techniques. En direct, l’IA locale affiche instantanément la réponse exacte — sans cloud externe et en achat unique sans abonnement (Base 50 pages : CHF/EUR 180.– ; Pro 200 p. +95.– ; Business 800 p. +198.– ; Pack Équipe 3 utilisateurs × 2'500 p. : 590.–).
+
+Configuration système & matérielle (Version 1.x) :
+- Ordinateur : Windows 10/11 (64 bits) ou macOS 11–15 (Apple Silicon & Intel) avec Chrome ou Edge v114+.
+- Mobile : Apple iOS 14+ (Safari) & Android 9+ (Chrome/Edge).
+- Matériel : PC/Mac standard dès 4 Go RAM, 50 Mo libres, sans droits administrateur.
+- Licence valable pour la version majeure acquise (v1.x) selon CGV sur www.dexxus.ch/agb.html. Site : www.dexxus.ch
+
+------------------------------------------------------------------------
+4. ITALIANO (it)
+------------------------------------------------------------------------
+Name: SALES & SUPPORT OPTIMIZER
+Descrizione breve:
+Sicurezza assoluta in ogni trattativa e chiamata di supporto – assistente IA 100 % locale con documenti e domande cliente.
+Description:
+Carica listini, guide commerciali o manuali tecnici in pochi secondi. Durante la chiamata, l’IA locale mostra subito la risposta esatta: 100 % sul tuo dispositivo, senza cloud e con acquisto unico senza abbonamento (Base 50 pagine: CHF/EUR 180.–; Pro 200 p. +95.–; Business 800 p. +198.–; Pack Team 3 utenti × 2'500 p.: 590.–).
+
+Requisiti di sistema e hardware (Versione 1.x):
+- Desktop: Windows 10/11 (64 bit) o macOS 11–15 (Apple Silicon e Intel) con Chrome o Edge v114+.
+- Mobile: Apple iOS 14+ (Safari) e Android 9+ (Chrome/Edge).
+- Hardware: PC/Mac standard da 4 GB RAM, 50 MB liberi, senza diritti di amministratore.
+- Licenza valida per la versione principale acquistata (v1.x) secondo CGV su www.dexxus.ch/agb.html. Sito: www.dexxus.ch
+
+------------------------------------------------------------------------
+5. ESPAÑOL (es)
+------------------------------------------------------------------------
+Name: SALES & SUPPORT OPTIMIZER
+Descripción breve:
+Seguridad total en cada llamada con clientes y soporte – asistente IA 100 % local con documentos y preguntas al cliente.
+Descripción:
+Sube tus guiones, listas de precios o manuales de soporte en segundos. En plena llamada, la IA local te muestra al instante la respuesta exacta: sin subir datos a la nube y con pago único sin suscripciones (Base 50 pág.: EUR 180.–; Pro 200 p. +95.–; Business 800 p. +198.–; Pack Equipo 3 usuarios × 2.500 p.: 590.–).
+
+Requisitos de sistema y hardware (Versión 1.x):
+- PC/Mac: Windows 10/11 (64 bits) o macOS 11–15 (Apple Silicon e Intel) con Chrome o Edge v114+.
+- Móvil: Apple iOS 14+ (Safari) y Android 9+ (Chrome/Edge).
+- Hardware: PC/Mac estándar desde 4 GB RAM, 50 MB libres, sin permisos de administrador.
+- Licencia válida para la versión principal adquirida (v1.x) según condiciones en www.dexxus.ch/agb.html. Web: www.dexxus.ch
