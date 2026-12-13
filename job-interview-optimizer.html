@@ -869,13 +869,13 @@
           <div class="q-cat-list" id="qcat-list"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input class="inp" id="new-q-inp" style="flex:1;min-width:220px" placeholder="Eigene Frage an die Firma eingeben (z. B. Wie läuft die Einarbeitung ab?)..." />
-            <button class="btn-sec" onclick="addCustomQuestion()">+ Frage hinzufügen</button>
+            <button class="btn-sec" data-requires-license="1" onclick="addCustomQuestion()">+ Frage hinzufügen</button>
           </div>
         </div>
 
         <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <span style="font-size:12.5px;color:#64748b">Tipp: Jeder ausgefüllte Punkt wird sofort mit grünem <b>✓</b> in der Live-Seitenleiste angezeigt und von der KI für deine Antworten mitgenutzt.</span>
-          <button class="btn-orange-pay" style="padding:12px 24px;font-size:15px" onclick="saveWegweiserAndGo()">In Seitenleiste übernehmen &amp; Live-Checkliste öffnen →</button>
+          <button class="btn-orange-pay" data-requires-license="1" style="padding:12px 24px;font-size:15px" onclick="saveWegweiserAndGo()">In Seitenleiste übernehmen &amp; Live-Checkliste öffnen →</button>
         </div>
       </div>
     </div>
@@ -887,7 +887,7 @@
         <!-- Sidebar: Vorstellung + eigene Ablese-Texte -->
         <div class="side-box">
           <div class="side-title">Meine Ablese-Texte (Anklicken = Gross!)</div>
-          <button class="vorst-btn" onclick="openReader('Meine 60-Sekunden-Vorstellung', SIDE_NOTES[0].text)">
+          <button class="vorst-btn" onclick="openReader(typeof JIO_T==='function'?JIO_T('vorstReaderTitle'):'Meine 60-Sekunden-Vorstellung', SIDE_NOTES[0].text)">
             <span>★ Vorstellung ablesen</span><span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 7px;border-radius:6px">GROSS</span>
           </button>
           <button class="btn-side-q" id="btn-side-questions" onclick="showQuestionsInMain()">? Meine Fragen an die Firma (4)</button>
@@ -938,7 +938,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <h3 style="margin:0;color:#4c1d95">Hochgeladene Dateien (Liste)</h3>
-            <button class="btn-vio" style="padding:8px 13px;font-size:12.5px" onclick="addDemoFile()">+ Neue Datei hochladen</button>
+            <button class="btn-vio" data-requires-license="1" style="padding:8px 13px;font-size:12.5px" onclick="addDemoFile()">+ Neue Datei hochladen</button>
           </div>
           <p style="font-size:12.5px;color:#64748b;margin-top:0">Lebenslauf, Stelleninserat, Arbeitszeugnisse oder eigene TXT-Dateien – jederzeit hinzufügen oder mit 1 Klick löschen:</p>
           <div id="file-list"></div>
@@ -952,7 +952,7 @@
           <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Ablese-Text:</label>
           <textarea id="new-text" rows="5" placeholder="Hier deinen Text direkt eintippen..."></textarea>
           <div style="margin-top:10px;display:flex;gap:10px">
-            <button class="btn-gold" onclick="saveDirectNote()">In Seitenleiste speichern &amp; ansehen</button>
+            <button class="btn-gold" data-requires-license="1" onclick="saveDirectNote()">In Seitenleiste speichern &amp; ansehen</button>
           </div>
         </div>
       </div>
@@ -1016,6 +1016,7 @@
     </div>
   </div>
 
+<script src="job-interview-optimizer-i18n.js"></script>
 <script>
 const CULTURES = {
   dach: {
@@ -1025,7 +1026,7 @@ const CULTURES = {
     urgency: 'Du hast beim Interview nur eine Chance – nutze sie jetzt!',
     oldprice: 'CHF 69.00', nowprice: 'CHF 49.00', save: '-29 %',
     buyline: 'JETZT sofort KAUFEN UND JOB BEKOMMEN!',
-    validnote: 'Kauf gültig für Nutzung Mobile und PC',
+    validnote: 'Kauf gültig für Nutzung Mobile und PC · inkl. MwSt.',
     cta: 'Jetzt nur CHF 49.–',
     badge: '✓ JOB ERHALTEN!'
   },
@@ -1153,6 +1154,9 @@ const PAGE_I18N = {
   dach: {
     navFeat: 'Funktionen', navMob: 'Mobile-App', navGuide: 'Wegweiser', navAgb: 'AGB & Info',
     prevBar: 'Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.',
+    prevUnlocked: '✓ Vollversion aktiviert – alle Eingaben, Datei-Uploads & Live-Audio sind jetzt freigeschaltet!',
+    prevStarted: 'Gratis-Vorschau gestartet ({platform}) · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.',
+    relockBtn: 'Vorschau-Modus testen',
     actBtn: 'Jetzt aktivieren (CHF 49.00) →',
     guideTitle: 'Vorbereitungs-Wegweiser (Dein fixer 8-Schritte-Ablauf)',
     guideSub: 'Arbeite diese 8 Punkte vor dem Interview der Reihe nach ab – so hast du für jede klassische Frage sofort die perfekte Antwort bereit:',
@@ -1171,6 +1175,9 @@ const PAGE_I18N = {
   us: {
     navFeat: 'Features', navMob: 'Mobile App', navGuide: 'Prep Guide', navAgb: 'Terms & Info',
     prevBar: 'Preview Mode (Free Download) · Explore all features – editing unlocks upon activation.',
+    prevUnlocked: '✓ Full version activated – all inputs, file uploads & live audio are now unlocked!',
+    prevStarted: 'Free preview started ({platform}) · Explore all features – click «Activate now» on the right to unlock.',
+    relockBtn: 'Test preview mode',
     actBtn: 'Activate now ($59.00) →',
     guideTitle: 'Preparation Guide (Your 8-Step Interview Roadmap)',
     guideSub: 'Complete these 8 steps before your interview so every classic question has a clear, confident answer ready:',
@@ -1189,6 +1196,9 @@ const PAGE_I18N = {
   fr: {
     navFeat: 'Fonctions', navMob: 'App Mobile', navGuide: 'Guide', navAgb: 'CGV & Info',
     prevBar: 'Mode Aperçu (Téléchargement gratuit) · Découvrez toutes les fonctions – saisie débloquée après activation.',
+    prevUnlocked: '✓ Version complète activée – toutes les saisies, fichiers et audio en direct sont débloqués !',
+    prevStarted: 'Aperçu gratuit lancé ({platform}) · Découvrez toutes les fonctions – cliquez sur «Activer maintenant» pour débloquer.',
+    relockBtn: 'Tester le mode aperçu',
     actBtn: 'Activer maintenant (€ 54.00) →',
     guideTitle: 'Guide de préparation (Votre parcours en 8 étapes)',
     guideSub: 'Préparez ces 8 points avant l’entretien pour avoir une réponse claire et assurée à chaque question classique :',
@@ -1207,6 +1217,9 @@ const PAGE_I18N = {
   it: {
     navFeat: 'Funzioni', navMob: 'App Mobile', navGuide: 'Guida', navAgb: 'Termini & Info',
     prevBar: 'Modalità Anteprima (Download gratuito) · Esplora tutte le funzioni – modifica sbloccata dopo attivazione.',
+    prevUnlocked: '✓ Versione completa attivata – tutti gli inserimenti, file e audio live sono ora sbloccati!',
+    prevStarted: 'Anteprima gratuita avviata ({platform}) · Esplora tutte le funzioni – clicca su «Attiva ora» per sbloccare.',
+    relockBtn: 'Prova modalità anteprima',
     actBtn: 'Attiva ora (€ 54.00) →',
     guideTitle: 'Guida alla preparazione (Percorso fisso in 8 passi)',
     guideSub: 'Completa questi 8 punti prima del colloquio per avere sempre pronta una risposta sicura a ogni domanda:',
@@ -1225,6 +1238,9 @@ const PAGE_I18N = {
   es: {
     navFeat: 'Funciones', navMob: 'App Móvil', navGuide: 'Guía', navAgb: 'Términos e Info',
     prevBar: 'Modo Vista Previa (Descarga gratuita) · Explora todas las funciones – edición disponible tras activar.',
+    prevUnlocked: '✓ Versión completa activada – todas las entradas, archivos y audio en vivo ya están desbloqueados.',
+    prevStarted: 'Vista previa gratuita iniciada ({platform}) · Explora todas las funciones – haz clic en «Activar ahora» para desbloquear.',
+    relockBtn: 'Probar modo vista previa',
     actBtn: 'Activar ahora (€ 54.00) →',
     guideTitle: 'Guía de preparación (Tu ruta fija de 8 pasos)',
     guideSub: 'Completa estos 8 puntos antes de la entrevista para tener siempre lista una respuesta segura:',
@@ -1248,8 +1264,9 @@ function applyPageI18n(key) {
   setTxt('nav-mob', p.navMob);
   setTxt('nav-guide', p.navGuide);
   setTxt('nav-agb', p.navAgb);
-  setTxt('preview-bar-txt', p.prevBar);
+  setTxt('preview-bar-txt', (typeof APP_ACTIVATED !== 'undefined' && APP_ACTIVATED) ? p.prevUnlocked : p.prevBar);
   setTxt('btn-activate-now', p.actBtn);
+  setTxt('btn-relock', p.relockBtn);
   setTxt('guide-title', p.guideTitle);
   setTxt('guide-sub', p.guideSub);
   setTxt('guide-step1-btn', p.step1Btn);
@@ -1261,6 +1278,7 @@ function applyPageI18n(key) {
     if (st) st.textContent = p.steps[i][0];
     if (sp) sp.textContent = p.steps[i][1];
   });
+  if (typeof window.applyFullI18n === 'function') window.applyFullI18n(key);
 }
 
 function setCulture(key, btn) {
@@ -1377,20 +1395,23 @@ function renderWegweiser() {
   const pct = Math.round((doneCount / WEGWEISER.length) * 100);
   const pt = document.getElementById('ww-prog-text');
   const pf = document.getElementById('ww-prog-fill');
-  if (pt) pt.textContent = doneCount + ' / ' + WEGWEISER.length + ' fertig';
+  if (pt) pt.textContent = doneCount + ' / ' + WEGWEISER.length + ' ' + JIO_T('wwDoneSuffix');
   if (pf) pf.style.width = pct + '%';
 
   const grid = document.getElementById('ww-form-grid');
   if (grid) {
+    const okTxt = JIO_T('wwStatusOk');
+    const openTxt = JIO_T('wwStatusOpen');
+    const phTxt = JIO_T('wwPlaceholder');
     grid.innerHTML = WEGWEISER.map((w, idx) => {
       const done = w.val.trim().length > 0;
       return `<div class="ww-card ${done ? 'done' : ''}">
         <div class="ww-card-top">
           <div class="ww-step-title">${w.title}</div>
-          <span class="ww-status ${done ? 'ok' : 'open'}">${done ? '✓ Ausgefüllt' : '○ Offen'}</span>
+          <span class="ww-status ${done ? 'ok' : 'open'}">${done ? okTxt : openTxt}</span>
         </div>
         <div class="ww-hint">${w.hint}</div>
-        <textarea rows="3" placeholder="Hier kurz eintragen..." oninput="WEGWEISER[${idx}].val=this.value;updateWegweiserStatus()">${w.val}</textarea>
+        <textarea rows="3" placeholder="${phTxt}" oninput="WEGWEISER[${idx}].val=this.value;updateWegweiserStatus()">${w.val}</textarea>
       </div>`;
     }).join('');
   }
@@ -1402,15 +1423,17 @@ function updateWegweiserStatus() {
   const pct = Math.round((doneCount / WEGWEISER.length) * 100);
   const pt = document.getElementById('ww-prog-text');
   const pf = document.getElementById('ww-prog-fill');
-  if (pt) pt.textContent = doneCount + ' / ' + WEGWEISER.length + ' fertig';
+  if (pt) pt.textContent = doneCount + ' / ' + WEGWEISER.length + ' ' + JIO_T('wwDoneSuffix');
   if (pf) pf.style.width = pct + '%';
+  const okTxt = JIO_T('wwStatusOk');
+  const openTxt = JIO_T('wwStatusOpen');
   document.querySelectorAll('#ww-form-grid .ww-card').forEach((card, idx) => {
     const done = WEGWEISER[idx].val.trim().length > 0;
     card.classList.toggle('done', done);
     const st = card.querySelector('.ww-status');
     if (st) {
       st.className = 'ww-status ' + (done ? 'ok' : 'open');
-      st.textContent = done ? '✓ Ausgefüllt' : '○ Offen';
+      st.textContent = done ? okTxt : openTxt;
     }
   });
   renderSideChecklist();
@@ -1422,6 +1445,8 @@ function renderSideChecklist() {
   if (badge) badge.textContent = doneCount + '/' + WEGWEISER.length + ' ✓';
   const box = document.getElementById('side-checklist');
   if (!box) return;
+  const activeTag = JIO_T('chkActiveTag');
+  const openHint = JIO_T('chkOpenHint');
   box.innerHTML = WEGWEISER.map((w, idx) => {
     const done = w.val.trim().length > 0;
     const action = done
@@ -1431,8 +1456,8 @@ function renderSideChecklist() {
     return `<button class="chk-item ${done ? 'done' : ''} ${isHit ? 'active-hit' : ''}" onclick="${action}">
       <span class="chk-dot ${done ? 'ok' : 'open'}">${done ? '✓' : '○'}</span>
       <span class="chk-txt">
-        <strong>${w.title}${isHit ? '<span class="chk-active-tag">★ AKTIV</span>' : ''}</strong>
-        <span>${done ? w.val : 'Noch offen – klicken zum Ausfüllen'}</span>
+        <strong>${w.title}${isHit ? '<span class="chk-active-tag">' + activeTag + '</span>' : ''}</strong>
+        <span>${done ? w.val : openHint}</span>
       </span>
     </button>`;
   }).join('');
@@ -1452,30 +1477,27 @@ function renderSideNotes() {
 }
 
 function renderFiles() {
+  const delTxt = JIO_T('filesDeleteBtn');
+  const emptyTxt = JIO_T('filesEmpty');
   document.getElementById('file-list').innerHTML = FILES.map((f, i) =>
     `<div class="file-row">
       <div><strong>${f.name}</strong><div style="font-size:11.5px;color:#64748b">${f.meta}</div></div>
-      <button class="btn-red" onclick="FILES.splice(${i},1);renderFiles()">Löschen</button>
+      <button class="btn-red" onclick="FILES.splice(${i},1);renderFiles()">${delTxt}</button>
     </div>`
-  ).join('') || '<div style="color:#64748b;font-size:13px">Keine Dateien hochgeladen.</div>';
+  ).join('') || '<div style="color:#64748b;font-size:13px">' + emptyTxt + '</div>';
 }
 
 function addDemoFile() {
-  FILES.push({ name: 'Arbeitszeugnis_' + (FILES.length + 1) + '.pdf', meta: 'PDF · 1 Seite · neu hochgeladen' });
+  FILES.push({ name: JIO_T('filesDemoPrefix') + (FILES.length + 1) + '.pdf', meta: JIO_T('filesDemoMeta') });
   renderFiles();
 }
 
 function saveDirectNote() {
   const t = document.getElementById('new-title').value.trim();
   const body = document.getElementById('new-text').value.trim();
-  if (!t || !body) { alert('Bitte Titel und Text eingeben!'); return; }
+  if (!t || !body) { alert(JIO_T('noteAlertEmpty')); return; }
   SIDE_NOTES.push({ title: t, text: body });
-  applyTodTitle();
-  updateDeadline();
-renderWegweiser();
-renderQuestionCatalog();
-setAppActivated(false);
-renderSideNotes();
+  renderSideNotes();
   document.getElementById('new-title').value = '';
   document.getElementById('new-text').value = '';
   showTab('t2');
@@ -1484,7 +1506,7 @@ renderSideNotes();
 
 let rmSize = 24;
 function openReader(title, text) {
-  document.getElementById('rm-title').textContent = 'ABLESE-FENSTER (GROSS) · ' + title;
+  document.getElementById('rm-title').textContent = JIO_T('rmPrefix') + title;
   document.getElementById('rm-body').textContent = text;
   document.getElementById('rm-body').style.fontSize = rmSize + 'px';
   document.getElementById('reader-modal').classList.add('open');
@@ -1519,7 +1541,7 @@ function renderQuestionCatalog() {
   }
   const cnt = MY_QUESTIONS.filter(q => q.active).length;
   const b = document.getElementById('btn-side-questions');
-  if (b) b.textContent = '? Meine Fragen an die Firma (' + cnt + ')';
+  if (b) b.textContent = JIO_T('sideQPrefix') + ' (' + cnt + ')';
 }
 
 function addCustomQuestion() {
@@ -1538,16 +1560,16 @@ function showQuestionsInMain(heardText) {
   const heard = document.getElementById('live-q');
   const selected = MY_QUESTIONS.map((q, idx) => ({ ...q, idx })).filter(q => q.active);
   if (heard && heardText) {
-    heard.innerHTML = '<b>Interviewer (Audio erkannt):</b> «' + heardText + '»';
+    heard.innerHTML = '<b>' + JIO_T('heardPrefix') + '</b> «' + heardText + '»';
   }
   if (ans) {
-    ans.innerHTML = '<div style="font-size:15px;margin-bottom:6px"><b>Deine Rückfragen an die Firma</b> <span class="source-pill">★ Fragenkatalog (1 Klick = abhaken)</span></div>' +
+    ans.innerHTML = '<div style="font-size:15px;margin-bottom:6px"><b>' + JIO_T('qMainTitle') + '</b> <span class="source-pill">' + JIO_T('qMainPill') + '</span></div>' +
       (selected.length ? selected.map((q, n) => `
         <div class="live-q-item ${q.asked ? 'asked' : ''}" onclick="MY_QUESTIONS[${q.idx}].asked=!MY_QUESTIONS[${q.idx}].asked;showQuestionsInMain()">
           <input type="checkbox" ${q.asked ? 'checked' : ''} onclick="event.stopPropagation();MY_QUESTIONS[${q.idx}].asked=this.checked;showQuestionsInMain()" style="margin-top:4px;accent-color:#059669" />
           <span><b>${n+1}.</b> ${q.text}</span>
         </div>
-      `).join('') : '<div style="font-size:14px;color:#64748b">Noch keine Fragen angekreuzt – wähle welche unter Reiter 2 aus.</div>');
+      `).join('') : '<div style="font-size:14px;color:#64748b">' + JIO_T('qMainEmpty') + '</div>');
   }
 }
 
@@ -1555,37 +1577,37 @@ function simulateInterviewer(question) {
   const qLow = question.toLowerCase();
   const ans = document.getElementById('live-ans');
   const heard = document.getElementById('live-q');
-  if (heard) heard.innerHTML = '<b>Interviewer (Audio erkannt):</b> «' + question + '»';
+  if (heard) heard.innerHTML = '<b>' + JIO_T('heardPrefix') + '</b> «' + question + '»';
 
-  if (qLow.includes('fragen an uns') || qLow.includes('noch fragen') || qLow.includes('rückfragen')) {
+  if (/fragen an uns|noch fragen|rückfragen|questions for us|any questions|des questions|domande per noi|preguntas para nosotros/.test(qLow)) {
     showQuestionsInMain(question);
     return;
   }
 
   let matchId = null;
-  if (qLow.includes('10 jahr') || qLow.includes('5 jahr') || qLow.includes('zukunft') || qLow.includes('ziel') || qLow.includes('wo sehen sie sich')) matchId = 'ziele';
-  else if (qLow.includes('firma') || qLow.includes('unternehmen') || qLow.includes('über uns')) matchId = 'firma';
-  else if (qLow.includes('von sich') || qLow.includes('vorstell') || qLow.includes('werdegang')) matchId = 'vorstellung';
-  else if (qLow.includes('lohn') || qLow.includes('gehalt') || qLow.includes('salär')) matchId = 'lohn';
-  else if (qLow.includes('stelle') || qLow.includes('aufgaben')) matchId = 'stelle';
-  else if (qLow.includes('schwäch') || qLow.includes('schwaech') || qLow.includes('fehler')) matchId = 'schwaechen';
-  else if (qLow.includes('stärk') || qLow.includes('staerk') || qLow.includes('erfolg')) matchId = 'staerken';
-  else if (qLow.includes('lebenslauf')) matchId = 'cv';
+  if (/10 jahr|5 jahr|zukunft|ziel|wo sehen sie sich|10 years|5 years|see yourself|10 ans|5 ans|10 anni|5 anni|10 años|5 años|donde te ves|dónde te ves|dove si vede|où vous voyez/.test(qLow)) matchId = 'ziele';
+  else if (/firma|unternehmen|über uns|company|entreprise|azienda|empresa/.test(qLow)) matchId = 'firma';
+  else if (/von sich|vorstell|werdegang|about yourself|parlez-moi|parli.*di lei|háblame.*de ti|hablame.*de ti/.test(qLow)) matchId = 'vorstellung';
+  else if (/lohn|gehalt|salär|salary|salaire|stipendio|salario/.test(qLow)) matchId = 'lohn';
+  else if (/stelle|aufgaben|role|responsibilit|poste|ruolo|puesto/.test(qLow)) matchId = 'stelle';
+  else if (/schwäch|schwaech|fehler|weakness|points faibles|punti deboli|debilidad/.test(qLow)) matchId = 'schwaechen';
+  else if (/stärk|staerk|erfolg|strength|points forts|punti di forza|fortaleza/.test(qLow)) matchId = 'staerken';
+  else if (/lebenslauf|resume|\bcv\b|currículum|curriculum/.test(qLow)) matchId = 'cv';
 
   if (matchId) {
     const item = WEGWEISER.find(w => w.id === matchId);
     ACTIVE_WW_ID = matchId;
     renderSideChecklist();
     if (ans && item) {
-      const txt = item.val.trim() || '(Punkt noch leer – kurz unter Reiter 2 ausfüllen!)';
-      ans.innerHTML = '<div style="font-size:13.5px;margin-bottom:6px"><b>Sofort-Treffer aus deinem Wegweiser</b> <span class="source-pill">★ ' + item.title + ' · &lt;0.1 Sek.</span></div><div style="font-size:19px;font-weight:800;line-height:1.42;color:#0f172a">«' + txt + '»</div>';
+      const txt = item.val.trim() || JIO_T('matchEmpty');
+      ans.innerHTML = '<div style="font-size:13.5px;margin-bottom:6px"><b>' + JIO_T('matchHitTitle') + '</b> <span class="source-pill">★ ' + item.title + ' · ' + JIO_T('matchFast') + '</span></div><div style="font-size:19px;font-weight:800;line-height:1.42;color:#0f172a">«' + txt + '»</div>';
       return;
     }
   }
   ACTIVE_WW_ID = null;
   renderSideChecklist();
   if (ans) {
-    ans.innerHTML = '<div style="font-size:13.5px;margin-bottom:6px"><b>KI-Sofort-Antwort (inkl. Lebenslauf &amp; Wegweiser)</b> <span class="source-pill">~0.8 Sek.</span></div><div style="font-size:19px;font-weight:800;line-height:1.42;color:#0f172a">«Vielen Dank für die Frage! Aus meiner 7-jährigen Praxis bringe ich genau diese strukturierte Arbeitsweise mit und kann mein Wissen direkt für Ihre Ziele einsetzen.»</div>';
+    ans.innerHTML = '<div style="font-size:13.5px;margin-bottom:6px"><b>' + JIO_T('aiAnsTitle') + '</b> <span class="source-pill">' + JIO_T('aiAnsTime') + '</span></div><div style="font-size:19px;font-weight:800;line-height:1.42;color:#0f172a">«' + JIO_T('aiAnsFallback') + '»</div>';
   }
 }
 
@@ -1609,15 +1631,8 @@ renderFiles();
 function setMobDemo(mode) {
   const box = document.getElementById('mob-live-box');
   if (!box) return;
-  if (mode === 'ziele') {
-    box.innerHTML = '<div style="font-size:10px;font-weight:900;color:#ea580c;margin-bottom:4px">✓ DEINE VORBEREITETE ANTWORT (ZIELE)</div>«In den nächsten Jahren möchte ich hier zuerst im Alltag voll überzeugen und Verantwortung übernehmen. Langfristig sehe ich mich als verlässliche Schlüsselperson im Team, die Abläufe mitgestaltet.»';
-  } else if (mode === 'firma') {
-    box.innerHTML = '<div style="font-size:10px;font-weight:900;color:#15803d;margin-bottom:4px">✓ DEIN CHECKLISTEN-PUNKT (FIRMA)</div>«Mir gefällt besonders, dass Sie in der Region stark verankert sind, direkten Kundenkontakt leben und gleichzeitig stark in moderne Abläufe investieren.»';
-  } else if (mode === 'vorstellung') {
-    box.innerHTML = '<div style="font-size:10px;font-weight:900;color:#1d4ed8;margin-bottom:4px">👤 MEINE 60-SEK.-VORSTELLUNG</div>«Ich bringe mehrjährige Praxis im direkten Kunden- und Teamalltag mit, arbeite ruhig unter Zeitdruck und freue mich, hier direkt anzupacken.»';
-  } else if (mode === 'fragen') {
-    box.innerHTML = '<div style="font-size:10px;font-weight:900;color:#1d4ed8;margin-bottom:4px">? MEINE FRAGEN AN DIE FIRMA</div>1. Woran merken Sie nach 90 Tagen, dass ich einen richtig guten Job mache?<br>2. Welche 2 Herausforderungen stehen im Team ganz oben?<br>3. Wie sieht die Einarbeitung aus?';
-  }
+  const demos = JIO_T('mobDemos');
+  if (demos && demos[mode]) box.innerHTML = demos[mode];
 }
 (function syncMobDeadline(){
   const d = new Date(); d.setDate(d.getDate() + 1);
@@ -2108,11 +2123,11 @@ async function activateWebLicense() {
   const btn = document.getElementById('pm-lic-btn');
   const key = (inp ? inp.value : '').trim().toUpperCase();
   if (!/^JIO-[A-Z]{2}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
-    if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Bitte gültigen Schlüssel im Format JIO-CH-XXXX-XXXX-XXXX eingeben.'; }
+    if (msg) { msg.style.color = '#dc2626'; msg.textContent = JIO_T('licBadFmt'); }
     return;
   }
   if (btn) btn.disabled = true;
-  if (msg) { msg.style.color = '#475569'; msg.textContent = 'Prüfe Lizenzschlüssel...'; }
+  if (msg) { msg.style.color = '#475569'; msg.textContent = JIO_T('licChecking'); }
   try {
     const res = await fetch(JIO_LICENSE_API + '/api/activate', {
       method: 'POST',
@@ -2128,13 +2143,13 @@ async function activateWebLicense() {
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       localStorage.setItem('jio_web_license_key', key);
-      if (msg) { msg.style.color = '#15803d'; msg.textContent = '✓ Lizenz aktiviert – Vollversion wird freigeschaltet!'; }
+      if (msg) { msg.style.color = '#15803d'; msg.textContent = JIO_T('licOk'); }
       setTimeout(() => { setAppActivated(true); closePayModal(); if (typeof showTab === 'function') showTab('t6'); }, 500);
     } else {
-      if (msg) { msg.style.color = '#dc2626'; msg.textContent = data.message || 'Lizenzschlüssel ungültig oder bereits auf maximaler Geräteanzahl aktiv.'; }
+      if (msg) { msg.style.color = '#dc2626'; msg.textContent = data.message || JIO_T('licInvalid'); }
     }
   } catch (_) {
-    if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Lizenz-Server momentan nicht erreichbar. Bitte erneut versuchen.'; }
+    if (msg) { msg.style.color = '#dc2626'; msg.textContent = JIO_T('licOffline'); }
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -2163,9 +2178,12 @@ function setAppActivated(state) {
   const btnRelock = document.getElementById('btn-relock');
   if (bar) bar.classList.toggle('unlocked', state);
   if (txt) {
+    const p = (typeof PAGE_I18N !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && PAGE_I18N[CURRENT_CULTURE])
+      ? PAGE_I18N[CURRENT_CULTURE]
+      : (typeof PAGE_I18N !== 'undefined' ? PAGE_I18N.dach : null);
     txt.textContent = state
-      ? '✓ Vollversion aktiviert – alle Eingaben, Datei-Uploads & Live-Audio sind jetzt freigeschaltet!'
-      : '🔒 Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.';
+      ? (p ? p.prevUnlocked : '✓ Vollversion aktiviert – alle Eingaben, Datei-Uploads & Live-Audio sind jetzt freigeschaltet!')
+      : (p ? p.prevBar : 'Vorschau-Modus (Gratis-Download) · Alle Funktionen ansehen – Eingaben sind bis zur Aktivierung gesperrt.');
   }
   if (btnAct) btnAct.style.display = state ? 'none' : 'inline-block';
   if (btnRelock) btnRelock.style.display = state ? 'inline-block' : 'none';
@@ -2182,7 +2200,12 @@ function startFreeDownload(platformLabel) {
   showTab('t6');
   const txt = document.getElementById('preview-bar-txt');
   if (txt) {
-    txt.textContent = 'Gratis-Vorschau gestartet (' + platformLabel + ') · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
+    const p = (typeof PAGE_I18N !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && PAGE_I18N[CURRENT_CULTURE])
+      ? PAGE_I18N[CURRENT_CULTURE]
+      : (typeof PAGE_I18N !== 'undefined' ? PAGE_I18N.dach : null);
+    txt.textContent = p && p.prevStarted
+      ? p.prevStarted.replace('{platform}', platformLabel)
+      : 'Gratis-Vorschau gestartet (' + platformLabel + ') · Alle Funktionen ansehen – zum Freischalten rechts auf «Jetzt aktivieren» klicken.';
   }
 }
 
@@ -2191,7 +2214,8 @@ document.addEventListener('click', function(e) {
   if (APP_ACTIVATED) return;
   const panel = e.target.closest('.panel');
   if (!panel || panel.id === 'panel-t1') return;
-  if (e.target.matches('textarea, input, .inp') || e.target.closest('.btn-red') || (e.target.closest('button') && (e.target.textContent.includes('hochladen') || e.target.textContent.includes('speichern') || e.target.textContent.includes('hinzufügen') || e.target.textContent.includes('übernehmen')))) {
+  const btn = e.target.closest('button');
+  if (e.target.matches('textarea, input, .inp') || e.target.closest('.btn-red') || (btn && btn.hasAttribute('data-requires-license'))) {
     e.preventDefault();
     e.stopPropagation();
     openPayModal('Vollversion aktivieren – danach sind alle Eingaben sofort frei', false);
@@ -2201,7 +2225,7 @@ function openPayModal(label, isDownload) {
   const toast = document.getElementById('pay-dl-toast');
   if (toast) {
     toast.style.display = isDownload ? 'flex' : 'none';
-    toast.textContent = '✓ Download gestartet: ' + label;
+    toast.textContent = JIO_T('pmDlPrefix') + label;
   }
   const c = (typeof CULTURES !== 'undefined' && typeof CURRENT_CULTURE !== 'undefined' && CULTURES[CURRENT_CULTURE]) ? CULTURES[CURRENT_CULTURE] : null;
   const cOld = document.getElementById('c-oldprice');
@@ -2225,8 +2249,10 @@ function checkCheckoutHash() {
   const params = new URLSearchParams(window.location.search || '');
   const langParam = (params.get('lang') || '').toLowerCase();
   const cultureMap = { de: 'dach', en: 'us', fr: 'fr', it: 'it', es: 'es' };
-  if (cultureMap[langParam] && typeof setCulture === 'function') {
-    setCulture(cultureMap[langParam], null);
+  const browserLang = (navigator.language || 'de').slice(0, 2).toLowerCase();
+  const targetCulture = cultureMap[langParam] || cultureMap[browserLang] || 'dach';
+  if (typeof setCulture === 'function') {
+    setCulture(targetCulture, null);
   }
   if (window.location.hash === '#checkout') {
     openPayModal('Vollversion (1 PC + 1 Mobile)', false);
