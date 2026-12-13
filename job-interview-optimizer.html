@@ -719,7 +719,7 @@
         <a id="nav-feat" onclick="showTab('t8')">Funktionen</a>
         <a id="nav-mob" onclick="showTab('t7')">Mobile-App</a>
         <a id="nav-guide" onclick="showTab('t6')">Wegweiser</a>
-        <a id="nav-agb" onclick="openJioAgb(event)">AGB &amp; Info</a>
+        <a id="nav-agb" onclick="openJioAgb(event, 'jio-legal')">AGB &amp; Info</a>
         <a class="cust-nav-cta" onclick="openPayModal('Sofort-Aktivierung (Mobile &amp; PC)', false)">Jetzt nur CHF 49.–</a>
         <select id="v5-lang" class="v5-lang-sel" aria-label="Sprache wählen" onchange="setCulture(this.value)"><option value="dach" selected>DE</option><option value="us">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
       </nav>
@@ -1994,7 +1994,7 @@ function updateV2LocalizedPeople(code) {
           </div>
         </div>
 
-        <div class="legal-grid">
+        <div class="legal-grid" id="jio-legal">
           <div class="legal-box" style="background:#f8fafc">
             <h3>Anbieter &amp; Info (Impressum)</h3>
             <p style="margin:0 0 8px;font-size:12.5px;color:#334155;line-height:1.5">
@@ -2033,7 +2033,7 @@ function updateV2LocalizedPeople(code) {
       <div>
         <a onclick="showTab('t8')">Funktionen &amp; Vorteile</a>
         <a onclick="showTab('t7')">Mobile (iOS &amp; Android)</a>
-        <a onclick="showTab('t8')">Impressum &amp; AGB</a>
+        <a onclick="openJioAgb(event, 'jio-legal')">Impressum &amp; AGB</a>
       </div>
     </footer>
 
@@ -2077,11 +2077,11 @@ function updateV2LocalizedPeople(code) {
   </div>
 <script>
 const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
-function openJioAgb(e) {
+function openJioAgb(e, targetId) {
   if (e) e.preventDefault();
   closePayModal();
   if (typeof showTab === 'function') showTab('t8');
-  const el = document.getElementById('jio-agb');
+  const el = document.getElementById(targetId || 'jio-agb');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 const JIO_PAYREXX_PRICING = {
