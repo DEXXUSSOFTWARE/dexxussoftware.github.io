@@ -597,7 +597,7 @@
                   <div style="display:flex;align-items:baseline;justify-content:center;gap:7px;margin-top:5px">
                     <span style="font-size:11.5px;color:#94a3b8;text-decoration:line-through;font-weight:700" id="mp1-old">CHF 240.–</span>
                     <span style="font-size:18.5px;font-weight:900;color:#0f172a" id="mp1-now">CHF 180.–</span>
-                    <span style="background:#dcfce7;color:#15803d;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px">-25 %</span>
+                    <span id="mp1-disc" style="background:#dcfce7;color:#15803d;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px">-25 %</span>
                   </div>
                 </div>
                 <button type="button" class="mob-btn-orange" onclick="openPayModal('base')">
@@ -1200,13 +1200,33 @@ const I18N = {
 
 
 
+let TEST_NOW_OVERRIDE = null;
+function getSwissPricingState() {
+  const now = TEST_NOW_OVERRIDE ? new Date(TEST_NOW_OVERRIDE) : new Date();
+  let wd = '';
+  try {
+    wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', weekday: 'short' }).format(now);
+  } catch (e) {
+    wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][now.getDay()];
+  }
+  return { now, wd, isWeekend: (wd === 'Sat' || wd === 'Sun'), isFriday: (wd === 'Fri') };
+}
 function formatTomorrow(langCode) {
-  const d = new Date(Date.now() + 86400000);
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const yyyy = d.getFullYear();
-  if (langCode === 'en') return mm + '/' + dd + '/' + yyyy;
-  return dd + '.' + mm + '.' + yyyy;
+  const { now } = getSwissPricingState();
+  const d = new Date(now.getTime() + 86400000);
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d);
+    const get = t => (parts.find(p => p.type === t) || {}).value || '';
+    const dd = get('day'), mm = get('month'), yyyy = get('year');
+    if (langCode === 'en') return mm + '/' + dd + '/' + yyyy;
+    return dd + '.' + mm + '.' + yyyy;
+  } catch (e) {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    if (langCode === 'en') return mm + '/' + dd + '/' + yyyy;
+    return dd + '.' + mm + '.' + yyyy;
+  }
 }
 const DEADLINE_PREFIX = {
   de: 'Aktion bis ',
@@ -1215,14 +1235,40 @@ const DEADLINE_PREFIX = {
   it: 'Offerta fino al ',
   es: 'Oferta hasta el '
 };
+const FRI_SAT_PREFIX = {
+  de: 'Aktion bis Sa, ',
+  en: 'Offer ends Sat, ',
+  fr: 'Offre jusqu’au sam. ',
+  it: 'Offerta fino a sab ',
+  es: 'Oferta hasta sáb. '
+};
+const WEEKEND_SUB = {
+  de: 'Normalpreis · 1 PC + 1 Mobile inkl.',
+  en: 'Regular price · 1 PC + 1 Mobile incl.',
+  fr: 'Tarif normal · 1 PC + 1 Mobile inclus',
+  it: 'Prezzo normale · 1 PC + 1 Mobile incl.',
+  es: 'Precio normal · 1 PC + 1 Móvil incl.'
+};
+function getOfferSubLabel(langCode) {
+  const st = getSwissPricingState();
+  if (st.isWeekend) return WEEKEND_SUB[langCode] || WEEKEND_SUB.de;
+  if (st.isFriday) return (FRI_SAT_PREFIX[langCode] || FRI_SAT_PREFIX.de) + formatTomorrow(langCode);
+  return (DEADLINE_PREFIX[langCode] || DEADLINE_PREFIX.de) + formatTomorrow(langCode);
+}
+function getActiveBasePrices() {
+  return getSwissPricingState().isWeekend
+    ? { chf: 240, eur: 240, usd: 250 }
+    : { chf: 180, eur: 180, usd: 189 };
+}
 
 function detectLocaleCurrency(langCode, forcedLocale) {
   const nav = (forcedLocale || navigator.language || 'de-CH').toLowerCase();
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
   const isCH = /-ch$/.test(nav) || nav === 'de-ch' || nav === 'fr-ch' || nav === 'it-ch' || nav === 'rm-ch' || (!forcedLocale && tz === 'Europe/Zurich');
-  if (isCH) return { cur: 'CHF', amt: '180.–', label: 'CHF 180.–' };
-  if (langCode === 'en' || /^en(-|$)/.test(nav)) return { cur: 'USD', amt: '189', label: 'USD 189' };
-  return { cur: 'EUR', amt: '180.–', label: 'EUR 180.–' };
+  const bp = getActiveBasePrices();
+  if (isCH) return { cur: 'CHF', amt: bp.chf + '.–', label: 'CHF ' + bp.chf + '.–' };
+  if (langCode === 'en' || /^en(-|$)/.test(nav)) return { cur: 'USD', amt: String(bp.usd), label: 'USD ' + bp.usd };
+  return { cur: 'EUR', amt: bp.eur + '.–', label: 'EUR ' + bp.eur + '.–' };
 }
 let DETECTED_LOCALE = (navigator.language || 'de-CH');
 
@@ -1334,9 +1380,12 @@ const PAY_PKGS = {
   trans: { chf: 79,  eur: 79,  usd: 85,  inv: "SALES & SUPPORT OPTIMIZER – KI-Live-Übersetzer Upgrade", lbl: { de:'Upgrade: KI-Live-Übersetzer', en:'Upgrade: AI Live Translator', fr:'Extension : Traducteur IA en direct', it:'Upgrade: Traduttore IA Live', es:'Ampliación: Traductor IA en vivo' } },
   pass:  { chf: 69,  eur: 69,  usd: 75,  inv: "SALES & SUPPORT OPTIMIZER – Update- & KI-Pass (1 Jahr)", lbl: { de:'Optional: Update- & KI-Pass (1 Jahr)', en:'Optional: Update & AI Pass (1 year)', fr:'Option : Pass Mises à jour & IA (1 an)', it:'Opzionale: Pass Aggiornamenti & IA (1 anno)', es:'Opcional: Pase Actualizaciones e IA (1 año)' } }
 };
+function getPkgAmt(pkgKey, cur) {
+  const p = pkgKey === 'base' ? getActiveBasePrices() : PAY_PKGS[pkgKey];
+  return cur === 'CHF' ? p.chf : (cur === 'USD' ? p.usd : p.eur);
+}
 function fmtPkgPrice(pkgKey, cInfo) {
-  const p = PAY_PKGS[pkgKey];
-  const amt = cInfo.cur === 'CHF' ? p.chf : (cInfo.cur === 'USD' ? p.usd : p.eur);
+  const amt = getPkgAmt(pkgKey, cInfo.cur);
   return cInfo.cur === 'USD' ? ('USD ' + amt) : (cInfo.cur + ' ' + amt + '.–');
 }
 const PAY_UI = {
@@ -1350,13 +1399,12 @@ function updatePayModalPrice() {
   const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
   const sel = document.getElementById('pm-pkg');
   const pkgKey = (sel && PAY_PKGS[sel.value]) ? sel.value : 'base';
-  const pkg = PAY_PKGS[pkgKey];
-  const amt = cInfo.cur === 'CHF' ? pkg.chf : (cInfo.cur === 'USD' ? pkg.usd : pkg.eur);
+  const amt = getPkgAmt(pkgKey, cInfo.cur);
   const fmt = cInfo.cur === 'USD' ? ('USD ' + amt) : (cInfo.cur + ' ' + amt + '.–');
   const el = document.getElementById('pm-price-now');
   if (el) el.textContent = fmt;
   const dl = document.getElementById('pm-deadline');
-  if (dl) dl.textContent = (DEADLINE_PREFIX[LANG] || DEADLINE_PREFIX.de) + formatTomorrow(LANG);
+  if (dl) dl.textContent = getOfferSubLabel(LANG);
 }
 function renderPayModalTexts() {
   const sel = document.getElementById('pm-pkg');
@@ -1366,7 +1414,7 @@ function renderPayModalTexts() {
     const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
     Object.keys(PAY_PKGS).forEach(k => {
       const p = PAY_PKGS[k];
-      const amt = cInfo.cur === 'CHF' ? p.chf : (cInfo.cur === 'USD' ? p.usd : p.eur);
+      const amt = getPkgAmt(k, cInfo.cur);
       const fmt = cInfo.cur === 'USD' ? ('USD ' + amt) : (cInfo.cur + ' ' + amt + '.–');
       const opt = document.createElement('option');
       opt.value = k;
@@ -1396,7 +1444,7 @@ function goToPayrexx() {
   const sel = document.getElementById('pm-pkg');
   const pkgKey = (sel && PAY_PKGS[sel.value]) ? sel.value : 'base';
   const pkg = PAY_PKGS[pkgKey];
-  const amt = cInfo.cur === 'CHF' ? pkg.chf : (cInfo.cur === 'USD' ? pkg.usd : pkg.eur);
+  const amt = getPkgAmt(pkgKey, cInfo.cur);
   const curCode = cInfo.cur === 'CHF' ? '1' : (cInfo.cur === 'USD' ? '3' : '2');
   const params = {
     invoice_amount: Number(amt).toFixed(2),
@@ -1558,11 +1606,14 @@ function renderAll() {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const html = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
   const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
+  const pState = getSwissPricingState();
   const navPrices = { de: cInfo.label + ' einmalig', en: cInfo.label + ' one-time', fr: cInfo.label + ' unique', it: cInfo.label + ' una tantum', es: cInfo.label + ' pago único' };
-  const ctaPrices = { de: 'Jetzt nur ' + cInfo.label, en: 'Now only ' + cInfo.label, fr: 'Seulement ' + cInfo.label, it: 'Solo ' + cInfo.label, es: 'Solo ' + cInfo.label };
+  const ctaPrices = pState.isWeekend
+    ? navPrices
+    : { de: 'Jetzt nur ' + cInfo.label, en: 'Now only ' + cInfo.label, fr: 'Seulement ' + cInfo.label, it: 'Solo ' + cInfo.label, es: 'Solo ' + cInfo.label };
   set('nav-start', t.nav[0]); set('nav-live', t.nav[1]); set('nav-files', t.nav[2]); set('nav-q', t.nav[3]); set('nav-cta', navPrices[LANG] || t.nav[4]);
   set('h-eyebrow', t.eyebrow); set('h-title', t.hTitle); html('h-sub', t.hSub); set('h-urg', t.hUrg);
-  set('cta-price', ctaPrices[LANG] || t.ctaPrice); set('cta-sub', (DEADLINE_PREFIX[LANG] || DEADLINE_PREFIX.de) + formatTomorrow(LANG)); set('cta-valid', t.ctaValid);
+  set('cta-price', ctaPrices[LANG] || t.ctaPrice); set('cta-sub', getOfferSubLabel(LANG)); set('cta-valid', t.ctaValid);
   set('scr-title', t.scrTitle); set('scr-audio', t.scrAudio); set('vid-p1', t.vidP1); set('vid-p2', t.vidP2);
   set('tb-mic', t.tbMic); set('tb-cam', t.tbCam); set('tb-chat', t.tbChat); set('tb-leave', t.tbLeave);
   set('sp-h-lbl', t.spHLbl); set('sp-h-q', t.spHQ); set('sp-a-lbl', t.spALbl);
@@ -1573,7 +1624,7 @@ function renderAll() {
   set('tm2-role', t.tm[3]); set('tm2-name', t.tm[4]); set('tm2-q', t.tm[5]);
   set('tm3-role', t.tm[6]); set('tm3-name', t.tm[7]); set('tm3-q', t.tm[8]);
   const upg = UPG_I18N[LANG] || UPG_I18N.de;
-  set('upg-h', upg.h); set('upg-sub', upg.sub);
+  set('upg-h', upg.h); set('upg-sub', upg.sub.replace('180.–', cInfo.label));
   const pMap = { '{P_PRO}': fmtPkgPrice('pro', cInfo), '{P_BIZ}': fmtPkgPrice('biz', cInfo), '{P_TEAM3}': fmtPkgPrice('team3', cInfo), '{P_TRANS}': fmtPkgPrice('trans', cInfo) };
   for (let i = 0; i < 4; i++) {
     let pr = upg.u[i][2];
@@ -1588,8 +1639,13 @@ function renderAll() {
   set('nav-mob', ms.nav); set('ms-title', ms.title); html('ms-desc', ms.desc);
   set('mc1-cap', ms.c1); set('mc1-sub', ms.c1s);
   set('mp1-h', ms.p1h); set('mp1-sub', ms.p1s); set('mp1-kicker', ms.p1k); set('mp1-valid', ms.p1v);
-  set('mp1-old', oldPriceLabel); set('mp1-now', cInfo.label);
-  set('mp1-cta', ms.p1cta + cInfo.label); set('mp1-dl', (DEADLINE_PREFIX[LANG] || DEADLINE_PREFIX.de) + formatTomorrow(LANG));
+  const mp1OldEl = document.getElementById('mp1-old');
+  const mp1DiscEl = document.getElementById('mp1-disc');
+  if (mp1OldEl) { mp1OldEl.textContent = oldPriceLabel; mp1OldEl.style.display = pState.isWeekend ? 'none' : ''; }
+  if (mp1DiscEl) { mp1DiscEl.style.display = pState.isWeekend ? 'none' : ''; }
+  set('mp1-now', cInfo.label);
+  set('mp1-cta', pState.isWeekend ? (navPrices[LANG] || cInfo.label) : (ms.p1cta + cInfo.label));
+  set('mp1-dl', getOfferSubLabel(LANG));
   set('mp1-free', ms.p1free); set('mp1-b1', ms.b1); set('mp1-b2', ms.b2); set('mp1-b3', ms.b3);
   set('mc2-cap', ms.c2); set('mc2-sub', ms.c2s);
   set('mp2-lock', ms.p2l); set('mp2-act', ms.p2a); set('mp2-h', ms.p2h);
