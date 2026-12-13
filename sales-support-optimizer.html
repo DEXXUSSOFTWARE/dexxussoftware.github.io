@@ -324,6 +324,17 @@
   .pay-modal p { font-size: 13.5px; color: #475569; line-height: 1.55; margin: 0 0 14px; }
   .pay-row { display: flex; gap: 8px; margin-top: 10px; }
   .pay-row input { flex: 1; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; }
+
+  .pay-methods { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0 12px; }
+  .pay-chip { background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .pay-price-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 8px 0 6px; }
+  .pay-price-now { font-size: 28px; font-weight: 900; color: #ea580c; letter-spacing: -.4px; }
+  .pay-deadline { display: inline-block; background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; font-size: 12px; font-weight: 800; padding: 3px 11px; border-radius: 999px; }
+  .pay-pkg-select { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 800; color: #0f172a; background: #ffffff; margin: 8px 0 10px; }
+  .pay-modal button:disabled { opacity: .48; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+  .upg-card { cursor: pointer; transition: .15s; }
+  .upg-card:hover { border-color: #ea580c; background: #ffffff; }
+
   .pay-status { font-size: 12.5px; font-weight: 700; margin-top: 8px; min-height: 18px; }
 
 </style>
@@ -485,10 +496,10 @@
         <span id="upg-sub">Einstieg inkl. 1 Platz, 1 Profil &amp; bis 5 Dokumente · jederzeit erweiterbar</span>
       </div>
       <div class="upg-grid">
-        <div class="upg-card"><div class="upg-title" id="u1-t">Pro-Wissensbasis</div><div class="upg-desc" id="u1-d">Unbegrenzte PDFs/Handbücher &amp; mehrere Profile (Verkauf + Support + Projekte).</div><div class="upg-price" id="u1-p">+ CHF 99.– einmalig</div></div>
-        <div class="upg-card"><div class="upg-title" id="u2-t">Team-Erweiterung</div><div class="upg-desc" id="u2-d">Weitere Arbeitsplätze für Vertrieb &amp; Support-Desk (5er-Pack = CHF 590.– gesamt).</div><div class="upg-price" id="u2-p">+ CHF 120.– / Platz · 5er +410.–</div></div>
-        <div class="upg-card"><div class="upg-title" id="u3-t">Live-Übersetzer</div><div class="upg-desc" id="u3-d">Internationaler Einsatz: Fremdsprachige Kundenfragen direkt in Wunschsprache beantworten.</div><div class="upg-price" id="u3-p">+ CHF 79.– einmalig</div></div>
-        <div class="upg-card"><div class="upg-title" id="u4-t">Update- &amp; KI-Pass</div><div class="upg-desc" id="u4-d">Freiwillig ab dem 2. Jahr für neueste lokale KI-Modelle &amp; Priority-Support.</div><div class="upg-price" id="u4-p">CHF 69.– / Jahr (optional)</div></div>
+        <div class="upg-card" onclick="openPayModal('pro')"><div class="upg-title" id="u1-t">Pro-Wissensbasis</div><div class="upg-desc" id="u1-d">Unbegrenzte PDFs/Handbücher &amp; mehrere Profile (Verkauf + Support + Projekte).</div><div class="upg-price" id="u1-p">+ CHF 99.– einmalig</div></div>
+        <div class="upg-card" onclick="openPayModal('team5')"><div class="upg-title" id="u2-t">Team-Erweiterung</div><div class="upg-desc" id="u2-d">Weitere Arbeitsplätze für Vertrieb &amp; Support-Desk (5er-Pack = CHF 590.– gesamt).</div><div class="upg-price" id="u2-p">+ CHF 120.– / Platz · 5er +410.–</div></div>
+        <div class="upg-card" onclick="openPayModal('trans')"><div class="upg-title" id="u3-t">Live-Übersetzer</div><div class="upg-desc" id="u3-d">Internationaler Einsatz: Fremdsprachige Kundenfragen direkt in Wunschsprache beantworten.</div><div class="upg-price" id="u3-p">+ CHF 79.– einmalig</div></div>
+        <div class="upg-card" onclick="openPayModal('pass')"><div class="upg-title" id="u4-t">Update- &amp; KI-Pass</div><div class="upg-desc" id="u4-d">Freiwillig ab dem 2. Jahr für neueste lokale KI-Modelle &amp; Priority-Support.</div><div class="upg-price" id="u4-p">CHF 69.– / Jahr (optional)</div></div>
       </div>
     </div>
   </section>
@@ -593,20 +604,38 @@
 </div>
 
 <div class="pay-modal-bg" id="pay-modal" onclick="if(event.target===this)closePayModal()">
-  <div class="pay-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <h3 id="pm-title">SALES &amp; SUPPORT OPTIMIZER · Lizenz</h3>
+  <div class="pay-modal" style="text-align:center;border:2px solid #ea580c">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h3 id="pm-title" style="margin:0">SALES &amp; SUPPORT OPTIMIZER · Lizenz</h3>
       <button class="btn-sec" style="padding:5px 10px" onclick="closePayModal()">✕</button>
     </div>
-    <p id="pm-desc">Einmalkauf inkl. MwSt. für 1 PC (Windows/macOS, Chrome/Edge) + 1 Mobile (Apple iOS &amp; Android). Auf Wunsch mit Firmenrechnung via <b>info@avotec.ch</b>.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-      <a class="btn-orange-pay" id="pm-buy-btn" style="padding:11px 22px !important;font-size:15px !important" href="mailto:info@avotec.ch?subject=Bestellung%20SALES%20%26%20SUPPORT%20OPTIMIZER%20(Einmalkauf)" target="_blank">
-        <span class="btn-pay-main" id="pm-buy-main" style="font-size:16px !important">Jetzt nur CHF 180.–</span>
-      </a>
-      <a class="btn-sec" style="display:inline-flex;align-items:center;text-decoration:none" href="./app-sales-support/" id="pm-mob-btn">Mobile-App öffnen (iOS &amp; Android) →</a>
+    <p id="pm-desc" style="margin:4px 0 8px;text-align:left">Einmalkauf inkl. MwSt. für 1 PC (Windows/macOS, Chrome/Edge) + 1 Mobile (Apple iOS &amp; Android).</p>
+    <select id="pm-pkg" class="pay-pkg-select" onchange="updatePayModalPrice()"></select>
+    <div class="pay-price-row">
+      <span class="pay-price-now" id="pm-price-now">CHF 180.–</span>
     </div>
-    <div style="border-top:1px solid #e2e8f0;padding-top:12px">
-      <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:4px" id="pm-key-lbl">Bereits gekauft? Lizenzschlüssel aktivieren:</div>
+    <div><span class="pay-deadline" id="pm-deadline">Aktion bis morgen</span></div>
+    <div class="pay-methods">
+      <span class="pay-chip">TWINT</span>
+      <span class="pay-chip">Visa / Mastercard</span>
+      <span class="pay-chip">PostFinance</span>
+      <span class="pay-chip">Apple Pay</span>
+      <span class="pay-chip">PayPal</span>
+      <span class="pay-chip" id="pm-no-sub">Einmalkauf · kein Abo</span>
+    </div>
+    <label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;line-height:1.4;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:8px 0 12px;cursor:pointer">
+      <input type="checkbox" id="pm-agb" onchange="document.getElementById('pm-pay-btn').disabled=!this.checked" style="margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#ea580c">
+      <span id="pm-agb-txt">Ich akzeptiere die <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
+    </label>
+    <button id="pm-pay-btn" class="btn-orange-pay" disabled style="width:100%;padding:13px 20px !important" onclick="goToPayrexx()">
+      <span class="btn-pay-main" id="pm-buy-main" style="font-size:16.5px !important">Jetzt sicher über Payrexx bezahlen →</span>
+    </button>
+    <div id="pm-pay-note" style="font-size:11px;color:#64748b;margin-top:7px">Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail · <a href="mailto:info@avotec.ch?subject=Firmenrechnung%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Firmenrechnung</a></div>
+    <div style="margin-top:10px">
+      <a class="btn-sec" style="display:inline-flex;align-items:center;text-decoration:none;font-size:12px" href="./app-sales-support/" id="pm-mob-btn">Mobile-App öffnen (iOS &amp; Android) →</a>
+    </div>
+    <div style="border-top:1px solid #e2e8f0;padding-top:12px;margin-top:12px;text-align:left">
+      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:4px" id="pm-key-lbl">Bereits gekauft? Lizenzschlüssel aktivieren:</div>
       <div class="pay-row">
         <input id="pm-key-inp" placeholder="SSO-XXXX-XXXX-XXXX">
         <button class="btn-orange-pay" style="padding:9px 16px !important;border-radius:10px !important" onclick="activateLicense()"><span style="font-size:13px;font-weight:900" id="pm-act-btn">Aktivieren</span></button>
@@ -1082,8 +1111,84 @@ const UPG_I18N = {
     pmOk:'✓ Licencia activada – versión completa desbloqueada.', pmErr:'Introduce una clave de licencia válida (ej. SSO-XXXX-XXXX).'
   }
 };
-function openPayModal() { document.getElementById('pay-modal').classList.add('open'); }
+const SSO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
+const PAY_PKGS = {
+  base:  { chf: 180, eur: 180, usd: 189, inv: "SALES & SUPPORT OPTIMIZER, Einmalkauf (1 PC + 1 Mobile)", lbl: { de:'Einstiegs-Lizenz (1 PC + 1 Mobile, Einmalkauf)', en:'Starter License (1 PC + 1 Mobile, one-time)', fr:'Licence de base (1 PC + 1 Mobile, achat unique)', it:'Licenza Base (1 PC + 1 Mobile, acquisto unico)', es:'Licencia Base (1 PC + 1 Móvil, pago único)' } },
+  pro:   { chf: 99,  eur: 99,  usd: 105, inv: "SALES & SUPPORT OPTIMIZER – Pro-Wissensbasis Upgrade", lbl: { de:'Upgrade: Pro-Wissensbasis & Multi-Szenario', en:'Upgrade: Pro Knowledge Base & Multi-Scenario', fr:'Extension : Base Pro & Multi-profils', it:'Upgrade: Base Pro & Multi-profilo', es:'Ampliación: Base Pro y Multi-perfil' } },
+  team1: { chf: 120, eur: 120, usd: 129, inv: "SALES & SUPPORT OPTIMIZER – Team-Erweiterung (+1 Platz)", lbl: { de:'Upgrade: +1 Team-Arbeitsplatz', en:'Upgrade: +1 Team Seat', fr:'Extension : +1 Poste Équipe', it:'Upgrade: +1 Postazione Team', es:'Ampliación: +1 Puesto Equipo' } },
+  team5: { chf: 410, eur: 410, usd: 430, inv: "SALES & SUPPORT OPTIMIZER – 5er-Team-Pack", lbl: { de:'Upgrade: 5er-Team-Pack (gesamt 590.–)', en:'Upgrade: 5-Seat Team Pack (total 590)', fr:'Extension : Pack Équipe 5 postes (total 590.–)', it:'Upgrade: Pack Team 5 posti (totale 590.–)', es:'Ampliación: Pack Equipo 5 puestos (total 590.–)' } },
+  trans: { chf: 79,  eur: 79,  usd: 85,  inv: "SALES & SUPPORT OPTIMIZER – KI-Live-Übersetzer Upgrade", lbl: { de:'Upgrade: KI-Sprachpaket / Live-Übersetzer', en:'Upgrade: AI Language Pack / Live Translator', fr:'Extension : Traducteur IA en direct', it:'Upgrade: Traduttore IA Live', es:'Ampliación: Traductor IA en vivo' } },
+  pass:  { chf: 69,  eur: 69,  usd: 75,  inv: "SALES & SUPPORT OPTIMIZER – Update- & KI-Pass (1 Jahr)", lbl: { de:'Optional: Update- & KI-Modell-Pass (1 Jahr)', en:'Optional: Update & AI Model Pass (1 year)', fr:'Option : Pass Mises à jour & IA (1 an)', it:'Opzionale: Pass Aggiornamenti & IA (1 anno)', es:'Opcional: Pase Actualizaciones e IA (1 año)' } }
+};
+const PAY_UI = {
+  de: { noSub:'Einmalkauf · kein Abo', agb:'Ich akzeptiere die <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.', payBtn:'Jetzt sicher über Payrexx bezahlen →', note:'Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail · <a href="mailto:info@avotec.ch?subject=Firmenrechnung%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Firmenrechnung</a>' },
+  en: { noSub:'One-time · no subscription', agb:'I accept the <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Terms</a> (1 PC + 1 Mobile · device-locked) and consent to immediate digital activation.', payBtn:'Pay securely via Payrexx →', note:'Secure Payrexx checkout · tax included · Instant license key by email · <a href="mailto:info@avotec.ch?subject=Company%20Invoice%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Company invoice</a>' },
+  fr: { noSub:'Achat unique · sans abo', agb:'J’accepte les <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">CGV</a> (1 PC + 1 Mobile · protégé par appareil) et l’activation numérique immédiate.', payBtn:'Payer en toute sécurité via Payrexx →', note:'Paiement sécurisé Payrexx · TVA incluse · Clé de licence immédiate par e-mail · <a href="mailto:info@avotec.ch?subject=Facture%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Facture entreprise</a>' },
+  it: { noSub:'Acquisto unico · no abbonamento', agb:'Accetto le <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">CGV</a> (1 PC + 1 Mobile · protetto) e l’attivazione digitale immediata.', payBtn:'Paga in sicurezza con Payrexx →', note:'Pagamento sicuro Payrexx · IVA inclusa · Chiave immediata via e-mail · <a href="mailto:info@avotec.ch?subject=Fattura%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Fattura aziendale</a>' },
+  es: { noSub:'Pago único · sin suscripción', agb:'Acepto las <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Condiciones</a> (1 PC + 1 Móvil · protegido) y la activación digital inmediata.', payBtn:'Pagar de forma segura con Payrexx →', note:'Pago seguro Payrexx · IVA incluido · Clave de licencia inmediata por correo · <a href="mailto:info@avotec.ch?subject=Factura%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Factura empresa</a>' }
+};
+function updatePayModalPrice() {
+  const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
+  const sel = document.getElementById('pm-pkg');
+  const pkgKey = (sel && PAY_PKGS[sel.value]) ? sel.value : 'base';
+  const pkg = PAY_PKGS[pkgKey];
+  const amt = cInfo.cur === 'CHF' ? pkg.chf : (cInfo.cur === 'USD' ? pkg.usd : pkg.eur);
+  const fmt = cInfo.cur === 'USD' ? ('USD ' + amt) : (cInfo.cur + ' ' + amt + '.–');
+  const el = document.getElementById('pm-price-now');
+  if (el) el.textContent = fmt;
+  const dl = document.getElementById('pm-deadline');
+  if (dl) dl.textContent = (DEADLINE_PREFIX[LANG] || DEADLINE_PREFIX.de) + formatTomorrow(LANG);
+}
+function renderPayModalTexts() {
+  const sel = document.getElementById('pm-pkg');
+  if (sel) {
+    const prev = sel.value || 'base';
+    sel.textContent = '';
+    const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
+    Object.keys(PAY_PKGS).forEach(k => {
+      const p = PAY_PKGS[k];
+      const amt = cInfo.cur === 'CHF' ? p.chf : (cInfo.cur === 'USD' ? p.usd : p.eur);
+      const fmt = cInfo.cur === 'USD' ? ('USD ' + amt) : (cInfo.cur + ' ' + amt + '.–');
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = (p.lbl[LANG] || p.lbl.de) + ' — ' + fmt;
+      sel.appendChild(opt);
+    });
+    sel.value = PAY_PKGS[prev] ? prev : 'base';
+  }
+  const pu = PAY_UI[LANG] || PAY_UI.de;
+  const ns = document.getElementById('pm-no-sub'); if (ns) ns.textContent = pu.noSub;
+  const ag = document.getElementById('pm-agb-txt'); if (ag) ag.innerHTML = pu.agb;
+  const pb = document.getElementById('pm-buy-main'); if (pb) pb.textContent = pu.payBtn;
+  const pn = document.getElementById('pm-pay-note'); if (pn) pn.innerHTML = pu.note;
+  updatePayModalPrice();
+}
+function openPayModal(pkgKey) {
+  renderPayModalTexts();
+  const sel = document.getElementById('pm-pkg');
+  if (sel && pkgKey && PAY_PKGS[pkgKey]) { sel.value = pkgKey; updatePayModalPrice(); }
+  document.getElementById('pay-modal').classList.add('open');
+}
 function closePayModal() { document.getElementById('pay-modal').classList.remove('open'); }
+function goToPayrexx() {
+  const agb = document.getElementById('pm-agb');
+  if (agb && !agb.checked) return;
+  const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
+  const sel = document.getElementById('pm-pkg');
+  const pkgKey = (sel && PAY_PKGS[sel.value]) ? sel.value : 'base';
+  const pkg = PAY_PKGS[pkgKey];
+  const amt = cInfo.cur === 'CHF' ? pkg.chf : (cInfo.cur === 'USD' ? pkg.usd : pkg.eur);
+  const curCode = cInfo.cur === 'CHF' ? '1' : (cInfo.cur === 'USD' ? '3' : '2');
+  const params = {
+    invoice_amount: Number(amt).toFixed(2),
+    invoice_currency: curCode,
+    invoice_number: pkg.inv,
+    referenceId: "WEB|SALES & SUPPORT OPTIMIZER|" + pkgKey
+  };
+  if (cInfo.cur === 'CHF') params.contact_country = '204';
+  else if (cInfo.cur === 'USD') params.contact_country = '226';
+  window.location.href = SSO_PAYREXX_URL + "&" + new URLSearchParams(params).toString();
+}
 async function activateLicense() {
   const inp = document.getElementById('pm-key-inp');
   const st = document.getElementById('pm-status');
@@ -1093,17 +1198,28 @@ async function activateLicense() {
   try {
     const devId = localStorage.getItem('sso_dev_id') || ('web-' + Math.random().toString(36).slice(2, 12));
     localStorage.setItem('sso_dev_id', devId);
-    const res = await fetch('https://license.dexxus.ch/activate', {
+    const res = await fetch('https://license.dexxus.ch/api/activate', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ licenseKey: key, deviceId: devId, product: 'sales-support-optimizer' })
     });
-    if (res.ok) {
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok !== false) {
       localStorage.setItem('sso_license_key', key);
       st.style.color = '#15803d'; st.textContent = u.pmOk;
+      applyLicenseState();
       return;
     }
   } catch (e) {}
   st.style.color = '#dc2626'; st.textContent = u.pmErr;
+}
+function applyLicenseState() {
+  const key = localStorage.getItem('sso_license_key');
+  if (!key) return;
+  const u = UPG_I18N[LANG] || UPG_I18N.de;
+  const st = document.getElementById('pm-status');
+  if (st) { st.style.color = '#15803d'; st.textContent = u.pmOk; }
+  const navCta = document.getElementById('nav-cta');
+  if (navCta) { navCta.textContent = '✓ ' + (LANG === 'en' ? 'Active' : 'Aktiviert'); navCta.style.background = '#15803d'; }
 }
 
 function renderAll() {
@@ -1135,7 +1251,8 @@ function renderAll() {
   }
   set('pm-title', upg.pmTitle); set('pm-desc', upg.pmDesc); set('pm-mob-btn', upg.pmMob);
   set('pm-key-lbl', upg.pmKeyLbl); set('pm-act-btn', upg.pmAct);
-  set('pm-buy-main', ctaPrices[LANG] || t.ctaPrice);
+  renderPayModalTexts();
+  applyLicenseState();
   set('f1-t', t.f1t); set('f1-d', t.f1d); set('f2-t', t.f2t); set('f2-d', t.f2d); set('f3-t', t.f3t); set('f3-d', t.f3d);
   html('share-tip', '<span>' + t.shareTip + '</span><span class="kbd">Alt+Q / Alt+P / Alt+1–9 / Esc</span>');
   set('side-title', t.sideTitle); set('lbl-live-q', t.lblLiveQ + ' (' + STATE.questions.length + ')');
@@ -1227,6 +1344,7 @@ document.addEventListener('keydown', function(e) {
 loadData();
 renderAll();
 if (new URLSearchParams(location.search).get('tab') === 'live') showTab('live');
+if (location.hash === '#checkout') openPayModal('base');
 </script>
 </body>
 </html>
