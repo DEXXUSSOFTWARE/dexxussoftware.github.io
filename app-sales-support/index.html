@@ -129,6 +129,7 @@
           <input type="file" multiple accept=".pdf,.txt,.docx,.md" style="display:none" onchange="handleFiles(this.files)">
         </label>
       </div>
+      <div id="m-page-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;margin-bottom:9px;font-size:12px;font-weight:800"><span id="m-page-txt">17 / 50</span><a href="../sales-support-optimizer.html#checkout" style="color:#ea580c;text-decoration:none;font-weight:900" id="m-page-upg">Upgrade →</a></div>
       <div id="m-doc-list"></div>
     </div>
   </section>
@@ -351,11 +352,15 @@ async function handleFiles(files) {
     if (/\.(txt|md|csv|json|html|xml)$/i.test(f.name) || (f.type && f.type.startsWith('text/'))) {
       try { content = (await f.text()).slice(0, 100000); } catch (e) {}
     }
-    STATE.docs.unshift({name: f.name, meta: Math.max(1, Math.round(f.size/1024)) + ' KB · local', content});
+    const estPages = Math.max(1, Math.ceil((content ? content.length : f.size) / 2500));
+    if (countMobPages() + estPages > 50) { if (confirm(M_I18N[LANG].limitMsg || '50-Seiten-Limit erreicht – Upgrade auf 200 / 800 / 2500 Seiten öffnen?')) location.href = '../sales-support-optimizer.html#checkout'; break; }
+    STATE.docs.unshift({name: f.name, meta: estPages + ' p · ' + Math.max(1, Math.round(f.size/1024)) + ' KB · local', pages: estPages, content});
   }
   renderDocs();
 }
-function delDoc(i) { STATE.docs.splice(i, 1); renderDocs(); }
+function countMobPages() { return STATE.docs.reduce((s, d) => s + (d.pages || 5), 0); }
+function updateMobPages() { const el = document.getElementById('m-page-txt'); if (el) el.textContent = countMobPages() + ' / 50 ' + (LANG === 'en' ? 'pages' : (LANG === 'de' ? 'Seiten' : (LANG === 'it' ? 'pagine' : (LANG === 'es' ? 'páginas' : 'pages')))); }
+function delDoc(i) { STATE.docs.splice(i, 1); renderDocs(); updateMobPages(); }
 function toggleQ(i) { STATE.qs[i].done = !STATE.qs[i].done; renderQs(); }
 function addQ() {
   const i = document.getElementById('m-new-q');
@@ -434,6 +439,7 @@ function render() {
   ).join('');
   showAns(t.chips[0][1], t.chips[0][2]);
   renderDocs();
+  updateMobPages();
   renderQs();
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
