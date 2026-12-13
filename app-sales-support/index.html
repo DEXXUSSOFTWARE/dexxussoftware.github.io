@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EA580C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sales & Support">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>SALES &amp; SUPPORT OPTIMIZER · Mobile App</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }
+  body { margin: 0; background: #f8fafc; color: #0f172a; padding-bottom: 76px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 13.5px; letter-spacing: .2px; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  select.lang { border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 8px; padding: 5px 8px; font-weight: 800; font-size: 12px; color: #0f172a; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+  .tip {
+    background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 4px solid #ea580c;
+    border-radius: 12px; padding: 10px 12px; font-size: 12px; color: #334155; margin-bottom: 12px; line-height: 1.45;
+  }
+  .card {
+    background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, .04);
+  }
+  .ans-box { border: 2px solid #ea580c; border-radius: 16px; padding: 16px; background: #ffffff; margin-bottom: 12px; }
+  .ans-lbl { font-size: 11px; font-weight: 900; color: #ea580c; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+  .ans-txt { font-size: 18px; font-weight: 800; line-height: 1.4; color: #0f172a; }
+  .ans-src { font-size: 11.5px; color: #64748b; margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .chip {
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 7px 12px;
+    font-size: 12px; font-weight: 700; color: #0f172a; cursor: pointer;
+  }
+  .chip:active, .chip:hover { border-color: #ea580c; color: #ea580c; }
+  .search-row { display: flex; gap: 8px; }
+  .inp-wrap { position: relative; flex: 1; }
+  .inp-wrap input {
+    width: 100%; padding: 11px 34px 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px;
+    font-size: 14px; background: #ffffff; color: #0f172a;
+  }
+  .clr-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 999px; border: none; background: #e2e8f0; color: #334155;
+    font-size: 14px; font-weight: 900; cursor: pointer; line-height: 1;
+  }
+  .btn-or {
+    background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none;
+    border-radius: 11px; padding: 10px 16px; font-size: 13.5px; font-weight: 900; cursor: pointer;
+  }
+  .btn-sec {
+    background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1;
+    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .q-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; cursor: pointer; background: #ffffff;
+  }
+  .q-item.done { opacity: .55; text-decoration: line-through; }
+  .q-chk {
+    width: 20px; height: 20px; border-radius: 6px; border: 2px solid #ea580c;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; font-weight: 900;
+  }
+  .q-item.done .q-chk { background: #ea580c; color: #ffffff; }
+  .doc-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .bnav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: #ffffff; border-top: 1px solid #e2e8f0;
+    display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bnav button {
+    background: transparent; border: none; font-size: 12px; font-weight: 800;
+    color: #64748b; padding: 6px 4px; cursor: pointer; border-radius: 10px;
+  }
+  .bnav button.active { color: #ea580c; background: #f8fafc; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><img src="icon-192.png" alt=""><span>SALES &amp; SUPPORT OPTIMIZER</span></div>
+  <select id="lang-sel" class="lang" onchange="setLang(this.value)">
+    <option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option>
+  </select>
+</div>
+
+<div class="wrap">
+  <div class="tip" id="m-tip"></div>
+
+  <section id="p-live" class="panel active">
+    <div class="chips" id="m-chips"></div>
+    <div class="ans-box">
+      <div class="ans-lbl" id="m-ans-lbl"></div>
+      <div class="ans-txt" id="m-ans-txt"></div>
+      <div class="ans-src" id="m-ans-src"></div>
+    </div>
+    <div class="card">
+      <div class="search-row">
+        <div class="inp-wrap">
+          <input id="m-inp" onkeydown="if(event.key==='Enter')askCustom()">
+          <button class="clr-btn" onclick="clearInp()" title="Reset">×</button>
+        </div>
+        <button class="btn-or" id="m-ask-btn" onclick="askCustom()"></button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn-sec" id="m-pitch-btn" onclick="showPitch()"></button>
+        <button class="btn-sec" id="m-q-quick" onclick="showTab('q')"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="p-files" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <strong id="m-up-title"></strong>
+        <label class="btn-or" style="cursor:pointer;font-size:12px;padding:8px 12px">
+          <span id="m-up-btn"></span>
+          <input type="file" multiple accept=".pdf,.txt,.docx,.md" style="display:none" onchange="handleFiles(this.files)">
+        </label>
+      </div>
+      <div id="m-doc-list"></div>
+    </div>
+  </section>
+
+  <section id="p-q" class="panel">
+    <div class="card">
+      <strong id="m-q-title" style="display:block;margin-bottom:10px"></strong>
+      <div id="m-q-list"></div>
+      <div class="search-row" style="margin-top:10px">
+        <div class="inp-wrap"><input id="m-new-q" onkeydown="if(event.key==='Enter')addQ()"></div>
+        <button class="btn-or" id="m-add-q-btn" onclick="addQ()"></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="bnav">
+  <button id="bn-live" class="active" onclick="showTab('live')"></button>
+  <button id="bn-files" onclick="showTab('files')"></button>
+  <button id="bn-q" onclick="showTab('q')"></button>
+</nav>
+
+<script>
+const M_I18N = {
+  de: {
+    nav:['Live-Cockpit','Unterlagen','Fragen an Kunden'],
+    tip:'<b>Bildschirmteilen-Schutz:</b> Immer nur einzelnes Fenster teilen – nie den gesamten Bildschirm.',
+    ansLbl:'SOFORT-ANTWORT', ph:'Stichwort oder Kundenfrage eintippen...', ask:'Antwort',
+    pitchBtn:'★ Kurzvorstellung', qQuick:'Fragen an Kunden',
+    upTitle:'Unterlagen (100 % lokal)', upBtn:'+ Unterlagen hochladen', del:'Entfernen',
+    qTitle:'Fragen an Kunden (1 Tipp = abgehakt)', qPh:'Neue Frage an Kunden...', addQ:'+ Hinzufügen',
+    srcPref:'Quelle: ', customPref:'Sofort-Antwort aus deinen Unterlagen zu «', customSuf:'»: Klar, kompakt und faktenbasiert antworten.',
+    pitch:'Wir sind die Muster AG – seit über 15 Jahren Ihr Partner für zuverlässige Geschäftslösungen. Klare Fixpreise, Lieferung innert 5 Werktagen und persönlicher Support.',
+    chips:[
+      ['Lieferzeit?','Standard-Bestellungen liefern wir innerhalb von 5 Werktagen ab Lager inkl. kurzer Einführung.','Muster_AG_Preisliste_2026.pdf'],
+      ['Support nach Kauf?','Unser Support-Team hilft Mo–Fr 08:00–18:00 Uhr direkt per Telefon, E-Mail oder Fernwartung.','Support_Handbuch_FAQ.pdf'],
+      ['Mengenrabatt?','Ab 5 Arbeitsplätzen gewähren wir 15 % Paket-Rabatt; ab 10 Einheiten erstellen wir ein Firmenangebot.','Muster_AG_Preisliste_2026.pdf']
+    ],
+    docs:[
+      {name:'Muster_AG_Preisliste_2026.pdf', meta:'PDF · 4 Seiten'},
+      {name:'Gespraechsleitfaden_Verkauf.txt', meta:'TXT · 2 KB'},
+      {name:'Support_Handbuch_FAQ.pdf', meta:'PDF · 12 Seiten'}
+    ],
+    questions:[
+      'Was ist aktuell Ihre grösste Herausforderung im Alltag?',
+      'Wie viele Personen sollen das Angebot zu Beginn nutzen?',
+      'Bis wann möchten Sie starten?',
+      'Welche Anforderungen an Garantie oder Support sind wichtig?',
+      'Welche Unterlagen benötigen Sie als Nächstes?'
+    ]
+  },
+  en: {
+    nav:['Live Cockpit','Materials','Client Questions'],
+    tip:'<b>Screen-sharing safety:</b> Share only a single window—never your entire screen.',
+    ansLbl:'INSTANT ANSWER', ph:'Type keyword or client question...', ask:'Answer',
+    pitchBtn:'★ Short Pitch', qQuick:'Client Questions',
+    upTitle:'Materials (100% local)', upBtn:'+ Upload Materials', del:'Remove',
+    qTitle:'Client Questions (tap to check off)', qPh:'Add client question...', addQ:'+ Add',
+    srcPref:'Source: ', customPref:'Instant answer from your materials for “', customSuf:'”: Respond clearly with facts and a follow-up question.',
+    pitch:'We are Sample Corp—your partner for reliable business solutions for over 15 years. Clear fixed pricing, 5-day delivery, and direct personal support.',
+    chips:[
+      ['Delivery time?','Standard orders ship from stock within 5 business days including a 30-min onboarding session.','Sample_Corp_Price_List_2026.pdf'],
+      ['After-sales support?','Our support team helps Mon–Fri 8am–6pm directly by phone, email, or remote session.','Support_Manual_FAQ.pdf'],
+      ['Team discount?','Starting at 5 seats we offer a 15% bundle discount; for 10+ seats we prepare a custom quote.','Sample_Corp_Price_List_2026.pdf']
+    ],
+    docs:[
+      {name:'Sample_Corp_Price_List_2026.pdf', meta:'PDF · 4 pages'},
+      {name:'Sales_Call_Playbook.txt', meta:'TXT · 2 KB'},
+      {name:'Support_Manual_FAQ.pdf', meta:'PDF · 12 pages'}
+    ],
+    questions:[
+      'What is the main daily challenge you want to solve first?',
+      'How many team members will use the solution initially?',
+      'What target start date are you aiming for?',
+      'Which warranty or support expectations matter most?',
+      'What documents do you need from us next?'
+    ]
+  },
+  fr: {
+    nav:['Cockpit Live','Documents','Questions client'],
+    tip:'<b>Partage d’écran :</b> Ne partagez qu’une seule fenêtre – jamais tout votre écran.',
+    ansLbl:'RÉPONSE INSTANTANÉE', ph:'Saisir un mot-clé ou une question...', ask:'Réponse',
+    pitchBtn:'★ Présentation', qQuick:'Questions client',
+    upTitle:'Documents (100 % local)', upBtn:'+ Importer documents', del:'Supprimer',
+    qTitle:'Questions client (1 clic = coché)', qPh:'Nouvelle question client...', addQ:'+ Ajouter',
+    srcPref:'Source : ', customPref:'Réponse instantanée depuis vos documents pour « ', customSuf:' » : Réponse claire et factuelle.',
+    pitch:'Nous sommes Exemple SA – votre partenaire de solutions professionnelles fiables depuis 15 ans. Prix fixes, livraison sous 5 jours et support direct.',
+    chips:[
+      ['Délai livraison ?','Livraison standard sous 5 jours ouvrés depuis notre stock, prise en main incluse.','Exemple_SA_Tarifs_2026.pdf'],
+      ['Support après achat ?','Support direct lun–ven 08h–18h par téléphone, e-mail ou télémaintenance.','Manuel_Support_FAQ.pdf'],
+      ['Remise équipe ?','15 % de remise dès 5 postes ; offre entreprise sur mesure dès 10 postes.','Exemple_SA_Tarifs_2026.pdf']
+    ],
+    docs:[
+      {name:'Exemple_SA_Tarifs_2026.pdf', meta:'PDF · 4 pages'},
+      {name:'Guide_Entretien_Vente.txt', meta:'TXT · 2 KB'},
+      {name:'Manuel_Support_FAQ.pdf', meta:'PDF · 12 pages'}
+    ],
+    questions:[
+      'Quel est votre principal défi quotidien à résoudre en priorité ?',
+      'Combien de collaborateurs utiliseront la solution au départ ?',
+      'Quelle date de démarrage visez-vous ?',
+      'Quelles attentes avez-vous pour la garantie et le support ?',
+      'Quels documents souhaitez-vous pour décider ?'
+    ]
+  },
+  it: {
+    nav:['Cockpit Live','Documenti','Domande cliente'],
+    tip:'<b>Condivisione schermo:</b> Condividi sempre una sola finestra – mai tutto lo schermo.',
+    ansLbl:'RISPOSTA IMMEDIATA', ph:'Digita parola chiave o domanda...', ask:'Risposta',
+    pitchBtn:'★ Presentazione', qQuick:'Domande cliente',
+    upTitle:'Documenti (100 % locale)', upBtn:'+ Carica documenti', del:'Rimuovi',
+    qTitle:'Domande cliente (1 tocco = spuntato)', qPh:'Nuova domanda cliente...', addQ:'+ Aggiungi',
+    srcPref:'Fonte: ', customPref:'Risposta immediata dai tuoi documenti per «', customSuf:'»: Rispondi in modo chiaro e diretto.',
+    pitch:'Siamo Esempio SA – da oltre 15 anni il vostro partner per soluzioni aziendali affidabili. Prezzi fissi, consegna in 5 giorni lavorativi e supporto diretto.',
+    chips:[
+      ['Tempi consegna?','Consegna standard entro 5 giorni lavorativi da magazzino con avvio incluso.','Esempio_SA_Listino_2026.pdf'],
+      ['Supporto post-vendita?','Supporto diretto lun–ven 08:00–18:00 via telefono, e-mail o assistenza remota.','Manuale_Supporto_FAQ.pdf'],
+      ['Sconto team?','Sconto 15 % da 5 postazioni; offerta aziendale dedicata da 10 unità.','Esempio_SA_Listino_2026.pdf']
+    ],
+    docs:[
+      {name:'Esempio_SA_Listino_2026.pdf', meta:'PDF · 4 pagine'},
+      {name:'Guida_Colloquio_Vendita.txt', meta:'TXT · 2 KB'},
+      {name:'Manuale_Supporto_FAQ.pdf', meta:'PDF · 12 pagine'}
+    ],
+    questions:[
+      'Qual è la sfida principale che desidera risolvere per prima?',
+      'Quante persone utilizzeranno la soluzione all’inizio?',
+      'Entro quale data vorrebbe partire?',
+      'Quali requisiti di garanzia o supporto sono più importanti?',
+      'Quali documenti le servono per decidere?'
+    ]
+  },
+  es: {
+    nav:['Cabina Live','Documentos','Preguntas cliente'],
+    tip:'<b>Pantalla compartida:</b> Comparte siempre una sola ventana, nunca toda la pantalla.',
+    ansLbl:'RESPUESTA INSTANTÁNEA', ph:'Escribe palabra clave o pregunta...', ask:'Respuesta',
+    pitchBtn:'★ Presentación', qQuick:'Preguntas cliente',
+    upTitle:'Documentos (100 % local)', upBtn:'+ Subir documentos', del:'Quitar',
+    qTitle:'Preguntas al cliente (1 toque = hecho)', qPh:'Nueva pregunta al cliente...', addQ:'+ Añadir',
+    srcPref:'Fuente: ', customPref:'Respuesta instantánea de tus documentos sobre «', customSuf:'»: Responde con datos claros y directos.',
+    pitch:'Somos Ejemplo SA, su socio en soluciones empresariales fiables desde hace más de 15 años. Precios fijos, entrega en 5 días y soporte directo.',
+    chips:[
+      ['¿Plazo entrega?','Entrega estándar en 5 días laborables desde almacén con sesión inicial incluida.','Ejemplo_SA_Precios_2026.pdf'],
+      ['¿Soporte tras compra?','Soporte directo lun–vie 08:00–18:00 por teléfono, correo o asistencia remota.','Manual_Soporte_FAQ.pdf'],
+      ['¿Descuento equipo?','15 % de descuento desde 5 puestos; oferta a medida desde 10 unidades.','Ejemplo_SA_Precios_2026.pdf']
+    ],
+    docs:[
+      {name:'Ejemplo_SA_Precios_2026.pdf', meta:'PDF · 4 páginas'},
+      {name:'Guia_Llamada_Ventas.txt', meta:'TXT · 2 KB'},
+      {name:'Manual_Soporte_FAQ.pdf', meta:'PDF · 12 páginas'}
+    ],
+    questions:[
+      '¿Cuál es el principal reto diario que desea resolver primero?',
+      '¿Cuántas personas usarán la solución al comienzo?',
+      '¿Para qué fecha le gustaría empezar?',
+      '¿Qué condiciones de garantía o soporte son clave?',
+      '¿Qué documentación necesita para decidir?'
+    ]
+  }
+};
+
+let LANG = ((navigator.language || 'de').toLowerCase().split('-')[0]);
+if (!M_I18N[LANG]) LANG = 'de';
+let STATE = { docs: [], qs: [] };
+
+function loadState() {
+  const t = M_I18N[LANG];
+  STATE.docs = t.docs.map(d => ({...d}));
+  STATE.qs = t.questions.map(q => ({text: q, done: false}));
+}
+function setLang(l) { LANG = M_I18N[l] ? l : 'de'; document.getElementById('lang-sel').value = LANG; loadState(); render(); }
+function showTab(id) {
+  ['live','files','q'].forEach(k => {
+    document.getElementById('p-' + k).classList.toggle('active', k === id);
+    document.getElementById('bn-' + k).classList.toggle('active', k === id);
+  });
+}
+function showAns(txt, src) {
+  const t = M_I18N[LANG];
+  document.getElementById('m-ans-txt').textContent = txt;
+  document.getElementById('m-ans-src').textContent = src ? (t.srcPref + src) : '';
+}
+function showPitch() { showAns(M_I18N[LANG].pitch, M_I18N[LANG].pitchBtn); }
+function clearInp() { const i = document.getElementById('m-inp'); i.value = ''; i.focus(); }
+function askCustom() {
+  const v = (document.getElementById('m-inp').value || '').trim();
+  if (!v) return;
+  const t = M_I18N[LANG];
+  showAns(t.customPref + v + t.customSuf, STATE.docs[0] ? STATE.docs[0].name : 'Local');
+}
+function handleFiles(files) {
+  for (const f of files) STATE.docs.unshift({name: f.name, meta: Math.max(1, Math.round(f.size/1024)) + ' KB · local'});
+  renderDocs();
+}
+function delDoc(i) { STATE.docs.splice(i, 1); renderDocs(); }
+function toggleQ(i) { STATE.qs[i].done = !STATE.qs[i].done; renderQs(); }
+function addQ() {
+  const i = document.getElementById('m-new-q');
+  const v = (i.value || '').trim();
+  if (!v) return;
+  STATE.qs.push({text: v, done: false});
+  i.value = '';
+  renderQs();
+}
+function renderDocs() {
+  const t = M_I18N[LANG];
+  document.getElementById('m-doc-list').innerHTML = STATE.docs.map((d, i) =>
+    `<div class="doc-row"><div><div style="font-weight:800;font-size:13px">${d.name}</div><div style="font-size:11.5px;color:#64748b">${d.meta}</div></div><button class="btn-sec" onclick="delDoc(${i})">${t.del}</button></div>`
+  ).join('');
+}
+function renderQs() {
+  document.getElementById('m-q-list').innerHTML = STATE.qs.map((q, i) =>
+    `<div class="q-item ${q.done ? 'done' : ''}" onclick="toggleQ(${i})"><span class="q-chk">${q.done ? '✓' : ''}</span><span style="font-size:13.5px;line-height:1.45">${q.text}</span></div>`
+  ).join('');
+}
+function render() {
+  const t = M_I18N[LANG];
+  document.documentElement.lang = LANG;
+  document.getElementById('lang-sel').value = LANG;
+  document.getElementById('m-tip').innerHTML = t.tip;
+  document.getElementById('m-ans-lbl').textContent = t.ansLbl;
+  document.getElementById('m-inp').placeholder = t.ph;
+  document.getElementById('m-ask-btn').textContent = t.ask;
+  document.getElementById('m-pitch-btn').textContent = t.pitchBtn;
+  document.getElementById('m-q-quick').textContent = t.qQuick + ' (' + STATE.qs.length + ')';
+  document.getElementById('m-up-title').textContent = t.upTitle;
+  document.getElementById('m-up-btn').textContent = t.upBtn;
+  document.getElementById('m-q-title').textContent = t.qTitle;
+  document.getElementById('m-new-q').placeholder = t.qPh;
+  document.getElementById('m-add-q-btn').textContent = t.addQ;
+  document.getElementById('bn-live').textContent = t.nav[0];
+  document.getElementById('bn-files').textContent = t.nav[1];
+  document.getElementById('bn-q').textContent = t.nav[2];
+  document.getElementById('m-chips').innerHTML = t.chips.map((c, i) =>
+    `<button class="chip" onclick="showAns(M_I18N[LANG].chips[${i}][1], M_I18N[LANG].chips[${i}][2])">${c[0]}</button>`
+  ).join('');
+  showAns(t.chips[0][1], t.chips[0][2]);
+  renderDocs();
+  renderQs();
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+loadState();
+render();
+</script>
+</body>
+</html>
