@@ -1387,11 +1387,13 @@ window.applyFullI18n = function(key) {
     });
   }
   if (typeof WEGWEISER !== 'undefined') {
+    const allPacks = Object.values(window.JIO_FULL_I18N);
     t.wegweiser.forEach((w, i) => {
       if (WEGWEISER[i]) {
+        const isDefaultVal = allPacks.some(p => p.wegweiser[i] && p.wegweiser[i].val === WEGWEISER[i].val);
         WEGWEISER[i].title = w.title;
         WEGWEISER[i].hint = w.hint;
-        WEGWEISER[i].val = w.val;
+        if (isDefaultVal) WEGWEISER[i].val = w.val;
       }
     });
   }
