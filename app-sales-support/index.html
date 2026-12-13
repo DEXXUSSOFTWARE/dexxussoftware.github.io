@@ -317,10 +317,39 @@ function askCustom() {
   const v = (document.getElementById('m-inp').value || '').trim();
   if (!v) return;
   const t = M_I18N[LANG];
-  showAns(t.customPref + v + t.customSuf, STATE.docs[0] ? STATE.docs[0].name : 'Local');
+  const terms = v.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+  let bestDoc = null, bestSnippet = '', bestScore = 0;
+  for (const d of STATE.docs) {
+    if (!d.content) continue;
+    const chunks = d.content.split(/\r?\n+|(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+    for (const ch of chunks) {
+      const lc = ch.toLowerCase();
+      let score = 0;
+      for (const w of terms) { if (lc.includes(w)) score++; }
+      if (score > bestScore) { bestScore = score; bestSnippet = ch; bestDoc = d; }
+    }
+  }
+  if (bestDoc && bestSnippet) {
+    showAns(bestSnippet.slice(0, 320), bestDoc.name);
+    return;
+  }
+  for (const c of t.chips) {
+    const lc = (c[0] + ' ' + c[1]).toLowerCase();
+    if (terms.some(w => lc.includes(w))) {
+      showAns(c[1], c[2]);
+      return;
+    }
+  }
+  showAns(t.customPref + v + t.customSuf, '');
 }
-function handleFiles(files) {
-  for (const f of files) STATE.docs.unshift({name: f.name, meta: Math.max(1, Math.round(f.size/1024)) + ' KB · local'});
+async function handleFiles(files) {
+  for (const f of files) {
+    let content = '';
+    if (/\.(txt|md|csv|json|html|xml)$/i.test(f.name) || (f.type && f.type.startsWith('text/'))) {
+      try { content = (await f.text()).slice(0, 100000); } catch (e) {}
+    }
+    STATE.docs.unshift({name: f.name, meta: Math.max(1, Math.round(f.size/1024)) + ' KB · local', content});
+  }
   renderDocs();
 }
 function delDoc(i) { STATE.docs.splice(i, 1); renderDocs(); }
