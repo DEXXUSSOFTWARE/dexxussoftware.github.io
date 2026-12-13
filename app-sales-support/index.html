@@ -335,14 +335,49 @@ function addQ() {
 }
 function renderDocs() {
   const t = M_I18N[LANG];
-  document.getElementById('m-doc-list').innerHTML = STATE.docs.map((d, i) =>
-    `<div class="doc-row"><div><div style="font-weight:800;font-size:13px">${d.name}</div><div style="font-size:11.5px;color:#64748b">${d.meta}</div></div><button class="btn-sec" onclick="delDoc(${i})">${t.del}</button></div>`
-  ).join('');
+  const list = document.getElementById('m-doc-list');
+  list.textContent = '';
+  STATE.docs.forEach((d, i) => {
+    const row = document.createElement('div');
+    row.className = 'doc-row';
+    const info = document.createElement('div');
+    const nm = document.createElement('div');
+    nm.style.fontWeight = '800';
+    nm.style.fontSize = '13px';
+    nm.textContent = d.name;
+    const mt = document.createElement('div');
+    mt.style.fontSize = '11.5px';
+    mt.style.color = '#64748b';
+    mt.textContent = d.meta;
+    info.appendChild(nm);
+    info.appendChild(mt);
+    const btn = document.createElement('button');
+    btn.className = 'btn-sec';
+    btn.textContent = t.del;
+    btn.addEventListener('click', () => delDoc(i));
+    row.appendChild(info);
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
 }
 function renderQs() {
-  document.getElementById('m-q-list').innerHTML = STATE.qs.map((q, i) =>
-    `<div class="q-item ${q.done ? 'done' : ''}" onclick="toggleQ(${i})"><span class="q-chk">${q.done ? '✓' : ''}</span><span style="font-size:13.5px;line-height:1.45">${q.text}</span></div>`
-  ).join('');
+  const list = document.getElementById('m-q-list');
+  list.textContent = '';
+  STATE.qs.forEach((q, i) => {
+    const item = document.createElement('div');
+    item.className = 'q-item' + (q.done ? ' done' : '');
+    const chk = document.createElement('span');
+    chk.className = 'q-chk';
+    chk.textContent = q.done ? '✓' : '';
+    const txt = document.createElement('span');
+    txt.style.fontSize = '13.5px';
+    txt.style.lineHeight = '1.45';
+    txt.textContent = q.text;
+    item.appendChild(chk);
+    item.appendChild(txt);
+    item.addEventListener('click', () => toggleQ(i));
+    list.appendChild(item);
+  });
 }
 function render() {
   const t = M_I18N[LANG];
