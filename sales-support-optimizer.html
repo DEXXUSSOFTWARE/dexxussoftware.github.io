@@ -557,10 +557,10 @@
         <span id="upg-sub">Einstieg inkl. 1 Platz, 1 Profil &amp; bis 5 Dokumente · jederzeit erweiterbar</span>
       </div>
       <div class="upg-grid">
-        <div class="upg-card" onclick="openPayModal('pro')"><div class="upg-title" id="u1-t">Pro-Wissensbasis</div><div class="upg-desc" id="u1-d">Unbegrenzte PDFs/Handbücher &amp; mehrere Profile (Verkauf + Support + Projekte).</div><div class="upg-price" id="u1-p">+ CHF 99.– einmalig</div></div>
-        <div class="upg-card" onclick="openPayModal('biz')"><div class="upg-title" id="u2-t">Team-Erweiterung</div><div class="upg-desc" id="u2-d">Weitere Arbeitsplätze für Vertrieb &amp; Support-Desk (5er-Pack = CHF 590.– gesamt).</div><div class="upg-price" id="u2-p">+ CHF 120.– / Platz · 5er +410.–</div></div>
-        <div class="upg-card" onclick="openPayModal('team3')"><div class="upg-title" id="u3-t">Live-Übersetzer</div><div class="upg-desc" id="u3-d">Internationaler Einsatz: Fremdsprachige Kundenfragen direkt in Wunschsprache beantworten.</div><div class="upg-price" id="u3-p">+ CHF 79.– einmalig</div></div>
-        <div class="upg-card" onclick="openPayModal('trans')"><div class="upg-title" id="u4-t">Update- &amp; KI-Pass</div><div class="upg-desc" id="u4-d">Freiwillig ab dem 2. Jahr für neueste lokale KI-Modelle &amp; Priority-Support.</div><div class="upg-price" id="u4-p">CHF 69.– / Jahr (optional)</div></div>
+        <div class="upg-card" onclick="openPayModal('base')"><div class="upg-title" id="u1-t">Standard (bis 50 Seiten)</div><div class="upg-desc" id="u1-d">1 User (1 PC + 1 Mobile), alle 5 Sprachen &amp; bis 50 Seiten Unterlagen inklusive.</div><div class="upg-price" id="u1-p">CHF 180.– einmalig</div></div>
+        <div class="upg-card" onclick="openPayModal('pro')"><div class="upg-title" id="u2-t">Pro (bis 200 Seiten)</div><div class="upg-desc" id="u2-d">Bis 200 Seiten Handbücher, Leitfäden &amp; Preislisten (1 User, 1 PC + 1 Mobile).</div><div class="upg-price" id="u2-p">+ CHF 95.– einmalig</div></div>
+        <div class="upg-card" onclick="openPayModal('biz')"><div class="upg-title" id="u3-t">Business (bis 800 Seiten)</div><div class="upg-desc" id="u3-d">Bis 800 Seiten für komplette Support-Archive &amp; Produktkataloge (1 User).</div><div class="upg-price" id="u3-p">+ CHF 198.– einmalig</div></div>
+        <div class="upg-card" onclick="openPayModal('team3')"><div class="upg-title" id="u4-t">Team-3 (3 User × 2’500 Seiten)</div><div class="upg-desc" id="u4-d">3 vollwertige Lizenzen (3 User · je 1 PC + 1 Mobile) mit jeweils bis 2’500 Seiten.</div><div class="upg-price" id="u4-p">CHF 590.– einmalig</div></div>
       </div>
     </div>
     <div class="mob-sec" id="mobile-app">
@@ -1296,89 +1296,87 @@ function setLang(l) { LANG = I18N[l] ? l : 'de'; document.getElementById('lang-s
 
 const UPG_I18N = {
   de: {
-    h:'Seiten-Stufen & Team-3-Paket (Einmalkauf · kein Abo)', sub:'Basis-Lizenz (180.–) inkl. 1 User & bis 50 Seiten · jederzeit erweiterbar',
+    h:'4 Pakete – Einmalkauf ohne Abo (alle 5 Sprachen inklusive)', sub:'Start mit Standard (bis 50 Seiten) · jederzeit erweiterbar',
     u:[
-      ['Stufe 2 · Pro (200 Seiten)','Bis 200 Seiten Handbücher, Leitfäden & Preislisten (1 User, 1 PC + 1 Mobile).','+ {P_PRO} einmalig'],
-      ['Stufe 3 · Business (800 Seiten)','Bis 800 Seiten für komplette Support-Archive & Produktkataloge (1 User).','+ {P_BIZ} einmalig'],
-      ['Team-3-Paket (3 User × 2’500 Seiten)','3 vollwertige Lizenzen (3 User · je 1 PC + 1 Mobile) mit jeweils bis 2’500 Seiten.','{P_TEAM3} einmalig'],
-      ['KI-Live-Übersetzer','Fremdsprachige Kundenfragen direkt in deiner Wunschsprache beantworten.','+ {P_TRANS} einmalig']
+      ['Standard (bis 50 Seiten)','1 User (1 PC + 1 Mobile), alle 5 Sprachen & bis 50 Seiten Unterlagen inklusive.','{P_BASE} einmalig'],
+      ['Pro (bis 200 Seiten)','Bis 200 Seiten Handbücher, Leitfäden & Preislisten (1 User, 1 PC + 1 Mobile).','+ {P_PRO} einmalig'],
+      ['Business (bis 800 Seiten)','Bis 800 Seiten für komplette Support-Archive & Produktkataloge (1 User).','+ {P_BIZ} einmalig'],
+      ['Team-3 (3 User × 2’500 Seiten)','3 vollwertige Lizenzen (3 User · je 1 PC + 1 Mobile) mit jeweils bis 2’500 Seiten.','{P_TEAM3} einmalig']
     ],
     meter:'{USED} / {LIMIT} Seiten genutzt', meterBtn:'Erweitern →',
     limitMsg:'Limit von {LIMIT} Seiten erreicht – erweitere jetzt auf 200, 800 oder 2’500 Seiten (Team-3).',
     pmTitle:'SALES & SUPPORT OPTIMIZER · Lizenz & Pakete',
-    pmDesc:'Einmalkauf inkl. MwSt. für PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android). Firmenrechnung via info@avotec.ch.',
+    pmDesc:'Einmalkauf inkl. MwSt. für PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android) · alle 5 Sprachen inklusive. Firmenrechnung via info@avotec.ch.',
     pmMob:'Mobile-App öffnen (iOS & Android) →', pmKeyLbl:'Bereits gekauft? Lizenzschlüssel aktivieren:', pmAct:'Aktivieren',
     pmOk:'✓ Lizenz aktiviert – Vollversion freigeschaltet.', pmErr:'Bitte gültigen Lizenzschlüssel eingeben (z. B. SSO-XXXX-XXXX).'
   },
   en: {
-    h:'Page Tiers & 3-User Team Pack (One-Time · No Subscription)', sub:'Starter license includes 1 user & up to 50 pages · expand anytime',
+    h:'4 Packages – One-Time Purchase, No Subscription (All 5 Languages Included)', sub:'Start with Standard (up to 50 pages) · expand anytime',
     u:[
-      ['Tier 2 · Pro (200 pages)','Up to 200 pages of manuals, playbooks & price lists (1 user, 1 PC + 1 Mobile).','+ {P_PRO} one-time'],
-      ['Tier 3 · Business (800 pages)','Up to 800 pages for full support archives & product catalogs (1 user).','+ {P_BIZ} one-time'],
-      ['Team-3 Pack (3 Users × 2,500 pages)','3 full licenses (3 users · 1 PC + 1 Mobile each) with up to 2,500 pages per user.','{P_TEAM3} one-time'],
-      ['AI Live Translator','Answer foreign-language client questions instantly in your preferred language.','+ {P_TRANS} one-time']
+      ['Standard (up to 50 pages)','1 user (1 PC + 1 Mobile), all 5 languages & up to 50 pages of materials included.','{P_BASE} one-time'],
+      ['Pro (up to 200 pages)','Up to 200 pages of manuals, playbooks & price lists (1 user, 1 PC + 1 Mobile).','+ {P_PRO} one-time'],
+      ['Business (up to 800 pages)','Up to 800 pages for full support archives & product catalogs (1 user).','+ {P_BIZ} one-time'],
+      ['Team-3 (3 Users × 2,500 pages)','3 full licenses (3 users · 1 PC + 1 Mobile each) with up to 2,500 pages per user.','{P_TEAM3} one-time']
     ],
     meter:'{USED} / {LIMIT} pages used', meterBtn:'Upgrade →',
     limitMsg:'{LIMIT}-page limit reached — upgrade now to 200, 800, or 2,500 pages (Team-3).',
-    pmTitle:'SALES & SUPPORT OPTIMIZER · License & Packs',
-    pmDesc:'One-time purchase incl. tax for PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android). Company invoice via info@avotec.ch.',
+    pmTitle:'SALES & SUPPORT OPTIMIZER · License & Packages',
+    pmDesc:'One-time purchase incl. tax for PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android) · all 5 languages included. Company invoice via info@avotec.ch.',
     pmMob:'Open Mobile App (iOS & Android) →', pmKeyLbl:'Already purchased? Activate license key:', pmAct:'Activate',
     pmOk:'✓ License activated — full version unlocked.', pmErr:'Please enter a valid license key (e.g. SSO-XXXX-XXXX).'
   },
   fr: {
-    h:'Paliers de pages & Pack Équipe 3 utilisateurs (achat unique)', sub:'Licence de base inclut 1 utilisateur & jusqu’à 50 pages · extensible à tout moment',
+    h:'4 Packs – Achat unique sans abonnement (5 langues incluses)', sub:'Démarrage avec Standard (jusqu’à 50 pages) · extensible à tout moment',
     u:[
-      ['Palier 2 · Pro (200 pages)','Jusqu’à 200 pages de manuels, guides & tarifs (1 utilisateur, 1 PC + 1 Mobile).','+ {P_PRO} unique'],
-      ['Palier 3 · Business (800 pages)','Jusqu’à 800 pages pour archives support & catalogues (1 utilisateur).','+ {P_BIZ} unique'],
-      ['Pack Équipe 3 (3 users × 2’500 pages)','3 licences complètes (3 utilisateurs · 1 PC + 1 Mobile chacun) jusqu’à 2’500 pages/user.','{P_TEAM3} unique'],
-      ['Traducteur IA en direct','Répondez aux questions étrangères instantanément dans votre langue.','+ {P_TRANS} unique']
+      ['Standard (jusqu’à 50 pages)','1 utilisateur (1 PC + 1 Mobile), 5 langues & jusqu’à 50 pages incluses.','{P_BASE} unique'],
+      ['Pro (jusqu’à 200 pages)','Jusqu’à 200 pages de manuels, guides & tarifs (1 utilisateur, 1 PC + 1 Mobile).','+ {P_PRO} unique'],
+      ['Business (jusqu’à 800 pages)','Jusqu’à 800 pages pour archives support & catalogues (1 utilisateur).','+ {P_BIZ} unique'],
+      ['Team-3 (3 users × 2’500 pages)','3 licences complètes (3 utilisateurs · 1 PC + 1 Mobile chacun) jusqu’à 2’500 pages/user.','{P_TEAM3} unique']
     ],
     meter:'{USED} / {LIMIT} pages utilisées', meterBtn:'Étendre →',
-    limitMsg:'Limite de {LIMIT} pages atteinte – passez à 200, 800 ou 2’500 pages (Pack 3).',
+    limitMsg:'Limite de {LIMIT} pages atteinte – passez à 200, 800 ou 2’500 pages (Team-3).',
     pmTitle:'SALES & SUPPORT OPTIMIZER · Licence & Packs',
-    pmDesc:'Achat unique TVA incluse pour PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android). Facture entreprise via info@avotec.ch.',
+    pmDesc:'Achat unique TVA incluse pour PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android) · 5 langues incluses. Facture via info@avotec.ch.',
     pmMob:'Ouvrir l’app Mobile (iOS & Android) →', pmKeyLbl:'Déjà acheté ? Activer la clé de licence :', pmAct:'Activer',
     pmOk:'✓ Licence activée – version complète débloquée.', pmErr:'Veuillez saisir une clé de licence valide (ex. SSO-XXXX-XXXX).'
   },
   it: {
-    h:'Livelli pagine & Pack Team 3 Utenti (acquisto unico)', sub:'Licenza base include 1 utente & fino a 50 pagine · espandibile sempre',
+    h:'4 Pacchetti – Acquisto unico senza abbonamento (5 lingue incluse)', sub:'Inizia con Standard (fino a 50 pagine) · espandibile sempre',
     u:[
-      ['Livello 2 · Pro (200 pagine)','Fino a 200 pagine di manuali, guide e listini (1 utente, 1 PC + 1 Mobile).','+ {P_PRO} una tantum'],
-      ['Livello 3 · Business (800 pagine)','Fino a 800 pagine per archivi supporto e cataloghi (1 utente).','+ {P_BIZ} una tantum'],
-      ['Pack Team 3 (3 utenti × 2’500 pagine)','3 licenze complete (3 utenti · 1 PC + 1 Mobile ciascuno) fino a 2’500 pagine/utente.','{P_TEAM3} una tantum'],
-      ['Traduttore IA Live','Rispondi alle domande in lingua estera direttamente nella tua lingua.','+ {P_TRANS} una tantum']
+      ['Standard (fino a 50 pagine)','1 utente (1 PC + 1 Mobile), 5 lingue e fino a 50 pagine incluse.','{P_BASE} una tantum'],
+      ['Pro (fino a 200 pagine)','Fino a 200 pagine di manuali, guide e listini (1 utente, 1 PC + 1 Mobile).','+ {P_PRO} una tantum'],
+      ['Business (fino a 800 pagine)','Fino a 800 pagine per archivi supporto e cataloghi (1 utente).','+ {P_BIZ} una tantum'],
+      ['Team-3 (3 utenti × 2’500 pagine)','3 licenze complete (3 utenti · 1 PC + 1 Mobile ciascuno) fino a 2’500 pagine/utente.','{P_TEAM3} una tantum']
     ],
     meter:'{USED} / {LIMIT} pagine usate', meterBtn:'Espandi →',
-    limitMsg:'Limite di {LIMIT} pagine raggiunto – passa a 200, 800 o 2’500 pagine (Team 3).',
+    limitMsg:'Limite di {LIMIT} pagine raggiunto – passa a 200, 800 o 2’500 pagine (Team-3).',
     pmTitle:'SALES & SUPPORT OPTIMIZER · Licenza & Pacchetti',
-    pmDesc:'Acquisto unico IVA inclusa per PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android). Fattura via info@avotec.ch.',
+    pmDesc:'Acquisto unico IVA inclusa per PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Mobile (Apple iOS & Android) · 5 lingue incluse. Fattura via info@avotec.ch.',
     pmMob:'Apri App Mobile (iOS & Android) →', pmKeyLbl:'Già acquistato? Attiva chiave di licenza:', pmAct:'Attiva',
     pmOk:'✓ Licenza attivata – versione completa sbloccata.', pmErr:'Inserisci una chiave di licenza valida (es. SSO-XXXX-XXXX).'
   },
   es: {
-    h:'Niveles de páginas y Pack Equipo 3 Usuarios (pago único)', sub:'Licencia base incluye 1 usuario y hasta 50 páginas · ampliable cuando quieras',
+    h:'4 Paquetes – Pago único sin suscripción (5 idiomas incluidos)', sub:'Empieza con Standard (hasta 50 páginas) · ampliable cuando quieras',
     u:[
-      ['Nivel 2 · Pro (200 páginas)','Hasta 200 páginas de manuales, guiones y tarifas (1 usuario, 1 PC + 1 Móvil).','+ {P_PRO} pago único'],
-      ['Nivel 3 · Business (800 páginas)','Hasta 800 páginas para archivos de soporte y catálogos (1 usuario).','+ {P_BIZ} pago único'],
-      ['Pack Equipo 3 (3 usuarios × 2.500 pág.)','3 licencias completas (3 usuarios · 1 PC + 1 Móvil cada uno) hasta 2.500 páginas/usuario.','{P_TEAM3} pago único'],
-      ['Traductor IA en vivo','Responde preguntas en otro idioma al instante en tu idioma preferido.','+ {P_TRANS} pago único']
+      ['Standard (hasta 50 páginas)','1 usuario (1 PC + 1 Móvil), 5 idiomas y hasta 50 páginas incluidas.','{P_BASE} pago único'],
+      ['Pro (hasta 200 páginas)','Hasta 200 páginas de manuales, guiones y tarifas (1 usuario, 1 PC + 1 Móvil).','+ {P_PRO} pago único'],
+      ['Business (hasta 800 páginas)','Hasta 800 páginas para archivos de soporte y catálogos (1 usuario).','+ {P_BIZ} pago único'],
+      ['Team-3 (3 usuarios × 2.500 pág.)','3 licencias completas (3 usuarios · 1 PC + 1 Móvil cada uno) hasta 2.500 páginas/usuario.','{P_TEAM3} pago único']
     ],
     meter:'{USED} / {LIMIT} páginas usadas', meterBtn:'Ampliar →',
-    limitMsg:'Límite de {LIMIT} páginas alcanzado – amplía a 200, 800 o 2.500 páginas (Pack 3).',
-    pmTitle:'SALES & SUPPORT OPTIMIZER · Licencia y Packs',
-    pmDesc:'Pago único con IVA incluido para PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Móvil (Apple iOS y Android). Factura en info@avotec.ch.',
+    limitMsg:'Límite de {LIMIT} páginas alcanzado – amplía a 200, 800 o 2.500 páginas (Team-3).',
+    pmTitle:'SALES & SUPPORT OPTIMIZER · Licencia y Paquetes',
+    pmDesc:'Pago único con IVA incluido para PC (Windows 10/11, macOS 11–15, Chrome/Edge) + Móvil (Apple iOS y Android) · 5 idiomas incluidos. Factura en info@avotec.ch.',
     pmMob:'Abrir App Móvil (iOS y Android) →', pmKeyLbl:'¿Ya compraste? Activa tu clave de licencia:', pmAct:'Activar',
     pmOk:'✓ Licencia activada – versión completa desbloqueada.', pmErr:'Introduce una clave de licencia válida (ej. SSO-XXXX-XXXX).'
   }
 };
 const SSO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
 const PAY_PKGS = {
-  base:  { chf: 180, eur: 180, usd: 189, inv: "SALES & SUPPORT OPTIMIZER – Basis (1 User, 50 Seiten)", lbl: { de:'Basis-Lizenz (1 User · bis 50 Seiten)', en:'Starter License (1 User · up to 50 pages)', fr:'Licence de base (1 user · jusqu’à 50 pages)', it:'Licenza Base (1 utente · fino a 50 pagine)', es:'Licencia Base (1 usuario · hasta 50 páginas)' } },
-  pro:   { chf: 95,  eur: 95,  usd: 99,  inv: "SALES & SUPPORT OPTIMIZER – Pro Upgrade (bis 200 Seiten)", lbl: { de:'Stufe 2 · Pro-Upgrade (bis 200 Seiten)', en:'Tier 2 · Pro Upgrade (up to 200 pages)', fr:'Palier 2 · Extension Pro (200 pages)', it:'Livello 2 · Upgrade Pro (200 pagine)', es:'Nivel 2 · Ampliación Pro (200 páginas)' } },
-  biz:   { chf: 198, eur: 198, usd: 209, inv: "SALES & SUPPORT OPTIMIZER – Business Upgrade (bis 800 Seiten)", lbl: { de:'Stufe 3 · Business-Upgrade (bis 800 Seiten)', en:'Tier 3 · Business Upgrade (up to 800 pages)', fr:'Palier 3 · Extension Business (800 pages)', it:'Livello 3 · Upgrade Business (800 pagine)', es:'Nivel 3 · Ampliación Business (800 páginas)' } },
-  team3: { chf: 590, eur: 590, usd: 620, inv: "SALES & SUPPORT OPTIMIZER – Team-3-Paket (3 User, je 2500 Seiten)", lbl: { de:'Team-3-Paket (3 Lizenzen · je bis 2’500 Seiten)', en:'Team-3 Pack (3 Licenses · 2,500 pages each)', fr:'Pack Équipe 3 (3 licences · 2’500 pages/user)', it:'Pack Team 3 (3 licenze · 2’500 pagine/utente)', es:'Pack Equipo 3 (3 licencias · 2.500 pág./usuario)' } },
-  trans: { chf: 79,  eur: 79,  usd: 85,  inv: "SALES & SUPPORT OPTIMIZER – KI-Live-Übersetzer Upgrade", lbl: { de:'Upgrade: KI-Live-Übersetzer', en:'Upgrade: AI Live Translator', fr:'Extension : Traducteur IA en direct', it:'Upgrade: Traduttore IA Live', es:'Ampliación: Traductor IA en vivo' } },
-  pass:  { chf: 69,  eur: 69,  usd: 75,  inv: "SALES & SUPPORT OPTIMIZER – Update- & KI-Pass (1 Jahr)", lbl: { de:'Optional: Update- & KI-Pass (1 Jahr)', en:'Optional: Update & AI Pass (1 year)', fr:'Option : Pass Mises à jour & IA (1 an)', it:'Opzionale: Pass Aggiornamenti & IA (1 anno)', es:'Opcional: Pase Actualizaciones e IA (1 año)' } }
+  base:  { chf: 180, eur: 180, usd: 189, inv: "SALES & SUPPORT OPTIMIZER – Standard (1 User, 50 Seiten)", lbl: { de:'Standard (1 User · bis 50 Seiten)', en:'Standard (1 User · up to 50 pages)', fr:'Standard (1 user · jusqu’à 50 pages)', it:'Standard (1 utente · fino a 50 pagine)', es:'Standard (1 usuario · hasta 50 páginas)' } },
+  pro:   { chf: 95,  eur: 95,  usd: 99,  inv: "SALES & SUPPORT OPTIMIZER – Pro Upgrade (bis 200 Seiten)", lbl: { de:'Pro-Upgrade (bis 200 Seiten)', en:'Pro Upgrade (up to 200 pages)', fr:'Extension Pro (jusqu’à 200 pages)', it:'Upgrade Pro (fino a 200 pagine)', es:'Ampliación Pro (hasta 200 páginas)' } },
+  biz:   { chf: 198, eur: 198, usd: 209, inv: "SALES & SUPPORT OPTIMIZER – Business Upgrade (bis 800 Seiten)", lbl: { de:'Business-Upgrade (bis 800 Seiten)', en:'Business Upgrade (up to 800 pages)', fr:'Extension Business (jusqu’à 800 pages)', it:'Upgrade Business (fino a 800 pagine)', es:'Ampliación Business (hasta 800 páginas)' } },
+  team3: { chf: 590, eur: 590, usd: 620, inv: "SALES & SUPPORT OPTIMIZER – Team-3-Paket (3 User, je 2500 Seiten)", lbl: { de:'Team-3 (3 Lizenzen · je bis 2’500 Seiten)', en:'Team-3 (3 Licenses · 2,500 pages each)', fr:'Team-3 (3 licences · 2’500 pages/user)', it:'Team-3 (3 licenze · 2’500 pagine/utente)', es:'Team-3 (3 licencias · 2.500 pág./usuario)' } }
 };
 function getPkgAmt(pkgKey, cur) {
   const p = pkgKey === 'base' ? getActiveBasePrices() : PAY_PKGS[pkgKey];
@@ -1659,7 +1657,7 @@ function renderAll() {
   set('tm3-role', t.tm[6]); set('tm3-name', regNames[2]); set('tm3-q', t.tm[8]);
   const upg = UPG_I18N[LANG] || UPG_I18N.de;
   set('upg-h', upg.h); set('upg-sub', upg.sub.replace('180.–', cInfo.label));
-  const pMap = { '{P_PRO}': fmtPkgPrice('pro', cInfo), '{P_BIZ}': fmtPkgPrice('biz', cInfo), '{P_TEAM3}': fmtPkgPrice('team3', cInfo), '{P_TRANS}': fmtPkgPrice('trans', cInfo) };
+  const pMap = { '{P_BASE}': fmtPkgPrice('base', cInfo), '{P_PRO}': fmtPkgPrice('pro', cInfo), '{P_BIZ}': fmtPkgPrice('biz', cInfo), '{P_TEAM3}': fmtPkgPrice('team3', cInfo) };
   for (let i = 0; i < 4; i++) {
     let pr = upg.u[i][2];
     Object.keys(pMap).forEach(k => { pr = pr.replace(k, pMap[k]); });
