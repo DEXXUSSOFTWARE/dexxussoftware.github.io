@@ -198,8 +198,8 @@ const M_I18N = {
     copyConsent:'Chat-Text kopieren', copiedConsent:'✓ Kopiert – in Chat einfügen',
     consentYes:'✓ Ja, erlaubt', consentNo:'✕ Nein (ohne Speichern)',
     rapTitle:'Text-Rapport', rapEmpty:'Noch keine Aufzeichnung aktiv. Bitte zuerst im Live-Cockpit die Einwilligung des Gesprächspartners bestätigen.',
-    rapStart:'Einwilligung: Gesprächspartner hat Text-Aufzeichnung (Schulungs-/Dokumentationszwecke) bestätigt.',
-    rapQ:'Frage: ', rapA:'Antwort: ', copyRap:'Rapport kopieren', copiedRap:'✓ Rapport kopiert', dlRap:'Als TXT speichern', newCall:'Neues Gespräch',
+    rapStart:'Einwilligung bestätigt:',
+    rapQ:'Frage: ', rapA:'Antwort: ', copyRap:'Rapport kopieren', copiedRap:'✓ Rapport kopiert', dlRap:'Als TXT speichern', newCall:'Neues Gespräch', newCallConfirm:'Laufenden Text-Rapport löschen und ein neues Gespräch starten?',
     tip:'<b>Bildschirmteilen-Schutz:</b> Immer nur einzelnes Fenster teilen – nie den gesamten Bildschirm.',
     ansLbl:'SOFORT-ANTWORT', ph:'Stichwort oder Kundenfrage eintippen...', ask:'Antwort',
     pitchBtn:'★ Kurzvorstellung', qQuick:'Fragen an Kunden',
@@ -233,8 +233,8 @@ const M_I18N = {
     copyConsent:'Copy chat text', copiedConsent:'✓ Copied – paste in chat',
     consentYes:'✓ Yes, allowed', consentNo:'✕ No (do not save)',
     rapTitle:'Text Transcript', rapEmpty:'No recording active yet. Please confirm the client’s consent in the Live Cockpit first.',
-    rapStart:'Consent: Client confirmed text recording (training/documentation purposes).',
-    rapQ:'Question: ', rapA:'Answer: ', copyRap:'Copy transcript', copiedRap:'✓ Transcript copied', dlRap:'Save as TXT', newCall:'New call',
+    rapStart:'Consent confirmed:',
+    rapQ:'Question: ', rapA:'Answer: ', copyRap:'Copy transcript', copiedRap:'✓ Transcript copied', dlRap:'Save as TXT', newCall:'New call', newCallConfirm:'Clear current transcript and start a new call?',
     tip:'<b>Screen-sharing safety:</b> Share only a single window—never your entire screen.',
     ansLbl:'INSTANT ANSWER', ph:'Type keyword or client question...', ask:'Answer',
     pitchBtn:'★ Short Pitch', qQuick:'Client Questions',
@@ -268,8 +268,8 @@ const M_I18N = {
     copyConsent:'Copier texte chat', copiedConsent:'✓ Copié – coller dans le chat',
     consentYes:'✓ Oui, autorisé', consentNo:'✕ Non (sans enregistrer)',
     rapTitle:'Rapport texte', rapEmpty:'Aucun enregistrement actif. Confirmez d’abord le consentement dans le Cockpit Live.',
-    rapStart:'Consentement : Le client a confirmé l’enregistrement texte (formation/documentation).',
-    rapQ:'Question : ', rapA:'Réponse : ', copyRap:'Copier le rapport', copiedRap:'✓ Rapport copié', dlRap:'Enregistrer TXT', newCall:'Nouvel appel',
+    rapStart:'Consentement confirmé :',
+    rapQ:'Question : ', rapA:'Réponse : ', copyRap:'Copier le rapport', copiedRap:'✓ Rapport copié', dlRap:'Enregistrer TXT', newCall:'Nouvel appel', newCallConfirm:'Effacer le rapport actuel et démarrer un nouvel appel ?',
     tip:'<b>Partage d’écran :</b> Ne partagez qu’une seule fenêtre – jamais tout votre écran.',
     ansLbl:'RÉPONSE INSTANTANÉE', ph:'Saisir un mot-clé ou une question...', ask:'Réponse',
     pitchBtn:'★ Présentation', qQuick:'Questions client',
@@ -303,8 +303,8 @@ const M_I18N = {
     copyConsent:'Copia testo chat', copiedConsent:'✓ Copiato – incolla in chat',
     consentYes:'✓ Sì, consentito', consentNo:'✕ No (senza salvare)',
     rapTitle:'Rapporto testuale', rapEmpty:'Nessuna registrazione attiva. Conferma prima il consenso nel Cockpit Live.',
-    rapStart:'Consenso: Il cliente ha confermato la registrazione testuale (formazione/documentazione).',
-    rapQ:'Domanda: ', rapA:'Risposta: ', copyRap:'Copia rapporto', copiedRap:'✓ Rapporto copiato', dlRap:'Salva TXT', newCall:'Nuova chiamata',
+    rapStart:'Consenso confermato:',
+    rapQ:'Domanda: ', rapA:'Risposta: ', copyRap:'Copia rapporto', copiedRap:'✓ Rapporto copiato', dlRap:'Salva TXT', newCall:'Nuova chiamata', newCallConfirm:'Cancellare il rapporto attuale e iniziare una nuova chiamata?',
     tip:'<b>Condivisione schermo:</b> Condividi sempre una sola finestra – mai tutto lo schermo.',
     ansLbl:'RISPOSTA IMMEDIATA', ph:'Digita parola chiave o domanda...', ask:'Risposta',
     pitchBtn:'★ Presentazione', qQuick:'Domande cliente',
@@ -338,8 +338,8 @@ const M_I18N = {
     copyConsent:'Copiar texto chat', copiedConsent:'✓ Copiado – pegar en el chat',
     consentYes:'✓ Sí, permitido', consentNo:'✕ No (sin guardar)',
     rapTitle:'Informe de texto', rapEmpty:'No hay grabación activa. Confirma primero el consentimiento en la Cabina Live.',
-    rapStart:'Consentimiento: El cliente confirmó el registro en texto (formación/documentación).',
-    rapQ:'Pregunta: ', rapA:'Respuesta: ', copyRap:'Copiar informe', copiedRap:'✓ Informe copiado', dlRap:'Guardar TXT', newCall:'Nueva llamada',
+    rapStart:'Consentimiento confirmado:',
+    rapQ:'Pregunta: ', rapA:'Respuesta: ', copyRap:'Copiar informe', copiedRap:'✓ Informe copiado', dlRap:'Guardar TXT', newCall:'Nueva llamada', newCallConfirm:'¿Borrar el informe actual e iniciar una nueva llamada?',
     tip:'<b>Pantalla compartida:</b> Comparte siempre una sola ventana, nunca toda la pantalla.',
     ansLbl:'RESPUESTA INSTANTÁNEA', ph:'Escribe palabra clave o pregunta...', ask:'Respuesta',
     pitchBtn:'★ Presentación', qQuick:'Preguntas cliente',
@@ -392,9 +392,11 @@ function copyConsent() {
 }
 function setConsent(allowed) {
   const t = M_I18N[LANG];
+  if (allowed && STATE.recordingAllowed) return;
   STATE.recordingAllowed = !!allowed;
   if (allowed) {
-    STATE.rapport = ['[' + timeStamp() + '] ' + t.rapStart];
+    const usedTxt = (document.getElementById('m-consent-txt').value || t.consentDef).trim();
+    STATE.rapport = ['[' + timeStamp() + '] ' + t.rapStart + ' ' + usedTxt];
   } else {
     STATE.rapport = [];
   }
@@ -436,6 +438,7 @@ function downloadRapport() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function newCall() {
+  if (STATE.rapport.length && !confirm(M_I18N[LANG].newCallConfirm)) return;
   STATE.recordingAllowed = false;
   STATE.rapport = [];
   renderConsentState();
