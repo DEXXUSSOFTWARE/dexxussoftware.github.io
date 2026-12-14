@@ -507,16 +507,15 @@ function toggleMic() {
   recognition.continuous = true;
   recognition.interimResults = true;
   recognition.onresult = (ev) => {
-    let transcript = '', isFinal = false;
+    let finalText = '', interimText = '';
     for (let i = ev.resultIndex; i < ev.results.length; i++) {
-      transcript += ev.results[i][0].transcript;
-      if (ev.results[i].isFinal) isFinal = true;
+      if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+      else interimText += ev.results[i][0].transcript;
     }
-    const clean = transcript.trim();
-    if (clean) {
-      document.getElementById('m-heard-box').textContent = '«' + clean + '»';
-      if (isFinal) askQuestionText(clean);
-    }
+    const display = (finalText + interimText).trim();
+    if (display) document.getElementById('m-heard-box').textContent = '«' + display + '»';
+    const finalClean = finalText.trim();
+    if (finalClean) askQuestionText(finalClean);
   };
   recognition.onerror = () => stopMic();
   recognition.onend = () => { if (listening) { try { recognition.start(); } catch (_) { stopMic(); } } };
