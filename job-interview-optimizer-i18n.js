@@ -6,6 +6,8 @@ window.JIO_FULL_I18N = {
     langAria: 'Sprache wählen',
     eyebrow: 'KI-ASSISTENT FÜR BEWERBUNGEN · MOBILE & PC',
     previewLink: 'Interaktive Klick-Vorschau ansehen →',
+    heroVidEyebrow: 'Erklärvideo · 3:08 Min. · Deutsch',
+    heroVidSub: 'Fragen des Interviewers werden live in Text umgewandelt – passende Antworten erscheinen sofort zum Ablesen auf deinem Bildschirm.',
     starsAria: '5 von 5 Sternen',
     // Tab 6: Wegweiser
     wwHeadTitle: 'Meine Interview-Antworten (Antwort-Set ausfüllen)',
@@ -239,6 +241,8 @@ window.JIO_FULL_I18N = {
     langAria: 'Select language',
     eyebrow: 'AI INTERVIEW ASSISTANT · MOBILE & PC',
     previewLink: 'View interactive click preview →',
+    heroVidEyebrow: 'Explainer video · 3:08 min · German',
+    heroVidSub: 'Interviewer questions are transcribed live into text – tailored answers appear immediately on your screen to read aloud.',
     starsAria: '5 out of 5 stars',
     wwHeadTitle: 'My Interview Answers (Fill in Answer Set)',
     wwHeadSub: 'Enter your answers here once – during the live interview they are <b>detected automatically via audio/chat</b> and displayed large right below your webcam.',
@@ -461,6 +465,8 @@ window.JIO_FULL_I18N = {
     langAria: 'Choisir la langue',
     eyebrow: 'ASSISTANT IA D’ENTRETIEN · MOBILE & PC',
     previewLink: 'Voir l’aperçu interactif →',
+    heroVidEyebrow: 'Vidéo explicative · 3:08 min · Allemand',
+    heroVidSub: 'Les questions du recruteur sont transcrites en direct en texte – des réponses adaptées s’affichent immédiatement à lire sur votre écran.',
     starsAria: '5 étoiles sur 5',
     wwHeadTitle: 'Mes réponses d’entretien (Remplir le jeu de réponses)',
     wwHeadSub: 'Saisissez vos réponses une fois ici – en direct, elles sont <b>détectées automatiquement par audio/chat</b> et affichées en grand sous votre caméra.',
@@ -683,6 +689,8 @@ window.JIO_FULL_I18N = {
     langAria: 'Scegli lingua',
     eyebrow: 'ASSISTENTE IA PER COLLOQUI · MOBILE & PC',
     previewLink: 'Vedi anteprima interattiva →',
+    heroVidEyebrow: 'Video esplicativo · 3:08 min · Tedesco',
+    heroVidSub: 'Le domande del selezionatore vengono trascritte dal vivo in testo – risposte mirate appaiono subito da leggere sul tuo schermo.',
     starsAria: '5 stelle su 5',
     wwHeadTitle: 'Le mie risposte al colloquio (Compila il set)',
     wwHeadSub: 'Inserisci qui le tue risposte una sola volta – durante il colloquio live vengono <b>riconosciute automaticamente via audio/chat</b> e mostrate in grande sotto la webcam.',
@@ -905,6 +913,8 @@ window.JIO_FULL_I18N = {
     langAria: 'Elegir idioma',
     eyebrow: 'ASISTENTE IA DE ENTREVISTAS · MÓVIL Y PC',
     previewLink: 'Ver vista previa interactiva →',
+    heroVidEyebrow: 'Vídeo explicativo · 3:08 min · Alemán',
+    heroVidSub: 'Las preguntas del entrevistador se transcriben en directo a texto – respuestas adecuadas aparecen al instante para leer en tu pantalla.',
     starsAria: '5 de 5 estrellas',
     wwHeadTitle: 'Mis respuestas de entrevista (Completar set)',
     wwHeadSub: 'Escribe tus respuestas aquí una sola vez – en la entrevista en vivo se <b>detectan automáticamente por audio/chat</b> y aparecen en grande justo debajo de tu cámara.',
@@ -1141,6 +1151,8 @@ window.applyFullI18n = function(key) {
   setAttr('#v5-lang', 'aria-label', t.langAria);
   setText('.v4-eyebrow', t.eyebrow);
   setText('.v4-preview-link', t.previewLink);
+  setText('#hero-vid-eyebrow', t.heroVidEyebrow);
+  setText('#hero-vid-sub', t.heroVidSub);
   document.querySelectorAll('.v5-stars').forEach(el => el.setAttribute('aria-label', t.starsAria));
 
   // Tab 6
