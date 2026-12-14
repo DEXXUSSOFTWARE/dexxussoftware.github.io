@@ -499,7 +499,15 @@ function renderMicBtn() {
 }
 function stopMic() {
   listening = false;
-  if (recognition) { try { recognition.onend = null; recognition.stop(); } catch (_) {} recognition = null; }
+  if (recognition) {
+    try {
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      recognition.abort();
+    } catch (_) {}
+    recognition = null;
+  }
   renderMicBtn();
 }
 function toggleMic() {
