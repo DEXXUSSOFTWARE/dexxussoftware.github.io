@@ -786,7 +786,7 @@
         </div>
         <div style="position:relative;border-radius:12px;overflow:hidden;background:#0f172a;aspect-ratio:16/9">
           <video controls playsinline preload="metadata" poster="media/DEXXUS_Job_Interview_Optimizer_poster.jpg" style="display:block;width:100%;height:100%;object-fit:contain;background:#0f172a">
-            <source src="media/DEXXUS_Job_Interview_Optimizer.mp4" type="video/mp4">
+            <source src="media/DEXXUS_Job_Interview_Optimizer.mp4?v=20261214" type="video/mp4">
           </video>
         </div>
       </section>
@@ -2011,37 +2011,6 @@ function updateV2LocalizedPeople(code) {
             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 9px"><b style="color:#0f172a;display:block">Browser</b>Chrome &amp; Edge (aktuell)</div>
           </div>
         </div>
-
-        <div class="legal-grid">
-          <div class="legal-box" style="background:#f8fafc">
-            <h3>Anbieter &amp; Info (Impressum)</h3>
-            <p style="margin:0 0 8px;font-size:12.5px;color:#334155;line-height:1.5">
-              <b>avotec AG</b><br>
-              Abteilung <b>xxyxx</b> <i>(Platzhalter Abteilungsname)</i><br>
-              Wangen ZH · Schweiz
-            </p>
-            <p style="margin:0 0 8px;font-size:12.5px;color:#334155;line-height:1.5">
-              Ein Service von <b>DEXXUS&reg;</b> &middot; Swiss Made<br>
-              Kontakt &amp; Support: <b>info@avotec.ch</b>
-            </p>
-            <div style="font-size:11.5px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:8px;margin-top:8px">
-              Entwickelt in der Schweiz für faire, einfache und bezahlbare Bewerbungs-Unterstützung ohne Abo-Falle.
-            </div>
-          </div>
-
-          <div class="legal-box" id="jio-agb">
-            <h3>Allgemeine Geschäftsbedingungen (AGB – Kurzfassung)</h3>
-            <div class="agb-list">
-              <div><b>1. Geltungsbereich &amp; Produkt:</b> Diese AGB gelten für den Kauf und die Nutzung der Software <i>JOB INTERVIEW OPTIMIZER</i> (avotec AG, Abteilung xxyxx).</div>
-              <div><b>2. Gratis-Download &amp; Einmalkauf:</b> Download und Vorschau-Modus sind kostenlos. Die Freischaltung aller Funktionen erfolgt per Einmalzahlung (CHF 49.00 inkl. MwSt., kein automatisches Abo) und gilt gemeinsam für Mobile und PC (unbegrenzte Nutzung – lokale Dokumente/Checkliste + blitzschnelle Anbindung an Online-KI nach Wahl des Nutzers).</div>
-              <div><b>3. Datenschutz (CH-DSG):</b> Persönliche Dokumente (Lebenslauf, Zeugnisse, Notizen) bleiben beim Nutzer und werden ausschliesslich zur Erstellung der gewünschten Interview-Antworten verarbeitet. Keine Weitergabe an Dritte zu Werbezwecken.</div>
-              <div><b>4. Eigenverantwortung &amp; Haftung:</b> Die App ist ein persönliches Vorbereitungs- und Formulierungshilfsmittel. Der Nutzer bleibt für seine Aussagen im Gespräch selbst verantwortlich; eine Stellen- oder Zusagen-Garantie besteht nicht.</div>
-              <div><b>5. System-Upgrades &amp; Drittanbieter:</b> Bei Betriebssystem-Upgrades oder Updates von Microsoft (Windows / Teams), Apple (macOS / iOS), Google (Android / Chrome) oder anderen Drittanbietern (z. B. Zoom, Meet) wird keine Garantie für die unveränderte Funktionsfähigkeit einzelner Funktionen übernommen.</div>
-              <div><b>6. Lizenzschutz &amp; Konventionalstrafe:</b> Jede Lizenz ist persönlich, automatisch geräte-geschützt auf <b>1 PC + 1 Mobile</b> und darf weder weitergegeben, geteilt, vervielfältigt noch gewerblich drittgenutzt werden. Bei jeder schuldhaften Lizenzverletzung oder Umgehung der Gerätesperre wird eine <b>Konventionalstrafe von CHF 50'000.– pro Fall</b> fällig (unbeschadet weiterer Schadenersatzansprüche; die Zahlung entbindet nicht von der Unterlassungspflicht).</div>
-              <div><b>7. Anwendbares Recht &amp; Gerichtsstand:</b> Es gilt ausschliesslich Schweizer Recht. Gerichtsstand ist am Sitz der avotec AG im Kanton Zürich (soweit gesetzlich zulässig).</div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -2098,10 +2067,7 @@ function updateV2LocalizedPeople(code) {
 const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
 function openJioAgb(e) {
   if (e) e.preventDefault();
-  closePayModal();
-  if (typeof showTab === 'function') showTab('t8');
-  const el = document.getElementById('jio-agb');
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.open('agb.html', '_blank', 'noopener');
 }
 const JIO_PAYREXX_PRICING = {
   dach: { amount: "49.00", currency: "1", country: "204" },
