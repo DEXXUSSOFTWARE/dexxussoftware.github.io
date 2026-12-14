@@ -1,5 +1,5 @@
 /* SALES & SUPPORT OPTIMIZER (Mobile PWA) – Offline-Cache */
-const CACHE = "sso-mobile-v1";
+const CACHE = "sso-mobile-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
