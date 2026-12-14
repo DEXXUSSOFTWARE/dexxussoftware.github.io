@@ -591,14 +591,23 @@ const STOP_WORDS = new Set([
 ]);
 function askQuestionText(v) {
   const t = M_I18N[LANG];
-  const rawTerms = v.toLowerCase().split(/[\s:;?!«»"()\/,-]+/).map(w => w.replace(/^[.,]+|[.,]+$/g, '')).filter(w => w.length >= 3);
+  const rawTerms = v.toLowerCase().split(/[\s:;?!«»"()\/,-]+/).map(w => w.replace(/^[.,]+|[.,]+$/g, '')).filter(w => w.length >= 2);
   const terms = rawTerms.filter(w => !STOP_WORDS.has(w));
   const activeTerms = terms.length ? terms : rawTerms;
   let bestDoc = null, bestSnippet = '', bestScore = 0;
   for (const d of STATE.docs) {
     if (!d.content) continue;
-    const chunks = d.content.split(/\r?\n\s*\r?\n+/).map(s => s.trim()).filter(s => s.length > 20 && !/^={3,}/.test(s) && !/^###/.test(s));
+    const rawBlocks = d.content.split(/\r?\n\s*\r?\n+/).map(s => s.trim()).filter(Boolean);
+    const chunks = [];
+    for (const blk of rawBlocks) {
+      if (blk.length > 650 && /\r?\n/.test(blk)) {
+        for (const ln of blk.split(/\r?\n+/).map(s => s.trim()).filter(Boolean)) chunks.push(ln);
+      } else {
+        chunks.push(blk);
+      }
+    }
     for (const ch of chunks) {
+      if (/^={3,}$/.test(ch) || /^###[^\n]*###$/.test(ch)) continue;
       const lc = ch.toLowerCase();
       const parts = lc.split('[frage:');
       const bodyLc = parts[0] || lc;
