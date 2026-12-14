@@ -466,7 +466,15 @@ function loadState() {
   STATE.docs = [...userDocs, ...t.docs.map(d => ({...d, isDemo: true}))];
   STATE.qs = [...t.questions.map((q, idx) => ({text: q, done: !!demoDone[idx], isDemo: true})), ...userQs];
 }
-function setLang(l) { LANG = M_I18N[l] ? l : 'de'; document.getElementById('lang-sel').value = LANG; loadState(); render(); }
+function setLang(l) {
+  const wasListening = listening;
+  if (wasListening) stopMic();
+  LANG = M_I18N[l] ? l : 'de';
+  document.getElementById('lang-sel').value = LANG;
+  loadState();
+  render();
+  if (wasListening) toggleMic();
+}
 function showTab(id) {
   ['live','files','q','rap'].forEach(k => {
     document.getElementById('p-' + k).classList.toggle('active', k === id);
