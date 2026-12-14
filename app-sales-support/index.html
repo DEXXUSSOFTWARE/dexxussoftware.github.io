@@ -78,13 +78,24 @@
   .bnav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
     background: #ffffff; border-top: 1px solid #e2e8f0;
-    display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
   }
   .bnav button {
-    background: transparent; border: none; font-size: 12px; font-weight: 800;
+    background: transparent; border: none; font-size: 11.5px; font-weight: 800;
     color: #64748b; padding: 6px 4px; cursor: pointer; border-radius: 10px;
   }
   .bnav button.active { color: #ea580c; background: #f8fafc; }
+  .consent-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .consent-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .consent-badge.on { background: #ecfdf5; color: #15803d; border-color: #86efac; }
+  .consent-ta { width: 100%; min-height: 62px; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 12.5px; line-height: 1.4; color: #0f172a; background: #ffffff; resize: vertical; }
+  .consent-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .btn-ok { background: #15803d; color: #ffffff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .rap-log { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; min-height: 140px; max-height: 360px; overflow-y: auto; font-size: 12.5px; line-height: 1.5; color: #0f172a; white-space: pre-wrap; margin-bottom: 10px; }
+  .mic-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .mic-btn { background: #0f172a; color: #ffffff; border: none; border-radius: 12px; padding: 11px 16px; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .mic-btn.recording { background: #dc2626; }
+  .heard-box { flex: 1; min-width: 0; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -99,11 +110,30 @@
   <div class="tip" id="m-tip"></div>
 
   <section id="p-live" class="panel active">
+    <div class="card" id="m-consent-card">
+      <div class="consent-head">
+        <strong id="m-consent-lbl" style="font-size:13px"></strong>
+        <span id="m-consent-badge" class="consent-badge"></span>
+      </div>
+      <textarea id="m-consent-txt" class="consent-ta" oninput="STATE.customConsent=this.value"></textarea>
+      <div class="consent-btns">
+        <button class="btn-sec" id="m-btn-copy-consent" onclick="copyConsent()"></button>
+        <button class="btn-ok" id="m-btn-consent-yes" onclick="setConsent(true)"></button>
+        <button class="btn-sec" id="m-btn-consent-no" onclick="setConsent(false)"></button>
+      </div>
+    </div>
+    <div class="mic-row">
+      <button class="mic-btn" id="m-btn-mic" type="button" onclick="toggleMic()"></button>
+      <div class="heard-box" id="m-heard-box"></div>
+    </div>
     <div class="chips" id="m-chips"></div>
     <div class="ans-box">
       <div class="ans-lbl" id="m-ans-lbl"></div>
       <div class="ans-txt" id="m-ans-txt"></div>
-      <div class="ans-src" id="m-ans-src"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+        <div class="ans-src" id="m-ans-src" style="margin-top:0"></div>
+        <button class="btn-sec" id="m-btn-copy-ans" type="button" onclick="copyAns()" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;"></button>
+      </div>
     </div>
     <div class="card">
       <div class="search-row">
@@ -144,6 +174,21 @@
       </div>
     </div>
   </section>
+
+  <section id="p-rap" class="panel">
+    <div class="card">
+      <div class="consent-head">
+        <strong id="m-rap-title" style="font-size:14px"></strong>
+        <span id="m-rap-state" class="consent-badge"></span>
+      </div>
+      <div id="m-rap-log" class="rap-log"></div>
+      <div class="consent-btns">
+        <button class="btn-or" id="m-btn-copy-rap" onclick="copyRapport()"></button>
+        <button class="btn-sec" id="m-btn-dl-rap" onclick="downloadRapport()"></button>
+        <button class="btn-sec" id="m-btn-new-call" onclick="newCall()"></button>
+      </div>
+    </div>
+  </section>
   <div style="text-align:center;font-size:11.5px;color:#64748b;padding:8px 0 4px">SALES &amp; SUPPORT OPTIMIZER · <a href="https://www.dexxus.ch" target="_blank" rel="noopener" style="color:#64748b;font-weight:700;text-decoration:none">www.dexxus.ch</a></div>
 </div>
 
@@ -151,12 +196,23 @@
   <button id="bn-live" class="active" onclick="showTab('live')"></button>
   <button id="bn-files" onclick="showTab('files')"></button>
   <button id="bn-q" onclick="showTab('q')"></button>
+  <button id="bn-rap" onclick="showTab('rap')"></button>
 </nav>
 
 <script>
 const M_I18N = {
   de: {
-    nav:['Live-Cockpit','Unterlagen','Fragen an Kunden'],
+    speechLang:'de-CH', micStart:'Mikrofon starten', micStop:'■ Mikrofon stoppen', micIdle:'Bereit – klicke auf «Mikrofon starten» oder tippe ein Stichwort ein.', micNoSup:'Spracherkennung in diesem Browser nicht verfügbar – bitte Chrome oder Edge nutzen.',
+    nav:['Live-Cockpit','Unterlagen','Fragen an Kunden','Rapport'],
+    consentLbl:'Einwilligung für Text-Rapport (editierbar)',
+    consentDef:'Sind Sie einverstanden, dass ich unser Gespräch als Text zu Schulungs- und Dokumentationszwecken aufzeichne?',
+    consentOff:'Aufzeichnung: Aus', consentOn:'● Text-Rapport aktiv',
+    copyConsent:'Chat-Text kopieren', copiedConsent:'✓ Kopiert – in Chat einfügen',
+    copyAns:'Kopieren', copiedAns:'✓ Kopiert (Ctrl+V)',
+    consentYes:'✓ Ja, erlaubt', consentNo:'✕ Nein (ohne Speichern)',
+    rapTitle:'Text-Rapport', rapEmpty:'Noch keine Aufzeichnung aktiv. Bitte zuerst im Live-Cockpit die Einwilligung des Gesprächspartners bestätigen.',
+    rapStart:'Einwilligung bestätigt:',
+    rapQ:'Frage: ', rapA:'Antwort: ', copyRap:'Rapport kopieren', copiedRap:'✓ Rapport kopiert', dlRap:'Als TXT speichern', newCall:'Neues Gespräch', newCallConfirm:'Laufenden Text-Rapport löschen und ein neues Gespräch starten?',
     tip:'<b>Bildschirmteilen-Schutz:</b> Immer nur einzelnes Fenster teilen – nie den gesamten Bildschirm.',
     ansLbl:'SOFORT-ANTWORT', ph:'Stichwort oder Kundenfrage eintippen...', ask:'Antwort',
     pitchBtn:'★ Kurzvorstellung', qQuick:'Fragen an Kunden',
@@ -183,7 +239,17 @@ const M_I18N = {
     ]
   },
   en: {
-    nav:['Live Cockpit','Materials','Client Questions'],
+    speechLang:'en-US', micStart:'Start microphone', micStop:'■ Stop microphone', micIdle:'Ready – click “Start microphone” or type a keyword.', micNoSup:'Speech recognition is not available in this browser – please use Chrome or Edge.',
+    nav:['Live Cockpit','Materials','Client Questions','Transcript'],
+    consentLbl:'Consent for Text Transcript (editable)',
+    consentDef:'Do you agree that I record our conversation as text for training and documentation purposes?',
+    consentOff:'Recording: Off', consentOn:'● Transcript active',
+    copyConsent:'Copy chat text', copiedConsent:'✓ Copied – paste in chat',
+    copyAns:'Copy', copiedAns:'✓ Copied (Ctrl+V)',
+    consentYes:'✓ Yes, allowed', consentNo:'✕ No (do not save)',
+    rapTitle:'Text Transcript', rapEmpty:'No recording active yet. Please confirm the client’s consent in the Live Cockpit first.',
+    rapStart:'Consent confirmed:',
+    rapQ:'Question: ', rapA:'Answer: ', copyRap:'Copy transcript', copiedRap:'✓ Transcript copied', dlRap:'Save as TXT', newCall:'New call', newCallConfirm:'Clear current transcript and start a new call?',
     tip:'<b>Screen-sharing safety:</b> Share only a single window—never your entire screen.',
     ansLbl:'INSTANT ANSWER', ph:'Type keyword or client question...', ask:'Answer',
     pitchBtn:'★ Short Pitch', qQuick:'Client Questions',
@@ -210,7 +276,17 @@ const M_I18N = {
     ]
   },
   fr: {
-    nav:['Cockpit Live','Documents','Questions client'],
+    speechLang:'fr-CH', micStart:'Démarrer micro', micStop:'■ Arrêter micro', micIdle:'Prêt – cliquez sur « Démarrer micro » ou saisissez un mot-clé.', micNoSup:'Reconnaissance vocale indisponible dans ce navigateur – utilisez Chrome ou Edge.',
+    nav:['Cockpit Live','Documents','Questions client','Rapport'],
+    consentLbl:'Consentement pour le rapport texte (modifiable)',
+    consentDef:'Acceptez-vous que j’enregistre notre échange sous forme de texte à des fins de formation et de documentation ?',
+    consentOff:'Enregistrement : Arrêt', consentOn:'● Rapport texte actif',
+    copyConsent:'Copier texte chat', copiedConsent:'✓ Copié – coller dans le chat',
+    copyAns:'Copier', copiedAns:'✓ Copié (Ctrl+V)',
+    consentYes:'✓ Oui, autorisé', consentNo:'✕ Non (sans enregistrer)',
+    rapTitle:'Rapport texte', rapEmpty:'Aucun enregistrement actif. Confirmez d’abord le consentement dans le Cockpit Live.',
+    rapStart:'Consentement confirmé :',
+    rapQ:'Question : ', rapA:'Réponse : ', copyRap:'Copier le rapport', copiedRap:'✓ Rapport copié', dlRap:'Enregistrer TXT', newCall:'Nouvel appel', newCallConfirm:'Effacer le rapport actuel et démarrer un nouvel appel ?',
     tip:'<b>Partage d’écran :</b> Ne partagez qu’une seule fenêtre – jamais tout votre écran.',
     ansLbl:'RÉPONSE INSTANTANÉE', ph:'Saisir un mot-clé ou une question...', ask:'Réponse',
     pitchBtn:'★ Présentation', qQuick:'Questions client',
@@ -237,7 +313,17 @@ const M_I18N = {
     ]
   },
   it: {
-    nav:['Cockpit Live','Documenti','Domande cliente'],
+    speechLang:'it-CH', micStart:'Avvia microfono', micStop:'■ Ferma microfono', micIdle:'Pronto – clicca «Avvia microfono» o digita una parola chiave.', micNoSup:'Riconoscimento vocale non disponibile in questo browser – usa Chrome o Edge.',
+    nav:['Cockpit Live','Documenti','Domande cliente','Rapporto'],
+    consentLbl:'Consenso per rapporto testuale (modificabile)',
+    consentDef:'Acconsente alla registrazione testuale della nostra conversazione a fini di formazione e documentazione?',
+    consentOff:'Registrazione: Off', consentOn:'● Rapporto attivo',
+    copyConsent:'Copia testo chat', copiedConsent:'✓ Copiato – incolla in chat',
+    copyAns:'Copia', copiedAns:'✓ Copiato (Ctrl+V)',
+    consentYes:'✓ Sì, consentito', consentNo:'✕ No (senza salvare)',
+    rapTitle:'Rapporto testuale', rapEmpty:'Nessuna registrazione attiva. Conferma prima il consenso nel Cockpit Live.',
+    rapStart:'Consenso confermato:',
+    rapQ:'Domanda: ', rapA:'Risposta: ', copyRap:'Copia rapporto', copiedRap:'✓ Rapporto copiato', dlRap:'Salva TXT', newCall:'Nuova chiamata', newCallConfirm:'Cancellare il rapporto attuale e iniziare una nuova chiamata?',
     tip:'<b>Condivisione schermo:</b> Condividi sempre una sola finestra – mai tutto lo schermo.',
     ansLbl:'RISPOSTA IMMEDIATA', ph:'Digita parola chiave o domanda...', ask:'Risposta',
     pitchBtn:'★ Presentazione', qQuick:'Domande cliente',
@@ -264,7 +350,17 @@ const M_I18N = {
     ]
   },
   es: {
-    nav:['Cabina Live','Documentos','Preguntas cliente'],
+    speechLang:'es-ES', micStart:'Iniciar micrófono', micStop:'■ Detener micrófono', micIdle:'Listo – pulsa «Iniciar micrófono» o escribe una palabra clave.', micNoSup:'Reconocimiento de voz no disponible en este navegador – usa Chrome o Edge.',
+    nav:['Cabina Live','Documentos','Preguntas cliente','Informe'],
+    consentLbl:'Consentimiento para informe de texto (editable)',
+    consentDef:'¿Acepta que registre nuestra conversación en texto con fines de formación y documentación?',
+    consentOff:'Grabación: No', consentOn:'● Informe activo',
+    copyConsent:'Copiar texto chat', copiedConsent:'✓ Copiado – pegar en el chat',
+    copyAns:'Copiar', copiedAns:'✓ Copiado (Ctrl+V)',
+    consentYes:'✓ Sí, permitido', consentNo:'✕ No (sin guardar)',
+    rapTitle:'Informe de texto', rapEmpty:'No hay grabación activa. Confirma primero el consentimiento en la Cabina Live.',
+    rapStart:'Consentimiento confirmado:',
+    rapQ:'Pregunta: ', rapA:'Respuesta: ', copyRap:'Copiar informe', copiedRap:'✓ Informe copiado', dlRap:'Guardar TXT', newCall:'Nueva llamada', newCallConfirm:'¿Borrar el informe actual e iniciar una nueva llamada?',
     tip:'<b>Pantalla compartida:</b> Comparte siempre una sola ventana, nunca toda la pantalla.',
     ansLbl:'RESPUESTA INSTANTÁNEA', ph:'Escribe palabra clave o pregunta...', ask:'Respuesta',
     pitchBtn:'★ Presentación', qQuick:'Preguntas cliente',
@@ -294,7 +390,92 @@ const M_I18N = {
 
 let LANG = ((navigator.language || 'de').toLowerCase().split('-')[0]);
 if (!M_I18N[LANG]) LANG = 'de';
-let STATE = { docs: [], qs: [] };
+let STATE = { docs: [], qs: [], recordingAllowed: false, rapport: [], customConsent: null };
+
+function timeStamp() {
+  const d = new Date();
+  return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+}
+function appendRapport(q, a) {
+  if (!STATE.recordingAllowed) return;
+  const t = M_I18N[LANG];
+  if (q) STATE.rapport.push('[' + timeStamp() + '] ' + t.rapQ + q);
+  if (a) STATE.rapport.push('[' + timeStamp() + '] ' + t.rapA + a);
+  renderRapport();
+}
+function copyAns() {
+  const txt = (document.getElementById('m-ans-txt').textContent || '').trim();
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+  }
+  const btn = document.getElementById('m-btn-copy-ans');
+  if (!btn) return;
+  btn.textContent = M_I18N[LANG].copiedAns;
+  setTimeout(() => { btn.textContent = M_I18N[LANG].copyAns; }, 1800);
+}
+function copyConsent() {
+  const t = M_I18N[LANG];
+  const txt = (document.getElementById('m-consent-txt').value || '').trim();
+  if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).catch(() => {});
+  const btn = document.getElementById('m-btn-copy-consent');
+  btn.textContent = t.copiedConsent;
+  setTimeout(() => { btn.textContent = M_I18N[LANG].copyConsent; }, 2400);
+}
+function setConsent(allowed) {
+  const t = M_I18N[LANG];
+  if (allowed && STATE.recordingAllowed) return;
+  STATE.recordingAllowed = !!allowed;
+  if (allowed) {
+    const usedTxt = (document.getElementById('m-consent-txt').value || t.consentDef).trim();
+    STATE.rapport = ['[' + timeStamp() + '] ' + t.rapStart + ' ' + usedTxt];
+  } else {
+    STATE.rapport = [];
+  }
+  renderConsentState();
+  renderRapport();
+}
+function renderConsentState() {
+  const t = M_I18N[LANG];
+  const b1 = document.getElementById('m-consent-badge');
+  const b2 = document.getElementById('m-rap-state');
+  const txt = STATE.recordingAllowed ? t.consentOn : t.consentOff;
+  [b1, b2].forEach(b => {
+    if (!b) return;
+    b.textContent = txt;
+    b.classList.toggle('on', STATE.recordingAllowed);
+  });
+}
+function renderRapport() {
+  const t = M_I18N[LANG];
+  const el = document.getElementById('m-rap-log');
+  if (!el) return;
+  el.textContent = STATE.rapport.length ? STATE.rapport.join('\n') : t.rapEmpty;
+}
+function copyRapport() {
+  const t = M_I18N[LANG];
+  if (!STATE.rapport.length) return;
+  if (navigator.clipboard) navigator.clipboard.writeText(STATE.rapport.join('\n')).catch(() => {});
+  const btn = document.getElementById('m-btn-copy-rap');
+  btn.textContent = t.copiedRap;
+  setTimeout(() => { btn.textContent = M_I18N[LANG].copyRap; }, 2200);
+}
+function downloadRapport() {
+  if (!STATE.rapport.length) return;
+  const blob = new Blob([STATE.rapport.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DEXXUS_Sales_Support_Rapport_' + new Date().toISOString().slice(0, 10) + '.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function newCall() {
+  if (STATE.rapport.length && !confirm(M_I18N[LANG].newCallConfirm)) return;
+  STATE.recordingAllowed = false;
+  STATE.rapport = [];
+  renderConsentState();
+  renderRapport();
+}
 
 function loadState() {
   const t = M_I18N[LANG];
@@ -304,48 +485,158 @@ function loadState() {
   STATE.docs = [...userDocs, ...t.docs.map(d => ({...d, isDemo: true}))];
   STATE.qs = [...t.questions.map((q, idx) => ({text: q, done: !!demoDone[idx], isDemo: true})), ...userQs];
 }
-function setLang(l) { LANG = M_I18N[l] ? l : 'de'; document.getElementById('lang-sel').value = LANG; loadState(); render(); }
+function setLang(l) {
+  const wasListening = listening;
+  if (wasListening) stopMic();
+  LANG = M_I18N[l] ? l : 'de';
+  document.getElementById('lang-sel').value = LANG;
+  loadState();
+  render();
+  if (wasListening) toggleMic();
+}
 function showTab(id) {
-  ['live','files','q'].forEach(k => {
+  ['live','files','q','rap'].forEach(k => {
     document.getElementById('p-' + k).classList.toggle('active', k === id);
     document.getElementById('bn-' + k).classList.toggle('active', k === id);
   });
 }
-function showAns(txt, src) {
+function showAns(txt, src, questionForLog) {
   const t = M_I18N[LANG];
   document.getElementById('m-ans-txt').textContent = txt;
   document.getElementById('m-ans-src').textContent = src ? (t.srcPref + src) : '';
+  if (questionForLog !== undefined) appendRapport(questionForLog, txt);
 }
-function showPitch() { showAns(M_I18N[LANG].pitch, M_I18N[LANG].pitchBtn); }
+function showPitch() { showAns(M_I18N[LANG].pitch, M_I18N[LANG].pitchBtn, M_I18N[LANG].pitchBtn); }
 function clearInp() { const i = document.getElementById('m-inp'); i.value = ''; i.focus(); }
+let recognition = null, listening = false;
+function renderMicBtn() {
+  const t = M_I18N[LANG];
+  const b = document.getElementById('m-btn-mic');
+  if (!b) return;
+  b.classList.toggle('recording', listening);
+  b.textContent = listening ? t.micStop : t.micStart;
+}
+function stopMic() {
+  listening = false;
+  if (recognition) {
+    try {
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      recognition.abort();
+    } catch (_) {}
+    recognition = null;
+  }
+  renderMicBtn();
+}
+function toggleMic() {
+  if (listening) { stopMic(); return; }
+  const t = M_I18N[LANG];
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    document.getElementById('m-heard-box').textContent = t.micNoSup;
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = t.speechLang || 'de-CH';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.onresult = (ev) => {
+    let finalText = '', interimText = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+      else interimText += ev.results[i][0].transcript;
+    }
+    const display = (finalText + interimText).trim();
+    if (display) document.getElementById('m-heard-box').textContent = '«' + display + '»';
+    const finalClean = finalText.trim();
+    if (finalClean) askQuestionText(finalClean);
+  };
+  recognition.onerror = (ev) => {
+    const err = ev && ev.error ? ev.error : '';
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopMic();
+      return;
+    }
+  };
+  recognition.onend = () => {
+    if (listening) {
+      setTimeout(() => {
+        if (!listening) return;
+        try { recognition.start(); } catch (_) {
+          setTimeout(() => { if (listening) { try { recognition.start(); } catch (__) {} } }, 400);
+        }
+      }, 200);
+    }
+  };
+  listening = true;
+  recognition.start();
+  renderMicBtn();
+}
 function askCustom() {
   const v = (document.getElementById('m-inp').value || '').trim();
   if (!v) return;
+  askQuestionText(v);
+}
+const STOP_WORDS = new Set([
+  'der','die','das','den','dem','des','ein','eine','einen','einem','einer','und','oder','aber',
+  'ist','sind','war','wird','werden','haben','hat','habt','wir','sie','ihr','ihre','ihren','ihrem',
+  'ich','mir','mich','uns','was','wie','wer','wo','wann','warum','wenn','weil','dass','mit','von',
+  'vom','fuer','für','auf','aus','bei','beim','nach','ueber','über','unter','vor','zu','zum','zur',
+  'im','in','am','an','als','auch','noch','schon','sehr','ganz','offen','herr','frau','bitte','mal',
+  'hier','dort','denn','doch','nur','kann','koennen','können','muss','muessen','müssen','soll',
+  'sollen','wollen','moechten','möchten','waehrend','während','diesem','dieser','diese','dieses',
+  'nicht','kein','keine','keinen','the','and','for','with','that','this','from','have','are','was',
+  'les','des','une','pour','avec','dans','sur','que','qui','est','sont','per','con','una','che','los','las','para'
+]);
+function askQuestionText(v) {
   const t = M_I18N[LANG];
-  const terms = v.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+  const rawTerms = v.toLowerCase().split(/[\s:;?!«»"()\/,-]+/).map(w => w.replace(/^[.,]+|[.,]+$/g, '')).filter(w => w.length >= 2);
+  const terms = rawTerms.filter(w => !STOP_WORDS.has(w));
+  const activeTerms = terms.length ? terms : rawTerms;
   let bestDoc = null, bestSnippet = '', bestScore = 0;
   for (const d of STATE.docs) {
     if (!d.content) continue;
-    const chunks = d.content.replace(/([.!?])\s+/g, '$1\n').split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+    const rawBlocks = d.content.split(/\r?\n\s*\r?\n+/).map(s => s.trim()).filter(Boolean);
+    const chunks = [];
+    for (const blk of rawBlocks) {
+      if (blk.length > 650 && /\r?\n/.test(blk)) {
+        for (const ln of blk.split(/\r?\n+/).map(s => s.trim()).filter(Boolean)) chunks.push(ln);
+      } else {
+        chunks.push(blk);
+      }
+    }
     for (const ch of chunks) {
+      if (/^={3,}$/.test(ch) || /^###[^\n]*###$/.test(ch)) continue;
       const lc = ch.toLowerCase();
+      const parts = lc.split('[frage:');
+      const bodyLc = parts[0] || lc;
+      const metaLc = parts[1] || '';
       let score = 0;
-      for (const w of terms) { if (lc.includes(w)) score++; }
+      for (const w of activeTerms) {
+        const stem = w.length >= 6 ? w.slice(0, Math.min(w.length - 1, 8)) : w;
+        const wWeight = w.length >= 7 ? 3 : 2;
+        if (metaLc.includes(w)) score += wWeight * 3;
+        else if (metaLc.includes(stem)) score += wWeight * 2;
+        if (bodyLc.includes(w)) score += wWeight * 2;
+        else if (bodyLc.includes(stem)) score += wWeight;
+      }
       if (score > bestScore) { bestScore = score; bestSnippet = ch; bestDoc = d; }
     }
   }
-  if (bestDoc && bestSnippet) {
-    showAns(bestSnippet.slice(0, 320), bestDoc.name);
+  if (bestDoc && bestSnippet && bestScore > 0) {
+    const clean = bestSnippet.replace(/\s*[—–-]\s*\[Frage:[\s\S]*$/i, '').trim();
+    showAns(clean.slice(0, 650), bestDoc.name, v);
     return;
   }
   for (const c of t.chips) {
     const lc = (c[0] + ' ' + c[1]).toLowerCase();
-    if (terms.some(w => lc.includes(w))) {
-      showAns(c[1], c[2]);
+    if (activeTerms.some(w => lc.includes(w))) {
+      showAns(c[1], c[2], v);
       return;
     }
   }
-  showAns(t.customPref + v + t.customSuf, '');
+  showAns(t.customPref + v + t.customSuf, '', v);
 }
 async function handleFiles(files) {
   for (const f of files) {
@@ -435,8 +726,24 @@ function render() {
   document.getElementById('bn-live').textContent = t.nav[0];
   document.getElementById('bn-files').textContent = t.nav[1];
   document.getElementById('bn-q').textContent = t.nav[2];
+  document.getElementById('bn-rap').textContent = t.nav[3];
+  document.getElementById('m-consent-lbl').textContent = t.consentLbl;
+  document.getElementById('m-consent-txt').value = STATE.customConsent !== null ? STATE.customConsent : t.consentDef;
+  document.getElementById('m-btn-copy-consent').textContent = t.copyConsent;
+  const ca = document.getElementById('m-btn-copy-ans'); if (ca) ca.textContent = t.copyAns;
+  document.getElementById('m-btn-consent-yes').textContent = t.consentYes;
+  document.getElementById('m-btn-consent-no').textContent = t.consentNo;
+  document.getElementById('m-rap-title').textContent = t.rapTitle;
+  document.getElementById('m-btn-copy-rap').textContent = t.copyRap;
+  document.getElementById('m-btn-dl-rap').textContent = t.dlRap;
+  document.getElementById('m-btn-new-call').textContent = t.newCall;
+  renderConsentState();
+  renderRapport();
+  renderMicBtn();
+  const hb = document.getElementById('m-heard-box');
+  if (hb && !listening) hb.textContent = t.micIdle;
   document.getElementById('m-chips').innerHTML = t.chips.map((c, i) =>
-    `<button class="chip" onclick="showAns(M_I18N[LANG].chips[${i}][1], M_I18N[LANG].chips[${i}][2])">${c[0]}</button>`
+    `<button class="chip" onclick="showAns(M_I18N[LANG].chips[${i}][1], M_I18N[LANG].chips[${i}][2], M_I18N[LANG].chips[${i}][0])">${c[0]}</button>`
   ).join('');
   showAns(t.chips[0][1], t.chips[0][2]);
   renderDocs();
