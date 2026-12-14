@@ -130,7 +130,10 @@
     <div class="ans-box">
       <div class="ans-lbl" id="m-ans-lbl"></div>
       <div class="ans-txt" id="m-ans-txt"></div>
-      <div class="ans-src" id="m-ans-src"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+        <div class="ans-src" id="m-ans-src" style="margin-top:0"></div>
+        <button class="btn-sec" id="m-btn-copy-ans" type="button" onclick="copyAns()" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;"></button>
+      </div>
     </div>
     <div class="card">
       <div class="search-row">
@@ -205,6 +208,7 @@ const M_I18N = {
     consentDef:'Sind Sie einverstanden, dass ich unser Gespräch als Text zu Schulungs- und Dokumentationszwecken aufzeichne?',
     consentOff:'Aufzeichnung: Aus', consentOn:'● Text-Rapport aktiv',
     copyConsent:'Chat-Text kopieren', copiedConsent:'✓ Kopiert – in Chat einfügen',
+    copyAns:'Kopieren', copiedAns:'✓ Kopiert (Ctrl+V)',
     consentYes:'✓ Ja, erlaubt', consentNo:'✕ Nein (ohne Speichern)',
     rapTitle:'Text-Rapport', rapEmpty:'Noch keine Aufzeichnung aktiv. Bitte zuerst im Live-Cockpit die Einwilligung des Gesprächspartners bestätigen.',
     rapStart:'Einwilligung bestätigt:',
@@ -241,6 +245,7 @@ const M_I18N = {
     consentDef:'Do you agree that I record our conversation as text for training and documentation purposes?',
     consentOff:'Recording: Off', consentOn:'● Transcript active',
     copyConsent:'Copy chat text', copiedConsent:'✓ Copied – paste in chat',
+    copyAns:'Copy', copiedAns:'✓ Copied (Ctrl+V)',
     consentYes:'✓ Yes, allowed', consentNo:'✕ No (do not save)',
     rapTitle:'Text Transcript', rapEmpty:'No recording active yet. Please confirm the client’s consent in the Live Cockpit first.',
     rapStart:'Consent confirmed:',
@@ -277,6 +282,7 @@ const M_I18N = {
     consentDef:'Acceptez-vous que j’enregistre notre échange sous forme de texte à des fins de formation et de documentation ?',
     consentOff:'Enregistrement : Arrêt', consentOn:'● Rapport texte actif',
     copyConsent:'Copier texte chat', copiedConsent:'✓ Copié – coller dans le chat',
+    copyAns:'Copier', copiedAns:'✓ Copié (Ctrl+V)',
     consentYes:'✓ Oui, autorisé', consentNo:'✕ Non (sans enregistrer)',
     rapTitle:'Rapport texte', rapEmpty:'Aucun enregistrement actif. Confirmez d’abord le consentement dans le Cockpit Live.',
     rapStart:'Consentement confirmé :',
@@ -313,6 +319,7 @@ const M_I18N = {
     consentDef:'Acconsente alla registrazione testuale della nostra conversazione a fini di formazione e documentazione?',
     consentOff:'Registrazione: Off', consentOn:'● Rapporto attivo',
     copyConsent:'Copia testo chat', copiedConsent:'✓ Copiato – incolla in chat',
+    copyAns:'Copia', copiedAns:'✓ Copiato (Ctrl+V)',
     consentYes:'✓ Sì, consentito', consentNo:'✕ No (senza salvare)',
     rapTitle:'Rapporto testuale', rapEmpty:'Nessuna registrazione attiva. Conferma prima il consenso nel Cockpit Live.',
     rapStart:'Consenso confermato:',
@@ -349,6 +356,7 @@ const M_I18N = {
     consentDef:'¿Acepta que registre nuestra conversación en texto con fines de formación y documentación?',
     consentOff:'Grabación: No', consentOn:'● Informe activo',
     copyConsent:'Copiar texto chat', copiedConsent:'✓ Copiado – pegar en el chat',
+    copyAns:'Copiar', copiedAns:'✓ Copiado (Ctrl+V)',
     consentYes:'✓ Sí, permitido', consentNo:'✕ No (sin guardar)',
     rapTitle:'Informe de texto', rapEmpty:'No hay grabación activa. Confirma primero el consentimiento en la Cabina Live.',
     rapStart:'Consentimiento confirmado:',
@@ -394,6 +402,17 @@ function appendRapport(q, a) {
   if (q) STATE.rapport.push('[' + timeStamp() + '] ' + t.rapQ + q);
   if (a) STATE.rapport.push('[' + timeStamp() + '] ' + t.rapA + a);
   renderRapport();
+}
+function copyAns() {
+  const txt = (document.getElementById('m-ans-txt').textContent || '').trim();
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+  }
+  const btn = document.getElementById('m-btn-copy-ans');
+  if (!btn) return;
+  btn.textContent = M_I18N[LANG].copiedAns;
+  setTimeout(() => { btn.textContent = M_I18N[LANG].copyAns; }, 1800);
 }
 function copyConsent() {
   const t = M_I18N[LANG];
@@ -533,8 +552,23 @@ function toggleMic() {
     const finalClean = finalText.trim();
     if (finalClean) askQuestionText(finalClean);
   };
-  recognition.onerror = () => stopMic();
-  recognition.onend = () => { if (listening) { try { recognition.start(); } catch (_) { stopMic(); } } };
+  recognition.onerror = (ev) => {
+    const err = ev && ev.error ? ev.error : '';
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopMic();
+      return;
+    }
+  };
+  recognition.onend = () => {
+    if (listening) {
+      setTimeout(() => {
+        if (!listening) return;
+        try { recognition.start(); } catch (_) {
+          setTimeout(() => { if (listening) { try { recognition.start(); } catch (__) {} } }, 400);
+        }
+      }, 200);
+    }
+  };
   listening = true;
   recognition.start();
   renderMicBtn();
@@ -544,27 +578,51 @@ function askCustom() {
   if (!v) return;
   askQuestionText(v);
 }
+const STOP_WORDS = new Set([
+  'der','die','das','den','dem','des','ein','eine','einen','einem','einer','und','oder','aber',
+  'ist','sind','war','wird','werden','haben','hat','habt','wir','sie','ihr','ihre','ihren','ihrem',
+  'ich','mir','mich','uns','was','wie','wer','wo','wann','warum','wenn','weil','dass','mit','von',
+  'vom','fuer','für','auf','aus','bei','beim','nach','ueber','über','unter','vor','zu','zum','zur',
+  'im','in','am','an','als','auch','noch','schon','sehr','ganz','offen','herr','frau','bitte','mal',
+  'hier','dort','denn','doch','nur','kann','koennen','können','muss','muessen','müssen','soll',
+  'sollen','wollen','moechten','möchten','waehrend','während','diesem','dieser','diese','dieses',
+  'nicht','kein','keine','keinen','the','and','for','with','that','this','from','have','are','was',
+  'les','des','une','pour','avec','dans','sur','que','qui','est','sont','per','con','una','che','los','las','para'
+]);
 function askQuestionText(v) {
   const t = M_I18N[LANG];
-  const terms = v.toLowerCase().split(/[\s:;?!«»"()\/]+/).map(w => w.replace(/^[.,]+|[.,]+$/g, '')).filter(w => w.length >= 2);
+  const rawTerms = v.toLowerCase().split(/[\s:;?!«»"()\/,-]+/).map(w => w.replace(/^[.,]+|[.,]+$/g, '')).filter(w => w.length >= 3);
+  const terms = rawTerms.filter(w => !STOP_WORDS.has(w));
+  const activeTerms = terms.length ? terms : rawTerms;
   let bestDoc = null, bestSnippet = '', bestScore = 0;
   for (const d of STATE.docs) {
     if (!d.content) continue;
-    const chunks = d.content.replace(/([.!?])\s+/g, '$1\n').split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+    const chunks = d.content.split(/\r?\n\s*\r?\n+/).map(s => s.trim()).filter(s => s.length > 20 && !/^={3,}/.test(s) && !/^###/.test(s));
     for (const ch of chunks) {
       const lc = ch.toLowerCase();
+      const parts = lc.split('[frage:');
+      const bodyLc = parts[0] || lc;
+      const metaLc = parts[1] || '';
       let score = 0;
-      for (const w of terms) { if (lc.includes(w)) score++; }
+      for (const w of activeTerms) {
+        const stem = w.length >= 6 ? w.slice(0, Math.min(w.length - 1, 8)) : w;
+        const wWeight = w.length >= 7 ? 3 : 2;
+        if (metaLc.includes(w)) score += wWeight * 3;
+        else if (metaLc.includes(stem)) score += wWeight * 2;
+        if (bodyLc.includes(w)) score += wWeight * 2;
+        else if (bodyLc.includes(stem)) score += wWeight;
+      }
       if (score > bestScore) { bestScore = score; bestSnippet = ch; bestDoc = d; }
     }
   }
-  if (bestDoc && bestSnippet) {
-    showAns(bestSnippet.slice(0, 320), bestDoc.name, v);
+  if (bestDoc && bestSnippet && bestScore > 0) {
+    const clean = bestSnippet.replace(/\s*[—–-]\s*\[Frage:[\s\S]*$/i, '').trim();
+    showAns(clean.slice(0, 650), bestDoc.name, v);
     return;
   }
   for (const c of t.chips) {
     const lc = (c[0] + ' ' + c[1]).toLowerCase();
-    if (terms.some(w => lc.includes(w))) {
+    if (activeTerms.some(w => lc.includes(w))) {
       showAns(c[1], c[2], v);
       return;
     }
@@ -663,6 +721,7 @@ function render() {
   document.getElementById('m-consent-lbl').textContent = t.consentLbl;
   document.getElementById('m-consent-txt').value = STATE.customConsent !== null ? STATE.customConsent : t.consentDef;
   document.getElementById('m-btn-copy-consent').textContent = t.copyConsent;
+  const ca = document.getElementById('m-btn-copy-ans'); if (ca) ca.textContent = t.copyAns;
   document.getElementById('m-btn-consent-yes').textContent = t.consentYes;
   document.getElementById('m-btn-consent-no').textContent = t.consentNo;
   document.getElementById('m-rap-title').textContent = t.rapTitle;
