@@ -538,7 +538,7 @@ function askCustom() {
 }
 function askQuestionText(v) {
   const t = M_I18N[LANG];
-  const terms = v.toLowerCase().split(/\s+/).map(w => w.replace(/^[?!.,;:"«»]+|[?!.,;:"«»]+$/g, '')).filter(w => w.length >= 2);
+  const terms = v.toLowerCase().split(/[\s:;?!«»"()\/]+/).map(w => w.replace(/^[.,]+|[.,]+$/g, '')).filter(w => w.length >= 2);
   let bestDoc = null, bestSnippet = '', bestScore = 0;
   for (const d of STATE.docs) {
     if (!d.content) continue;
