@@ -596,7 +596,7 @@
     <div class="dk-z" id="dk-einm"><span>Laufzeit</span><b>unbefristet</b></div>
     <div class="dk-z" id="dk-rech"><span id="dk-rech-t"></span><span id="dk-rech-b"></span></div>
     <div class="dk-summe"><span>Total inkl. 8.1 % MWST</span><span id="dk-total"></span></div>
-    <label class="dk-agb"><input type="checkbox" id="dk-agb"> <span>Ich akzeptiere die <a href="agb.html" target="_blank">AGB / Lizenzbedingungen</a> und die Datenschutzerklärung. Kauf ab 18 Jahren.</span></label>
+    <label class="dk-agb"><input type="checkbox" id="dk-agb"> <span>Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB und Lizenzbedingungen (Version 1.0)</a>. Kauf ab 18 Jahren.</span></label>
     <button class="dk-los" type="button" id="dk-los" disabled>Weiter zur Zahlung</button>
     <div class="dk-fuss">TWINT · PostFinance · Karte – sichere Zahlung über Payrexx (Schweiz). Die Lizenz kommt nach der Zahlung per E-Mail.</div>
   </div>
@@ -650,6 +650,7 @@
   lzk.forEach(function (b) { b.addEventListener("click", function () { jahre = +b.getAttribute("data-j"); rabatt = +b.getAttribute("data-r"); zeigen(); }); });
   agb.addEventListener("change", zeigen);
   los.addEventListener("click", function () {
+    if (!agb.checked) { return; }
     var p = P[akt], zweck = (akt.indexOf("DEXXUS") === 0 ? akt : "DEXXUS " + akt) + (p.m ? ", " + (jahre * 12) + " Monate" : ", unbefristet");
     if (!ZAHLUNG) { alert("Layout: hier geht es weiter zur Zahlung (" + zweck + ", " + chf(betrag()) + ")."); return; }
     var q = new URLSearchParams({invoice_amount: betrag().toFixed(2), invoice_currency: "1", invoice_number: zweck, contact_country: "204", referenceId: ["WEB", akt, p.m ? jahre * 12 : 0].concat(dxGeraet() ? ["", dxGeraet()] : []).join("|")});

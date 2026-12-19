@@ -13,6 +13,7 @@ h1{margin:0 0 10px;font-size:26px}
 p{line-height:1.55;color:#33406E}
 .k{display:block;width:100%;box-sizing:border-box;text-align:center;font:700 18px inherit;font-family:inherit;padding:16px;border:0;border-radius:12px;background:#1E3FCC;color:#fff;cursor:pointer;text-decoration:none;margin:18px 0 8px}
 .k:hover,.k:focus-visible{background:#0F1E5A;outline:3px solid #FFD400;outline-offset:2px}
+.k:disabled{opacity:.45;cursor:default}
 .z{background:#fff;color:#1E3FCC;border:2px solid #1E3FCC;font-size:15px;padding:12px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:15px}
 dt{color:#55608A}dd{margin:0;font-weight:700}
@@ -46,11 +47,20 @@ small{color:#55608A}
   var prog=NAMEN[p];
   info.outerHTML='<p>Lizenz für <b>'+esc(prog)+'</b>. Öffnen Sie diese Seite auf dem PC, auf dem das Programm installiert ist, und klicken Sie auf den Knopf.</p>'+
     '<dl><dt>Lizenz-Nr.</dt><dd>'+esc(d.nr||"–")+'</dd><dt>Geräte-ID</dt><dd>'+esc(d.geraet||"–")+'</dd><dt>Gültig</dt><dd>'+(d.unbefristet?"unbefristet":esc(d.bis||"–"))+'</dd></dl>'+
-    '<a class="k" id="los" href="dexxus-'+p+':aktivieren?l='+encodeURIComponent(l)+'">Lizenz aktivieren</a>'+
+    '<label><input type="checkbox" id="lizenz-agb" autocomplete="off"> Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB und Lizenzbedingungen (Version 1.0)</a>.</label>'+
+    '<button class="k" id="los" type="button" disabled>Lizenz aktivieren</button>'+
     '<p><small>Fragt der Browser «'+esc(prog)+' öffnen?», bestätigen Sie mit «Öffnen». Das Programm startet und die Lizenz ist sofort aktiv.</small></p>'+
-    '<button class="k z" id="datei" type="button">Lizenzdatei speichern (falls der Knopf nicht geht)</button>'+
+    '<button class="k z" id="datei" type="button" disabled>Lizenzdatei speichern (falls der Knopf nicht geht)</button>'+
     '<p><small>Die gespeicherte Datei lesen Sie im Programm mit «Lizenz einlesen» ein.</small></p>';
-  document.getElementById("datei").onclick=function(){
+  var agb=document.getElementById("lizenz-agb"),los=document.getElementById("los"),datei=document.getElementById("datei");
+  function zeigen(){los.disabled=datei.disabled=!agb.checked}
+  agb.addEventListener("change",zeigen);
+  window.addEventListener("pageshow",function(){agb.checked=false;zeigen()});
+  los.onclick=function(){
+    if(agb.checked){location.href="dexxus-"+p+":aktivieren?l="+encodeURIComponent(l)}
+  };
+  datei.onclick=function(){
+    if(!agb.checked){return}
     var a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([text],{type:"application/octet-stream"}));
     a.download=(d.nr||"lizenz")+".dxlic";document.body.appendChild(a);a.click();a.remove();

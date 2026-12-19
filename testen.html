@@ -19,6 +19,9 @@
   p { color:var(--grau); line-height:1.6; margin:6px 0 14px; }
   .k { display:inline-block; text-decoration:none; font-weight:700; border-radius:11px; padding:13px 22px; margin:4px 8px 4px 0; font-size:15.5px; }
   .k.gruen { background:var(--gruen); color:var(--weiss); box-shadow:0 8px 20px rgba(22,163,74,.3); }
+  button.k { border:0; font-family:inherit; cursor:pointer; }
+  button.k:disabled { opacity:.45; cursor:default; }
+  .agb { display:block; color:var(--grau); margin:12px 0; }
   .k.rand { background:var(--weiss); color:var(--blau); border:1.5px solid var(--blau); }
   ol { margin:8px 0 0; padding-left:22px; color:var(--grau); line-height:1.7; }
   .hinweis { font-size:13.5px; color:#64748B; }
@@ -39,8 +42,12 @@
   <!-- PC: Testversion für Windows -->
   <section class="karte aus" id="pc">
     <h1>DEXXUS Shield 30 Tage gratis testen</h1>
-    <p>Der Download der Testversion für Windows startet automatisch. Falls nicht, klicken Sie auf den grünen Knopf.</p>
-    <a class="k gruen" id="dl" data-umami-event="Download Testversion Bürosoftware" data-umami-event-seite="Testen" href="https://www.dropbox.com/scl/fi/7y1l0zzezg8gjo031exzx/DEXXUS_Testversion_V21.0_Setup_2026-12-17.zip?rlkey=5z3uyo411slglwcbw2blky3lx&amp;dl=1">Testversion für Windows herunterladen</a>
+    <p>Bestätigen Sie die AGB und Lizenzbedingungen, bevor Sie die Testversion für Windows herunterladen.</p>
+    <form id="download-form">
+      <label class="agb"><input type="checkbox" id="dl-agb" required autocomplete="off"> Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB und Lizenzbedingungen (Version 1.0)</a>.</label>
+      <button class="k gruen" id="dl" type="submit" data-download="https://www.dropbox.com/scl/fi/7y1l0zzezg8gjo031exzx/DEXXUS_Testversion_V21.0_Setup_2026-12-17.zip?rlkey=5z3uyo411slglwcbw2blky3lx&amp;dl=1" disabled>Testversion für Windows herunterladen</button>
+      <noscript><p>Für den Download muss JavaScript aktiviert sein.</p></noscript>
+    </form>
     <a class="k rand" href="installation.html">Installationsanleitung</a>
     <h2 style="margin-top:18px">So geht es weiter</h2>
     <ol>
@@ -68,18 +75,18 @@
     return;
   }
   document.getElementById("pc").classList.remove("aus");
-  var dl = document.getElementById("dl");
-  // automatischer Download wird in der Webseiten-Statistik gezählt (Master → Statistik)
-  function zaehlenUndLaden(n) {
-    if (window.umami && umami.track) { try { umami.track("Download Testversion Bürosoftware", {seite: "Testen (automatisch)"}); } catch (e) {} setTimeout(function () { location.href = dl.href; }, 300); return; }
-    if (n > 0) { setTimeout(function () { zaehlenUndLaden(n - 1); }, 200); } else { location.href = dl.href; }
-  }
-  // aktuellste Testversion von der Startseite übernehmen (gleicher Link wie dexxus.ch → Download)
-  fetch("index.html", {cache: "no-store"}).then(function (r) { return r.text(); }).then(function (h) {
-    var m = h.match(/href="(https:\/\/www\.dropbox\.com\/[^"]*DEXXUS_Testversion[^"]*)"/);
-    if (m) { var t = document.createElement("textarea"); t.innerHTML = m[1]; dl.href = t.value; }
-  }).catch(function () {}).then(function () {
-    if (new URLSearchParams(location.search).get("auto") !== "0") { setTimeout(function () { zaehlenUndLaden(10); }, 900); }
+  var dl = document.getElementById("dl"), agb = document.getElementById("dl-agb");
+  function zeigen() { dl.disabled = !agb.checked; }
+  agb.addEventListener("change", zeigen);
+  window.addEventListener("pageshow", function () { agb.checked = false; zeigen(); });
+  document.getElementById("download-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!agb.checked) { return; }
+    var quelle = new URLSearchParams(location.search).get("quelle");
+    if (window.umami && umami.track) {
+      try { umami.track("Download Testversion Bürosoftware", {seite: quelle === "start" ? "Startseite" : quelle === "branchen" ? "Branchen" : "Testen"}); } catch (e) {}
+    }
+    location.href = dl.dataset.download;
   });
 })();
 </script>
