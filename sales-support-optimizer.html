@@ -829,7 +829,7 @@
     </div>
     <label style="display:flex;align-items:flex-start;gap:8px;text-align:left;font-size:12px;line-height:1.4;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:8px 0 12px;cursor:pointer">
       <input type="checkbox" id="pm-agb" onchange="document.getElementById('pm-pay-btn').disabled=!this.checked" style="margin-top:2px;flex-shrink:0;width:16px;height:16px;accent-color:#ea580c">
-      <span id="pm-agb-txt">Ich akzeptiere die <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
+      <span id="pm-agb-txt">Ich akzeptiere die <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">AGB und Lizenzbedingungen (Version 1.0)</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.</span>
     </label>
     <button id="pm-pay-btn" class="btn-orange-pay" disabled style="width:100%;padding:13px 20px !important" onclick="goToPayrexx()">
       <span class="btn-pay-main" id="pm-buy-main" style="font-size:16.5px !important">Jetzt sicher über Payrexx bezahlen →</span>
@@ -1387,11 +1387,11 @@ function fmtPkgPrice(pkgKey, cInfo) {
   return cInfo.cur === 'USD' ? ('USD ' + amt) : (cInfo.cur + ' ' + amt + '.–');
 }
 const PAY_UI = {
-  de: { noSub:'Einmalkauf · kein Abo', agb:'Ich akzeptiere die <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">AGB</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.', payBtn:'Jetzt sicher über Payrexx bezahlen →', note:'Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail · <a href="mailto:info@avotec.ch?subject=Firmenrechnung%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Firmenrechnung</a>' },
-  en: { noSub:'One-time · no subscription', agb:'I accept the <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Terms</a> (1 PC + 1 Mobile · device-locked) and consent to immediate digital activation.', payBtn:'Pay securely via Payrexx →', note:'Secure Payrexx checkout · tax included · Instant license key by email · <a href="mailto:info@avotec.ch?subject=Company%20Invoice%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Company invoice</a>' },
-  fr: { noSub:'Achat unique · sans abo', agb:'J’accepte les <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">CGV</a> (1 PC + 1 Mobile · protégé par appareil) et l’activation numérique immédiate.', payBtn:'Payer en toute sécurité via Payrexx →', note:'Paiement sécurisé Payrexx · TVA incluse · Clé de licence immédiate par e-mail · <a href="mailto:info@avotec.ch?subject=Facture%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Facture entreprise</a>' },
-  it: { noSub:'Acquisto unico · no abbonamento', agb:'Accetto le <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">CGV</a> (1 PC + 1 Mobile · protetto) e l’attivazione digitale immediata.', payBtn:'Paga in sicurezza con Payrexx →', note:'Pagamento sicuro Payrexx · IVA inclusa · Chiave immediata via e-mail · <a href="mailto:info@avotec.ch?subject=Fattura%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Fattura aziendale</a>' },
-  es: { noSub:'Pago único · sin suscripción', agb:'Acepto las <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Condiciones</a> (1 PC + 1 Móvil · protegido) y la activación digital inmediata.', payBtn:'Pagar de forma segura con Payrexx →', note:'Pago seguro Payrexx · IVA incluido · Clave de licencia inmediata por correo · <a href="mailto:info@avotec.ch?subject=Factura%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Factura empresa</a>' }
+  de: { noSub:'Einmalkauf · kein Abo', agb:'Ich akzeptiere die <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">AGB und Lizenzbedingungen (Version 1.0)</a> (1 PC + 1 Mobile · gerätegeschützt) und stimme der sofortigen digitalen Freischaltung zu.', payBtn:'Jetzt sicher über Payrexx bezahlen →', note:'Sichere Zahlung über Payrexx · inkl. MwSt. · Sofortiger Lizenzschlüssel per E-Mail · <a href="mailto:info@avotec.ch?subject=Firmenrechnung%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Firmenrechnung</a>' },
+  en: { noSub:'One-time · no subscription', agb:'I accept the <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Terms and licence conditions (Version 1.0)</a> (1 PC + 1 Mobile · device-locked) and consent to immediate digital activation.', payBtn:'Pay securely via Payrexx →', note:'Secure Payrexx checkout · tax included · Instant license key by email · <a href="mailto:info@avotec.ch?subject=Company%20Invoice%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Company invoice</a>' },
+  fr: { noSub:'Achat unique · sans abo', agb:'J’accepte les <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">CGV et conditions de licence (version 1.0)</a> (1 PC + 1 Mobile · protégé par appareil) et l’activation numérique immédiate.', payBtn:'Payer en toute sécurité via Payrexx →', note:'Paiement sécurisé Payrexx · TVA incluse · Clé de licence immédiate par e-mail · <a href="mailto:info@avotec.ch?subject=Facture%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Facture entreprise</a>' },
+  it: { noSub:'Acquisto unico · no abbonamento', agb:'Accetto le <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Condizioni generali e di licenza (versione 1.0)</a> (1 PC + 1 Mobile · protetto) e l’attivazione digitale immediata.', payBtn:'Paga in sicurezza con Payrexx →', note:'Pagamento sicuro Payrexx · IVA inclusa · Chiave immediata via e-mail · <a href="mailto:info@avotec.ch?subject=Fattura%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Fattura aziendale</a>' },
+  es: { noSub:'Pago único · sin suscripción', agb:'Acepto las <a href="agb.html" target="_blank" style="color:#ea580c;font-weight:800">Condiciones generales y de licencia (versión 1.0)</a> (1 PC + 1 Móvil · protegido) y la activación digital inmediata.', payBtn:'Pagar de forma segura con Payrexx →', note:'Pago seguro Payrexx · IVA incluido · Clave de licencia inmediata por correo · <a href="mailto:info@avotec.ch?subject=Factura%20SALES%20%26%20SUPPORT%20OPTIMIZER" style="color:#ea580c;font-weight:700">Factura empresa</a>' }
 };
 function updatePayModalPrice() {
   const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
@@ -1429,6 +1429,8 @@ function renderPayModalTexts() {
   updatePayModalPrice();
 }
 function openPayModal(pkgKey) {
+  document.getElementById('pm-agb').checked = false;
+  document.getElementById('pm-pay-btn').disabled = true;
   renderPayModalTexts();
   const sel = document.getElementById('pm-pkg');
   if (sel && pkgKey && PAY_PKGS[pkgKey]) { sel.value = pkgKey; updatePayModalPrice(); }
@@ -1437,7 +1439,7 @@ function openPayModal(pkgKey) {
 function closePayModal() { document.getElementById('pay-modal').classList.remove('open'); }
 function goToPayrexx() {
   const agb = document.getElementById('pm-agb');
-  if (agb && !agb.checked) return;
+  if (!agb || !agb.checked) return;
   const cInfo = detectLocaleCurrency(LANG, DETECTED_LOCALE);
   const sel = document.getElementById('pm-pkg');
   const pkgKey = (sel && PAY_PKGS[sel.value]) ? sel.value : 'base';

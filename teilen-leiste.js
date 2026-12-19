@@ -100,20 +100,21 @@
       '<label class="dx-sk-w"><input type="radio" name="dxsk" value="web" checked><span><b>WEB Shield Abo</b><small>WEB Shield + App Shield · im Browser (Edge, Chrome) und auf dem Mobile · Abo 1, 2 oder 3 Jahre · Team-Lizenzen möglich</small></span><em>ab CHF 9.90/Mt</em></label>' +
       '<label class="dx-sk-w"><input type="radio" name="dxsk" value="pc"><span><b>PC Shield</b><small>Programm für Windows · für Dateien, PDFs und jede KI</small></span><em>CHF 49.– einmalig</em></label>' +
       '<label class="dx-sk-w beste"><input type="radio" name="dxsk" value="komplett"><span><b>Shield komplett</b><small>PC Shield + WEB Shield + App Shield · 1 Jahr</small><i>Sie sparen CHF 28.80</i></span><em>CHF 139.–<s>CHF 167.80</s></em></label>' +
-      '<label class="dx-sk-agb" id="dx-sk-agb-z" hidden><input type="checkbox" id="dx-sk-agb"> Ich akzeptiere die <a href="/agb.html" target="_blank">AGB</a>. Die Lizenz kommt nach der Zahlung per E-Mail.</label>' +
+      '<label class="dx-sk-agb" id="dx-sk-agb-z" hidden><input type="checkbox" id="dx-sk-agb"> Ich akzeptiere die <a href="/agb.html" target="_blank" rel="noopener">AGB und Lizenzbedingungen (Version 1.0)</a>. Die Lizenz kommt nach der Zahlung per E-Mail.</label>' +
       '<button class="dx-sk-los" type="button" id="dx-sk-los">Weiter</button>' +
     '</div>';
   document.body.appendChild(ov);
 
   var wahl = function () { return ov.querySelector('input[name="dxsk"]:checked').value; };
-  var los = ov.querySelector("#dx-sk-los"), agbZ = ov.querySelector("#dx-sk-agb-z");
+  var los = ov.querySelector("#dx-sk-los"), agbZ = ov.querySelector("#dx-sk-agb-z"), agb = ov.querySelector("#dx-sk-agb");
   function zeigen() {
     var w = wahl();
     agbZ.hidden = w !== "komplett";
+    los.disabled = w === "komplett" && !agb.checked;
     los.textContent = w === "komplett" ? "Jetzt bezahlen – CHF 139.–" : w === "pc" ? "Weiter zu PC Shield" : "Weiter zu WEB Shield";
   }
   ov.addEventListener("change", zeigen);
-  function auf() { ov.hidden = false; zeigen(); los.focus(); }
+  function auf() { agb.checked = false; ov.hidden = false; zeigen(); (los.disabled ? agb : los).focus(); }
   function zu() { ov.hidden = true; }
   document.getElementById("dx-shield-kaufen").addEventListener("click", auf);
   ov.querySelector(".dx-sk-zu").addEventListener("click", zu);
@@ -123,7 +124,7 @@
     var w = wahl();
     if (w === "web") { location.href = "/web-shield.html?kauf=1"; return; }
     if (w === "pc") { location.href = "/shield.html?kauf=1"; return; }
-    if (!ov.querySelector("#dx-sk-agb").checked) { agbZ.classList.add("rot"); return; }
+    if (!agb.checked) { return; }
     var paket = "DEXXUS Shield komplett";
     var q = new URLSearchParams({ invoice_amount: "139.00", invoice_currency: "1", invoice_number: paket + ", 12 Monate", contact_country: "204", referenceId: ["WEB", paket, 12].join("|") });
     location.href = ZAHLUNG + (ZAHLUNG.indexOf("?") > -1 ? "&" : "?") + q.toString();

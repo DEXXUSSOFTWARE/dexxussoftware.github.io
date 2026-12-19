@@ -595,7 +595,7 @@ Freundliche Grüsse
     <div class="dk-spar" id="dk-spar"></div>
     <div class="dk-mehr">Mehr als 10 Lizenzen? <a href="mailto:info@dexxus.ch?subject=Offerte%20DEXXUS%20WEB%20Shield">Firmen-Offerte anfragen</a></div>
     <div class="dk-summe"><span>Total inkl. 8.1 % MWST</span><span id="dk-total"></span></div>
-    <label class="dk-agb"><input type="checkbox" id="dk-agb"> <span>Ich akzeptiere die <a href="agb.html" target="_blank">AGB / Lizenzbedingungen</a> und die Datenschutzerklärung. Kauf ab 18 Jahren.</span></label>
+    <label class="dk-agb"><input type="checkbox" id="dk-agb"> <span>Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB und Lizenzbedingungen (Version 1.0)</a>. Kauf ab 18 Jahren.</span></label>
     <button class="dk-los" type="button" id="dk-los" disabled>Weiter zur Zahlung</button>
     <div class="dk-fuss">TWINT · PostFinance · Karte – sichere Zahlung über Payrexx (Schweiz). Die Lizenz kommt nach der Zahlung per E-Mail.</div>
   </div>
@@ -645,6 +645,7 @@ Freundliche Grüsse
   /* Edge- und Chrome-Store-Link aktiv */
   agb.addEventListener("change", zeigen);
   los.addEventListener("click", function () {
+    if (!agb.checked) { return; }
     var paket = PAKETE[anzahl].name, zweck = paket + ", " + (jahre * 12) + " Monate";
     var q = new URLSearchParams({invoice_amount: betrag().toFixed(2), invoice_currency: "1", invoice_number: zweck, contact_country: "204", referenceId: ["WEB", paket, jahre * 12].join("|")});
     location.href = ZAHLUNG + (ZAHLUNG.indexOf("?") > -1 ? "&" : "?") + q.toString();

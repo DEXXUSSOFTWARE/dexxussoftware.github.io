@@ -533,7 +533,8 @@
       <strong>CHF 49.–</strong>
     </div>
     <div class="modal-actions">
-      <button class="btn-orange" style="padding:12px;font-size:14px" onclick="goToPayrexxCheckout()">Jetzt via Payrexx kaufen – CHF 49.–</button>
+      <label><input type="checkbox" id="pay-agb" onchange="document.getElementById('pay-los').disabled=!this.checked"> Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB und Lizenzbedingungen (Version 1.0)</a>.</label>
+      <button class="btn-orange" id="pay-los" type="button" disabled style="padding:12px;font-size:14px" onclick="goToPayrexxCheckout()">Jetzt via Payrexx kaufen – CHF 49.–</button>
       <button class="btn-ghost" onclick="completeUnlock()">Nur Klick-Vorschau lokal testen</button>
       <button class="btn-ghost" onclick="closePay()">Weiter in der Gratis-Vorschau</button>
     </div>
@@ -544,6 +545,7 @@
 <script>
   const JIO_PAYREXX_URL = "https://autoteileexpress.payrexx.com/pay?tid=86ce70f3";
   function goToPayrexxCheckout() {
+    if (!document.getElementById('pay-agb').checked) return;
     const q = new URLSearchParams({
       invoice_amount: "49.00",
       invoice_currency: "1",
@@ -642,7 +644,11 @@
     document.getElementById('view-pitch').classList.add('active');
   }
 
-  function openPay() { document.getElementById('pay-modal').classList.add('open'); }
+  function openPay() {
+    document.getElementById('pay-agb').checked = false;
+    document.getElementById('pay-los').disabled = true;
+    document.getElementById('pay-modal').classList.add('open');
+  }
   function closePay() { document.getElementById('pay-modal').classList.remove('open'); }
   function completeUnlock() {
     unlocked = true;
