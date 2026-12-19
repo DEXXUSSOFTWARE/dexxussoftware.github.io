@@ -249,14 +249,21 @@
    und lädt sie automatisch hoch. Eintrag: { firma, ort, kantone: ["ZH"], leistungen: [..], tel, web } */
 var DX_PARTNER = [];
 function spEsc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function spWeb(s) {
+  try {
+    var url = new URL(s);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch (e) { return ""; }
+}
 function spListe() {
   document.querySelector(".sp-bar").style.display = DX_PARTNER.length ? "" : "none";
   var k = document.getElementById("sp-kanton").value, el = document.getElementById("sp-liste");
   var l = DX_PARTNER.filter(function (p) { return !k || p.kantone.indexOf(k) >= 0; });
   if (!l.length) { el.innerHTML = '<div class="sp-leer">' + (DX_PARTNER.length ? "In diesem Kanton gibt es noch keinen Support-Partner." : "Die ersten Support-Partner werden zurzeit aufgenommen.") + ' <a href="#anmeldung" style="color:#2563EB;font-weight:600">Als Partner anmelden</a></div>'; return; }
   el.innerHTML = '<div class="sp-liste">' + l.map(function (p) {
+    var web = spWeb(p.web);
     return '<div class="sp-k"><b>' + spEsc(p.firma) + '</b>' + spEsc(p.ort) + '<div>' + p.kantone.map(function (x) { return '<span class="tg">' + spEsc(x) + '</span>'; }).join("") + '</div>' +
-      '<p style="margin:8px 0 6px">' + spEsc((p.leistungen || []).join(" · ")) + '</p>' + (p.tel ? spEsc(p.tel) : "") + (p.web ? ' · <a href="' + spEsc(p.web) + '" target="_blank" rel="noopener">Webseite</a>' : "") + '</div>';
+      '<p style="margin:8px 0 6px">' + spEsc((p.leistungen || []).join(" · ")) + '</p>' + (p.tel ? spEsc(p.tel) : "") + (web ? ' · <a href="' + spEsc(web) + '" target="_blank" rel="noopener">Webseite</a>' : "") + '</div>';
   }).join("") + '</div>';
 }
 function spWerte(n) { return [].slice.call(document.querySelectorAll('#sp-form input[name="' + n + '"]:checked')).map(function (x) { return x.value; }); }

@@ -3,7 +3,7 @@ const STAND = "as-app-19";
 const LIB = "as-lib";
 const DATEIEN = ["./", "index.html", "app.css", "panel.css", "app.js", "shield_ui.js", "shield_texte.js", "daten.js", "redact.js", "lizenz.js", "dokumente_basis.js", "dokumente.js", "orte_ch.txt", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(STAND).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== STAND && n !== LIB).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("as-app-") && n !== STAND).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   // erst Netz (neueste Version), sonst Speicher; Bibliotheken (lib/) einmal laden und behalten

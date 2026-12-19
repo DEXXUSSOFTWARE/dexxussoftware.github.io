@@ -237,6 +237,7 @@
   function saveState() {
     try {
       const persisted = Object.assign({}, state, { recordingAllowed: false });
+      delete persisted.apiKey;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
     } catch (_) {}
   }
@@ -248,6 +249,10 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
+        if (parsed && Object.prototype.hasOwnProperty.call(parsed, "apiKey")) {
+          delete parsed.apiKey;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        }
         hasSavedQuestions = Array.isArray(parsed && parsed.questions);
         Object.assign(state, parsed);
         hasSaved = Boolean(parsed && parsed.lang);
@@ -1007,7 +1012,7 @@
     });
 
     document.getElementById("ai-provider").addEventListener("change", (e) => { state.aiProvider = e.target.value; saveState(); renderAll(false); });
-    document.getElementById("ai-key").addEventListener("input", (e) => { state.apiKey = e.target.value; saveState(); });
+    document.getElementById("ai-key").addEventListener("input", (e) => { state.apiKey = e.target.value; });
     document.getElementById("ai-send-cv").addEventListener("change", (e) => { state.allowAiCv = Boolean(e.target.checked); saveState(); });
 
     document.getElementById("btn-copy-rap").addEventListener("click", (e) => {

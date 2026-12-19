@@ -1,5 +1,5 @@
 /* JOB INTERVIEW OPTIMIZER (Mobile PWA) – Offline-Cache */
-const CACHE = "jio-mobile-v1";
+const CACHE = "jio-mobile-v2";
 const FILES = ["./", "index.html", "app.css", "app.js", "i18n.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
