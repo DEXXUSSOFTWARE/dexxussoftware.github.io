@@ -2,7 +2,7 @@
 const STAND = "ws-app-4";
 const DATEIEN = ["./", "index.html", "app.css", "app.js", "daten.js", "redact.js", "lizenz.js", "dokumente_basis.js", "dokumente.js", "orte_ch.txt", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(STAND).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== STAND).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("ws-app-") && n !== STAND).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   // erst Netz (neueste Version), sonst Speicher; Bibliotheken (lib/) einmal laden und behalten
